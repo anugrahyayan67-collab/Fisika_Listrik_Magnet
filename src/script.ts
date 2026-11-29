@@ -2153,9 +2153,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 1.0
       },
       {
-        "text": "Aki mobil bertegangan dua belas koma enam volt tanpa beban turun menjadi sepuluh koma enam volt saat motor starter menarik lima puluh ampere. Selisih dua volt itu jatuh di hambatan dalam, jadi r sama dengan dua volt dibagi lima puluh ampere, nol koma nol empat ohm.",
+        "text": "Contoh: aki dua belas koma enam volt turun menjadi sepuluh koma enam volt saat starter menarik lima puluh ampere. Ditanya hambatan dalamnya. Rumus yang memuat r adalah V sama dengan epsilon dikurangi I r. Semua yang lain ada, jadi balik saja: r sama dengan dua volt dibagi lima puluh ampere, nol koma nol empat ohm.",
         "hl": [
-          "nol koma nol empat ohm"
+          "balik saja"
         ],
         "pause": 0.7
       },
@@ -2202,13 +2202,6 @@ export const SCRIPT: SceneScript[] = [
         "text": "Enam dan dua belas ohm paralel pada dua belas volt memberi hambatan pengganti empat ohm. Cabang enam ohm dialiri dua ampere, cabang dua belas ohm satu ampere.",
         "hl": [
           "empat ohm"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Arus lebih banyak memilih jalan yang mudah, tetapi tidak seluruhnya. Hambatan pengganti paralel selalu lebih kecil daripada cabang terkecilnya.",
-        "hl": [
-          "memilih jalan yang mudah"
         ],
         "pause": 0.7
       },
@@ -2326,9 +2319,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Keduanya bisa dibuat dari satu galvanometer yang menyimpang penuh pada satu miliampere dan berhambatan lima puluh ohm. Pasang hambatan paralel nol koma nol lima ohm, dan ia menjadi amperemeter satu ampere. Pasang sembilan ribu sembilan ratus lima puluh ohm seri, dan ia menjadi voltmeter sepuluh volt.",
+        "text": "Keduanya dibuat dari galvanometer yang menyimpang penuh pada satu miliampere dan berhambatan lima puluh ohm. Agar membaca satu ampere, sembilan ratus sembilan puluh sembilan miliampere harus dialihkan lewat hambatan paralel. Karena tegangannya sama, hambatan itu sekitar nol koma nol lima ohm.",
         "hl": [
-          "satu galvanometer"
+          "tegangannya sama"
         ],
         "pause": 0.7
       },
@@ -2386,9 +2379,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Kapasitor seratus mikrofarad melalui sepuluh kiloohm memberi tau satu detik. Setelah dua detik, tegangannya sepuluh koma empat volt dari dua belas volt, dan arusnya turun dari satu koma dua menjadi nol koma satu enam miliampere.",
+        "text": "Contoh: kapasitor seratus mikrofarad diisi dari dua belas volt lewat sepuluh kiloohm. Ditanya tegangannya setelah dua detik. Rumus pengisian butuh tau, dan tau butuh R dan C dalam satuan SI: sepuluh pangkat empat ohm kali sepuluh pangkat minus empat farad, tepat satu detik. Dua detik berarti dua tau, sehingga tegangannya sepuluh koma empat volt.",
         "hl": [
-          "tau satu detik"
+          "dua tau"
         ],
         "pause": 0.7
       },
