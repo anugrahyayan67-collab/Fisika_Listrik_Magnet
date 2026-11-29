@@ -34,8 +34,11 @@ for s in scenes:
         s["chapter"] = f"{num:02d}"
 
 chars = sum(len(l["text"]) for s in scenes for l in s["lines"])
+BATAS = 50000  # sisa kredit ElevenLabs 10.953 × 5 karakter/kredit ≈ 54.700, dikurangi cadangan ±8 %
 print(f"{len(scenes)} adegan, {sum(len(s['lines']) for s in scenes)} baris, {chars} karakter (≈ {chars/680:.0f} menit)")
 
+if chars > BATAS:
+    print(f"!! MELEBIHI BATAS {BATAS} karakter (kredit ElevenLabs tidak cukup) — pangkas naskah")
 root = os.path.join(os.path.dirname(__file__), "..", "..")
 head = open(os.path.join(root, "src", "script.ts")).read().split("export const SCRIPT")[0]
 out = head + "export const SCRIPT: SceneScript[] = " + json.dumps(scenes, ensure_ascii=False, indent=2) + ";\n"

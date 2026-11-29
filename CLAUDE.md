@@ -8,6 +8,7 @@
 - **Kode warna**: muatan + = merah `C.heat`, − / elektron = biru `C.pot`, medan E = kuning `C.force`, potensial V = ungu `C.spr`, arus I = toska `C.cyan` (konvensional + → −), energi = jingga `C.kin`, hambatan/panas = merah muda `C.press`, ion = hijau `C.work`, kapasitansi/dielektrik = emas `C.gold`.
 - **Semua adegan harus terus bergerak**; setiap baris narasi punya perubahan visual yang menyertainya. Cek dengan `scripts/qa-still.py`.
 - **Claude tidak menjalankan workflow GitHub Actions.** Setelah merge ke `main`, minta pengguna menekan *Run workflow*.
+- **Batas naskah: ≤ 50.000 karakter narasi** (sisa kredit 10.953; turbo ≈ 0,2 kredit/karakter; cadangan ±8 % untuk baris ulang). `naskah/gen/gen.py` memberi peringatan bila lewat.
 - Narasi: ElevenLabs (`eleven_v4_turbo`, suara klon dari secret). Selalu sediakan versi tanpa narasi.
 
 ## Aturan konten & tata letak
