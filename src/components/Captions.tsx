@@ -49,16 +49,17 @@ export const Captions: React.FC = () => {
   const idx = PAGES.findIndex((p) => t >= p.start && t < p.end);
   if (idx < 0) return null;
   const page = PAGES[idx];
-  const pin = page.contIn ? 1 : ramp(t, page.start, page.start + 0.25);
+  // halaman menyambung: silang-pudar 0,3 dtk dengan awal & akhir lembut (tidak ada lompatan opasitas di frame pertama)
+  const pin = page.contIn ? ramp(t, page.start, page.start + 0.3, EASE_IN_OUT) : ramp(t, page.start, page.start + 0.25);
   const pout = page.contOut ? 1 : 1 - ramp(t, page.end - 0.25, page.end, EASE_IN_OUT);
   // Pergantian halaman yang menyambung: halaman lama (teks + kapsul) memudar ±0,2 dtk
   // sementara kata halaman baru muncul — tidak ada lagi teks yang lenyap dalam 1 frame.
   const prev = page.contIn && idx > 0 ? PAGES[idx - 1] : null;
-  const ghost = prev ? 1 - ramp(t, page.start, page.start + 0.16, (x) => 1 - (1 - x) * (1 - x)) : 0;
+  const ghost = prev ? 1 - ramp(t, page.start, page.start + 0.3, EASE_IN_OUT) : 0;
   return (
     <>
       {prev && ghost > 0.001 ? <PageText page={prev} t={t} opacity={ghost} ghost /> : null}
-      <PageText page={page} t={t} opacity={pin * pout} lift={1 - pin} />
+      <PageText page={page} t={t} opacity={pin * pout} lift={page.contIn ? 0 : 1 - pin} />
     </>
   );
 };
