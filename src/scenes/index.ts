@@ -12,6 +12,7 @@ import {Dipole} from './Dipole';
 import {Motion} from './Motion';
 import {Flux} from './Flux';
 import {Gauss} from './Gauss';
+import {ConductorE} from './ConductorE';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -32,7 +33,7 @@ export const SCENES: Record<string, React.FC> = {
   motion: Motion,
   flux: Flux,
   gauss: Gauss,
-  conductorE: Stub,
+  conductorE: ConductorE,
   spread: Stub,
   potenergy: Stub,
   potential: Stub,
