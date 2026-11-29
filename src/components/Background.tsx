@@ -78,6 +78,16 @@ export const Background: React.FC = () => {
   return (
     <AbsoluteFill style={{backgroundColor: C.bg, overflow: 'hidden'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 75% at 50% 42%, ${tint} 0%, ${C.bg} 75%)`}} />
+      {/* awan nebula berwarna (hanyut sangat pelan) */}
+      <AbsoluteFill
+        style={{
+          background: [
+            `radial-gradient(ellipse 38% 30% at ${22 + 6 * Math.sin(t * 0.03)}% ${30 + 5 * Math.cos(t * 0.025)}%, rgba(120,70,220,0.16), transparent 70%)`,
+            `radial-gradient(ellipse 34% 28% at ${78 + 5 * Math.cos(t * 0.028)}% ${68 + 6 * Math.sin(t * 0.02)}%, rgba(30,170,200,0.14), transparent 70%)`,
+            `radial-gradient(ellipse 30% 24% at ${60 + 8 * Math.sin(t * 0.017)}% ${18 + 4 * Math.sin(t * 0.03)}%, rgba(255,120,80,0.08), transparent 70%)`,
+          ].join(', '),
+        }}
+      />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
         {STARS.map((st, i) => {
           const x = (((st.x - t * 1.5) % W) + W) % W;

@@ -50,7 +50,13 @@ export const Defs: React.FC = () => (
 /** Kanvas SVG penuh 1920×1080 untuk sebuah adegan. HTML (Card/Formula) diletakkan DI LUAR Stage. */
 export const Stage: React.FC<{children: React.ReactNode; style?: React.CSSProperties}> = ({children, style}) => (
   <AbsoluteFill style={style}>
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{position: 'absolute', inset: 0, overflow: 'visible'}}>
+    <svg
+      width={W}
+      height={H}
+      viewBox={`0 0 ${W} ${H}`}
+      // "bloom": pendar cahaya berwarna pada semua bentuk (drop-shadow CSS, murah; bukan blur lapisan)
+      style={{position: 'absolute', inset: 0, overflow: 'visible', filter: 'drop-shadow(0 0 4px rgba(255,236,190,0.35)) drop-shadow(0 0 16px rgba(120,170,255,0.22))'}}
+    >
       <Defs />
       {children}
     </svg>

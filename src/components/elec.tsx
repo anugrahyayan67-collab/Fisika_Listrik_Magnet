@@ -16,33 +16,81 @@ export const Head: React.FC<{x: number; y: number; ang: number; color: string; s
 );
 
 /** Muatan titik: merah (+) atau biru (−), berdenyut halus, dengan cahaya. */
+/** Gradasi bersama (dipasang sekali oleh tiap komponen yang memakainya; id sama, isi sama). */
+const SphereDefs: React.FC = () => (
+  <defs>
+    <radialGradient id="q-pos" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stopColor="#ffd6dc" />
+      <stop offset="28%" stopColor="#ff7088" />
+      <stop offset="70%" stopColor="#e2334f" />
+      <stop offset="100%" stopColor="#7a0f25" />
+    </radialGradient>
+    <radialGradient id="q-neg" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stopColor="#dff0ff" />
+      <stop offset="28%" stopColor="#6fb9ff" />
+      <stop offset="70%" stopColor="#2f7fe0" />
+      <stop offset="100%" stopColor="#0c2f6e" />
+    </radialGradient>
+    <radialGradient id="q-neu" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stopColor="#eef1fb" />
+      <stop offset="40%" stopColor="#9aa4c4" />
+      <stop offset="100%" stopColor="#3c4566" />
+    </radialGradient>
+    <radialGradient id="q-rim" cx="50%" cy="50%" r="50%">
+      <stop offset="78%" stopColor="#fff" stopOpacity="0" />
+      <stop offset="100%" stopColor="#fff" stopOpacity="0.55" />
+    </radialGradient>
+  </defs>
+);
+
+/** Muatan titik bervolume: bola bergradasi (merah +, biru −), kilau, cahaya tepi, pendar halus. */
 export const Charge: React.FC<{x: number; y: number; r?: number; sign: 1 | -1 | 0; op?: number; t: number; glow?: boolean}> = ({x, y, r = 30, sign, op = 1, t, glow = true}) => {
   if (op <= 0.001) return null;
-  const col = sign > 0 ? C.heat : sign < 0 ? C.pot : '#8a94b8';
-  const b = 1 + 0.04 * Math.sin(t * 2.2 + x * 0.01 + y * 0.007);
+  const b = 1 + 0.035 * Math.sin(t * 2.2 + x * 0.01 + y * 0.007);
+  const R = r * b;
+  const fill = sign > 0 ? 'url(#q-pos)' : sign < 0 ? 'url(#q-neg)' : 'url(#q-neu)';
+  const halo = sign > 0 ? '#ff4f64' : '#4da8ff';
   return (
     <g opacity={op}>
-      {glow && sign !== 0 ? <Glow x={x} y={y} r={r * 3.4} color={sign > 0 ? 'heat' : 'pot'} /> : null}
-      <circle cx={x} cy={y} r={r * b} fill={col} stroke="#fff" strokeOpacity={0.55} strokeWidth={Math.max(1.5, r * 0.08)} />
-      <circle cx={x - r * 0.32} cy={y - r * 0.36} r={r * 0.34} fill="#fff" opacity={0.28} />
-      {sign !== 0 ? <line x1={x - r * 0.45} y1={y} x2={x + r * 0.45} y2={y} stroke="#fff" strokeWidth={r * 0.17} strokeLinecap="round" /> : null}
-      {sign > 0 ? <line x1={x} y1={y - r * 0.45} x2={x} y2={y + r * 0.45} stroke="#fff" strokeWidth={r * 0.17} strokeLinecap="round" /> : null}
+      <SphereDefs />
+      {glow && sign !== 0 ? (
+        <>
+          <Glow x={x} y={y} r={r * 3.4} color={sign > 0 ? 'heat' : 'pot'} />
+          <circle cx={x} cy={y} r={R * 1.35} fill="none" stroke={halo} strokeOpacity={0.18 + 0.08 * Math.sin(t * 3 + x)} strokeWidth={R * 0.25} />
+        </>
+      ) : null}
+      <ellipse cx={x + R * 0.12} cy={y + R * 0.95} rx={R * 0.8} ry={R * 0.18} fill="#000" opacity={0.18} />
+      <circle cx={x} cy={y} r={R} fill={fill} />
+      <circle cx={x} cy={y} r={R} fill="url(#q-rim)" />
+      <ellipse cx={x - R * 0.33} cy={y - R * 0.4} rx={R * 0.32} ry={R * 0.2} fill="#fff" opacity={0.55} transform={`rotate(-30 ${x - R * 0.33} ${y - R * 0.4})`} />
+      {sign !== 0 ? <line x1={x - R * 0.42} y1={y} x2={x + R * 0.42} y2={y} stroke="#fff" strokeWidth={R * 0.16} strokeLinecap="round" /> : null}
+      {sign > 0 ? <line x1={x} y1={y - R * 0.42} x2={x} y2={y + R * 0.42} stroke="#fff" strokeWidth={R * 0.16} strokeLinecap="round" /> : null}
     </g>
   );
 };
 
 /** Ion berlabel (Na⁺ hijau, Cl⁻ ungu, dsb.). */
-export const Ion: React.FC<{x: number; y: number; r?: number; label: string; color: string; op?: number; t: number}> = ({x, y, r = 30, label, color, op = 1, t}) =>
-  op <= 0.001 ? null : (
+export const Ion: React.FC<{x: number; y: number; r?: number; label: string; color: string; op?: number; t: number}> = ({x, y, r = 30, label, color, op = 1, t}) => {
+  if (op <= 0.001) return null;
+  const id = `ion-${color.replace('#', '')}`;
+  return (
     <g opacity={op}>
-      <circle cx={x} cy={y} r={r * 2.2} fill={color} opacity={0.08 + 0.03 * Math.sin(t * 2 + x)} />
-      <circle cx={x} cy={y} r={r} fill={color} stroke="#fff" strokeOpacity={0.5} strokeWidth={2} />
-      <circle cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.3} fill="#fff" opacity={0.3} />
+      <defs>
+        <radialGradient id={id} cx="35%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="30%" stopColor={color} />
+          <stop offset="100%" stopColor={color} stopOpacity="0.55" />
+        </radialGradient>
+      </defs>
+      <circle cx={x} cy={y} r={r * 2.1} fill={color} opacity={0.07 + 0.03 * Math.sin(t * 2 + x)} />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id})`} stroke={color} strokeOpacity={0.9} strokeWidth={2} />
+      <ellipse cx={x - r * 0.33} cy={y - r * 0.4} rx={r * 0.3} ry={r * 0.18} fill="#fff" opacity={0.5} transform={`rotate(-30 ${x - r * 0.33} ${y - r * 0.4})`} />
       <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.head} fontWeight={700} fontSize={r * 0.78} fill="#0b1022">
         {label}
       </text>
     </g>
   );
+};
 
 export type Q = {p: P; q: number};
 
@@ -117,7 +165,8 @@ export const FieldLines: React.FC<{lines: {pts: P[]; d: string}[]; p: number; t:
         const fade = Math.min(1, ph * 6) * (1 - ph);
         return (
           <g key={i}>
-            <path d={l.d} fill="none" stroke={color} strokeWidth={width} strokeOpacity={0.55} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" />
+            <path d={l.d} fill="none" stroke={color} strokeWidth={width * 4} strokeOpacity={0.1} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" />
+            <path d={l.d} fill="none" stroke={color} strokeWidth={width} strokeOpacity={0.78} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" />
             {p > 0.5 ? <Head x={a[0]} y={a[1]} ang={ang} color={color} s={9} op={Math.min(1, (p - 0.5) * 3)} /> : null}
             {flow && p > 0.9 ? <circle cx={m[0]} cy={m[1]} r={4} fill="#fff" opacity={0.75 * fade} /> : null}
           </g>
