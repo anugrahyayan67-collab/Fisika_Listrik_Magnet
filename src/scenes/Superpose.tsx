@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, FieldLines, Head, Steps, Tag, fieldLines, slot, type Q} from '../components/elec';
+import {Charge as Pt, FieldLines, Head, Plan, Steps, Tag, fieldLines, slot, type Q} from '../components/elec';
 import {Frac, Label, Stage, Sub} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C} from '../theme';
@@ -46,9 +46,9 @@ export const Superpose: React.FC = () => {
   ];
   const linesA = [...fieldLines(qA, 0, 12, {box: [40, 1180, 150, 860]}), ...fieldLines(qA, 2, 10, {box: [40, 1180, 150, 860]})];
   const k = 200; // px per newton
-  const f31 = ramp(t, wordOf(2, 'pertama') - 0.2, wordOf(2, 'pertama') + 0.6);
-  const f32 = ramp(t, wordOf(2, 'kedua') - 0.2, wordOf(2, 'kedua') + 0.6);
-  const res = ramp(t, cue(3) - 0.2, cue(3) + 0.8);
+  const f31 = ramp(t, cue(3) - 0.2, cue(3) + 0.6);
+  const f32 = ramp(t, wordOf(3, 'satu') - 0.2, wordOf(3, 'satu') + 0.6);
+  const res = ramp(t, wordOf(3, 'totalnya') - 0.2, wordOf(3, 'totalnya') + 0.8);
 
   // B: dua muatan positif 4 µC dan 1 µC terpisah 30 cm; muatan uji meluncur ke titik seimbang (20 cm)
   const BX0 = 260;
@@ -176,21 +176,37 @@ export const Superpose: React.FC = () => {
             0,75 N
           </Label>
         </g>
+        <Plan
+          t={t}
+          op={sA}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'F', label: 'F total pada q₃', value: '0,92 N ←', x: 1500, y: 220, ask: wordOf(2, 'Ditanya'), solve: wordOf(3, 'totalnya'), w: 240},
+            {id: 'a', label: 'F₃₁', value: '0,43 N →', x: 1350, y: 360, ask: wordOf(2, 'butuh'), solve: cue(3) + 0.3},
+            {id: 'b', label: 'F₃₂', value: '1,35 N ←', x: 1650, y: 360, ask: wordOf(2, 'butuh') + 0.3, solve: wordOf(3, 'satu')},
+            {id: 'ra', label: 'r₃₁', value: '0,50 m', x: 1350, y: 490, ask: wordOf(2, 'jarak'), solve: wordOf(2, 'lima')},
+            {id: 'rb', label: 'r₃₂', value: '0,20 m', x: 1650, y: 490, ask: wordOf(2, 'jarak') + 0.2, solve: wordOf(2, 'meter')},
+          ]}
+          edges={[
+            ['a', 'F'],
+            ['b', 'F'],
+            ['ra', 'a'],
+            ['rb', 'b'],
+          ]}
+        />
       </Stage>
 
       <Steps
         x={1500}
-        y={430}
+        y={730}
         t={t}
         op={sA}
         accent={C.force}
-        title="Contoh: tiga muatan segaris"
-        size={30}
+        size={29}
         rows={[
-          {at: cue(1) + 0.4, node: <>pada q₃: r₃₁ = 0,50 m, r₃₂ = 0,20 m</>},
-          {at: wordOf(2, 'pertama'), node: <>F₃₁ = k <Frac n="(4 μC)(3 μC)" d="(0,50 m)²" /> ≈ 0,43 N →</>},
-          {at: wordOf(2, 'kedua'), node: <>F₃₂ = k <Frac n="(2 μC)(3 μC)" d="(0,20 m)²" /> ≈ 1,35 N ←</>},
-          {at: cue(3) + 0.2, node: <>F<Sub>x</Sub> = 0,43 − 1,35 = −0,92 N</>, hl: true},
+          {at: cue(3) + 0.1, node: <>F₃₁ = k <Frac n="(4 μC)(3 μC)" d="(0,50 m)²" /> ≈ 0,43 N →</>},
+          {at: wordOf(3, 'satu'), node: <>F₃₂ = k <Frac n="(2 μC)(3 μC)" d="(0,20 m)²" /> ≈ 1,35 N ←</>},
+          {at: wordOf(3, 'totalnya'), node: <>F<Sub>x</Sub> = 0,43 − 1,35 = −0,92 N</>, hl: true},
         ]}
       />
       <Steps

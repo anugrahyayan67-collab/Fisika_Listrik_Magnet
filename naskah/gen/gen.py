@@ -34,7 +34,7 @@ for s in scenes:
         s["chapter"] = f"{num:02d}"
 
 chars = sum(len(l["text"]) for s in scenes for l in s["lines"])
-BATAS = 50000  # sisa kredit ElevenLabs 10.953 × 5 karakter/kredit ≈ 54.700, dikurangi cadangan ±8 %
+BATAS = 51500  # sisa kredit 10.953 × 5 karakter/kredit ≈ 54.700; cadangan ±6 % untuk baris ulang
 print(f"{len(scenes)} adegan, {sum(len(s['lines']) for s in scenes)} baris, {chars} karakter (≈ {chars/680:.0f} menit)")
 
 if chars > BATAS:

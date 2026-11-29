@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, FieldLines, Head, Steps, Tag, fieldLines, slot, type Q} from '../components/elec';
+import {Charge as Pt, FieldLines, Head, Plan, Steps, Tag, fieldLines, slot, type Q} from '../components/elec';
 import {Frac, Glow, Label, Stage, Sub, Sup} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C} from '../theme';
@@ -131,6 +131,24 @@ export const Coulomb: React.FC = () => {
             </Label>
           </g>
         </g>
+        <Plan
+          t={t}
+          op={slot(t, cue(3) - 0.1, cue(5) + 0.1)}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'F', label: 'gaya F', value: '3,4 N', x: 1500, y: 220, ask: wordOf(3, 'Ditanya'), solve: wordOf(4, 'tiga')},
+            {id: 'qs', label: 'q dalam C', value: '3,0 & 5,0 × 10⁻⁶', x: 1340, y: 360, ask: wordOf(3, 'butuh'), solve: wordOf(3, 'coulomb', 3), w: 250},
+            {id: 'rs', label: 'r dalam m', value: '0,20 m', x: 1680, y: 360, ask: wordOf(3, 'butuh') + 0.3, solve: wordOf(3, 'meter', 2)},
+            {id: 'q', label: 'q₁, q₂', value: '+3, −5 μC', x: 1340, y: 490, ask: wordOf(3, 'Semuanya'), given: true},
+            {id: 'r', label: 'r', value: '20 cm', x: 1680, y: 490, ask: wordOf(3, 'Semuanya') + 0.2, given: true},
+          ]}
+          edges={[
+            ['qs', 'F'],
+            ['rs', 'F'],
+            ['q', 'qs'],
+            ['r', 'rs'],
+          ]}
+        />
       </Stage>
 
       <Steps
@@ -157,17 +175,14 @@ export const Coulomb: React.FC = () => {
         ]}
       />
       <Steps
-        x={1490}
-        y={430}
+        x={1500}
+        y={730}
         t={t}
         op={slot(t, cue(3) - 0.1, cue(5) + 0.1)}
         accent={C.force}
-        title="Contoh: dua muatan"
-        size={34}
+        size={30}
         rows={[
-          {at: cue(3) + 0.3, node: <>q₁ = +3,0 × {ten('−6')} C, q₂ = −5,0 × {ten('−6')} C</>},
-          {at: wordOf(3, 'Ubah'), node: <>r = 20 cm = 0,20 m</>},
-          {at: cue(4) - 0.2, node: <>F = <Frac n={<>(8,99 × {ten(9)})(3,0 × {ten('−6')})(5,0 × {ten('−6')})</>} d="(0,20)²" /></>},
+          {at: cue(4) + 0.1, node: <>F = <Frac n={<>(8,99 × {ten(9)})(3,0 × {ten('−6')})(5,0 × {ten('−6')})</>} d="(0,20)²" /></>},
           {at: wordOf(4, 'tiga'), node: <>F ≈ 3,4 N (tarik-menarik)</>, hl: true},
         ]}
       />

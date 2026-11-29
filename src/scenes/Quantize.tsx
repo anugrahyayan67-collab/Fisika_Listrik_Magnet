@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, Steps, Tag, slot} from '../components/elec';
-import {Formula, Frac, Glow, Label, Stage, Sub, Sup} from '../components/primitives';
+import {Charge as Pt, Plan, Steps, Tag, slot} from '../components/elec';
+import {Formula, Frac, Glow, Label, Stage, Sup} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C, FONT} from '../theme';
 
@@ -20,8 +20,8 @@ export const Quantize: React.FC = () => {
   const out = 1 - ramp(t, dur - 0.9, dur - 0.1, EASE_IN_OUT);
   const sA = slot(t, -0.2, cue(2) + 0.1);
   const sB = slot(t, cue(2) - 0.1, cue(4) + 0.1);
-  const sC = slot(t, cue(4) - 0.1, cue(7) + 0.1);
-  const sD = ramp(t, cue(7) - 0.1, cue(7) + 0.6);
+  const sC = slot(t, cue(4) - 0.1, cue(8) + 0.1);
+  const sD = ramp(t, cue(8) - 0.1, cue(8) + 0.6);
 
   // A: elektron jatuh satu per satu; q turun bertingkat (tangga)
   const nDrop = Math.max(0, (t - cue(0) - 1.2) / 1.1);
@@ -29,10 +29,10 @@ export const Quantize: React.FC = () => {
   const stair = Array.from({length: 8}, (_, k) => [300 + k * 92, 300 + k * 62] as [number, number]);
 
   // C: kepingan tembaga + skala "empat dari sepuluh triliun"
-  const frac = ramp(t, cue(6) + 0.2, cue(6) + 1.6);
+  const frac = ramp(t, cue(7) + 0.2, cue(7) + 1.6);
 
   // D: elektrolisis — ion Cu²⁺ menuju katode, endapan menebal
-  const dep = ramp(t, cue(7) + 0.5, dur - 1);
+  const dep = ramp(t, cue(8) + 0.5, dur - 1);
 
   return (
     <AbsoluteFill style={{opacity: out}}>
@@ -75,7 +75,7 @@ export const Quantize: React.FC = () => {
         {/* B: bola logam −1 µC, lalu balon −50 nC */}
         <g opacity={sB}>
           {(() => {
-            const bal = ramp(t, cue(3) - 0.2, cue(3) + 0.6);
+            const bal = 0;
             return (
               <g>
                 <g opacity={1 - bal}>
@@ -149,12 +149,62 @@ export const Quantize: React.FC = () => {
           })}
           {Array.from({length: 6}, (_, k) => {
             const ph = (((t * 0.5 + k / 6) % 1) + 1) % 1;
-            return <Pt key={k} x={374} y={mix(200, 640, ph)} r={8} sign={-1} t={t} glow={false} op={Math.min(1, ph * 6) * (1 - ph) * ramp(t, wordOf(8, 'dua'), wordOf(8, 'dua') + 0.5)} />;
+            return <Pt key={k} x={374} y={mix(200, 640, ph)} r={8} sign={-1} t={t} glow={false} op={Math.min(1, ph * 6) * (1 - ph) * ramp(t, wordOf(9, 'dua'), wordOf(9, 'dua') + 0.5)} />;
           })}
-          <Label x={560} y={820} size={30} color={C.ink} font="mono" opacity={ramp(t, wordOf(8, 'dua'), wordOf(8, 'dua') + 0.6)}>
+          <Label x={560} y={820} size={30} color={C.ink} font="mono" opacity={ramp(t, wordOf(9, 'dua'), wordOf(9, 'dua') + 0.6)}>
             Cu²⁺ + 2e⁻ → Cu
           </Label>
         </g>
+        <Plan
+          t={t}
+          op={sB}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'n', label: 'jumlah elektron n', value: '6,2 × 10¹²', x: 1500, y: 240, ask: wordOf(2, 'Ditanya'), solve: wordOf(3, 'enam'), w: 250},
+            {id: 'q', label: 'q dalam C', value: '1,0 × 10⁻⁶', x: 1360, y: 390, ask: wordOf(2, 'jadi'), solve: wordOf(3, 'mikro') + 0.6},
+            {id: 'e', label: 'e', value: '1,602 × 10⁻¹⁹', x: 1650, y: 390, ask: wordOf(2, 'jadi') + 0.3, given: true, w: 200},
+          ]}
+          edges={[
+            ['q', 'n'],
+            ['e', 'n'],
+          ]}
+        />
+        <Plan
+          t={t}
+          op={sC}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'f', label: 'fraksi hilang', value: '4 × 10⁻¹³', x: 1500, y: 200, ask: wordOf(4, 'Ditanya'), solve: cue(7) + 0.2, w: 210},
+            {id: 'h', label: 'e⁻ hilang', value: '3,1 × 10¹¹', x: 1320, y: 320, ask: wordOf(4, 'hilang', 1), solve: wordOf(5, 'dibagi')},
+            {id: 'tot', label: 'e⁻ total', value: '8,2 × 10²³', x: 1680, y: 320, ask: wordOf(4, 'total'), solve: wordOf(6, 'puluh', 1)},
+            {id: 'at', label: 'jumlah atom', value: '2,84 × 10²²', x: 1680, y: 435, ask: wordOf(5, 'atom'), solve: wordOf(6, 'Avogadro')},
+            {id: 'mol', label: 'mol', value: '0,0472', x: 1680, y: 550, ask: wordOf(5, 'mol'), solve: wordOf(6, 'Mol') + 0.6},
+          ]}
+          edges={[
+            ['h', 'f'],
+            ['tot', 'f'],
+            ['at', 'tot'],
+            ['mol', 'at'],
+          ]}
+        />
+        <Plan
+          t={t}
+          op={sD}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'Q', label: 'muatan Q', value: '3,04 × 10³ C', x: 1500, y: 230, ask: wordOf(8, 'berapa'), solve: wordOf(9, 'tiga'), w: 200},
+            {id: 'z', label: 'z', value: '2', x: 1300, y: 370, ask: wordOf(8, 'Faraday') + 0.4, given: true, w: 120},
+            {id: 'n', label: 'mol n', value: '0,01574', x: 1500, y: 370, ask: wordOf(8, 'belum'), solve: wordOf(8, 'nol')},
+            {id: 'F', label: 'F', value: '96 485', x: 1700, y: 370, ask: wordOf(8, 'Faraday') + 0.6, given: true, w: 150},
+            {id: 'm', label: 'm / M', value: '1,00 / 63,55', x: 1500, y: 500, ask: wordOf(8, 'massa'), given: true},
+          ]}
+          edges={[
+            ['z', 'Q'],
+            ['n', 'Q'],
+            ['F', 'Q'],
+            ['m', 'n'],
+          ]}
+        />
       </Stage>
 
       <Formula x={1400} y={330} p={slot(t, cue(0) + 0.3, cue(2) + 0.1)} accent={C.pot} size={52} caption="muatan elementer">
@@ -165,55 +215,44 @@ export const Quantize: React.FC = () => {
       </Formula>
 
       <Steps
-        x={1230}
-        y={440}
+        x={1500}
+        y={700}
         t={t}
         op={sB}
         accent={C.pot}
-        title="Contoh: menghitung elektron"
+        size={30}
         rows={[
-          {at: cue(2) + 0.3, node: <>q = −1,0 μC</>},
-          {at: wordOf(2, 'bagi'), node: <>N = <Frac n={<>|q|</>} d="e" /> = <Frac n={<>1,0 × {ten('−6')} C</>} d={<>1,602 × {ten('−19')} C</>} /></>},
-          {at: wordOf(2, 'enam'), node: <>N ≈ 6,2 × {ten(12)} elektron berlebih</>, hl: true},
-          {at: cue(3) + 0.2, node: <>balon: q = −50 nC</>},
-          {at: wordOf(3, 'pembagian'), node: <>N = <Frac n={<>50 × {ten('−9')} C</>} d="e" /></>},
-          {at: wordOf(3, 'tiga'), node: <>N ≈ 3,1 × {ten(11)} elektron</>, hl: true},
+          {at: wordOf(3, 'mikro'), node: <>q = 1,0 μC = 1,0 × {ten('−6')} C</>},
+          {at: wordOf(3, 'dibagi'), node: <>n = <Frac n={<>1,0 × {ten('−6')} C</>} d={<>1,602 × {ten('−19')} C</>} /></>},
+          {at: wordOf(3, 'enam'), node: <>n ≈ 6,2 × {ten(12)} elektron</>, hl: true},
         ]}
       />
       <Steps
-        x={1350}
-        y={440}
+        x={1500}
+        y={760}
         t={t}
         op={sC}
         accent={C.kin}
-        title="Betapa netralnya benda"
-        size={32}
+        size={28}
         rows={[
-          {at: cue(4) + 0.2, node: <>atom = <Frac n="3,0 g" d="63,55 g/mol" /> × 6,022 × {ten(23)}/mol</>},
-          {at: wordOf(4, 'Avogadro'), node: <>≈ 2,84 × {ten(22)} atom</>},
-          {at: cue(5) + 0.2, node: <>elektron = 29 × atom ≈ 8,2 × {ten(23)}</>},
-          {at: wordOf(5, 'minus'), node: <>Q<Sub>e</Sub> = −N<Sub>e</Sub> e ≈ −1,3 × {ten(5)} C</>, hl: true},
-          {at: cue(6) + 0.3, node: <>+50 nC: hilang 3,1 × {ten(11)} elektron</>},
-          {at: wordOf(6, 'empat'), node: <>fraksi = <Frac n={<>3,1 × {ten(11)}</>} d={<>8,2 × {ten(23)}</>} /> ≈ 4 × {ten('−13')}</>, hl: true},
+          {at: wordOf(6, 'Mol'), node: <>mol = <Frac n="3,0 g" d="63,55 g/mol" /> ≈ 0,0472 mol</>},
+          {at: wordOf(6, 'puluh', 1), node: <>elektron = 29 × 2,84 × {ten(22)} ≈ 8,2 × {ten(23)}</>},
+          {at: cue(7) + 0.1, node: <>fraksi = <Frac n={<>3,1 × {ten(11)}</>} d={<>8,2 × {ten(23)}</>} /> ≈ 4 × {ten('−13')}</>, hl: true},
         ]}
       />
       <Steps
-        x={1370}
-        y={380}
+        x={1500}
+        y={720}
         t={t}
         op={sD}
         accent={C.work}
-        title="Muatan dalam elektrolisis"
+        size={30}
         rows={[
-          {at: cue(7) + 0.3, node: <>n = <Frac n="1,00 g" d="63,55 g/mol" /></>},
-          {at: wordOf(7, 'nol'), node: <>n ≈ 0,01574 mol Cu</>},
-          {at: wordOf(8, 'Faraday'), node: <>Q = 2 n F = 2 × 0,01574 × 96 485</>},
-          {at: cue(9) + 0.2, node: <>Q ≈ 3,04 × {ten(3)} C</>, hl: true},
+          {at: wordOf(8, 'nol'), node: <>n = <Frac n="1,00 g" d="63,55 g/mol" /> ≈ 0,01574 mol</>},
+          {at: wordOf(9, 'Q'), node: <>Q = z n F = 2 × 0,01574 × 96 485</>},
+          {at: wordOf(9, 'tiga'), node: <>Q ≈ 3,04 × {ten(3)} C</>, hl: true},
         ]}
       />
-      <Formula x={1370} y={700} p={ramp(t, wordOf(9, 'kelipatan') - 0.2, wordOf(9, 'kelipatan') + 0.6)} accent={C.gold} size={44} caption="terkuantisasi dan kekal">
-        q = n e,&nbsp;&nbsp; ΣQ = tetap
-      </Formula>
     </AbsoluteFill>
   );
 };

@@ -291,9 +291,10 @@ export const Steps: React.FC<{
   width?: number;
   anchor?: 'center' | 'left' | 'right';
 }> = ({x, y, t, op, rows, accent = C.cyan, title, size = 34, width, anchor = 'center'}) => {
-  if (op <= 0.001) return null;
+  const first = rows.length ? ramp(t, rows[0].at - 0.4, rows[0].at + 0.2) : 1;
+  if (op * first <= 0.001) return null;
   return (
-    <Card x={x} y={y} opacity={op} accent={accent} anchor={anchor} style={{padding: '24px 40px 26px', minWidth: width}}>
+    <Card x={x} y={y} opacity={op * first} accent={accent} anchor={anchor} style={{padding: '24px 40px 26px', minWidth: width}}>
       {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 14, textTransform: 'uppercase'}}>{title}</div> : null}
       {rows.map((r, i) => {
         const p = ramp(t, r.at - 0.15, r.at + 0.45);
@@ -386,3 +387,79 @@ export const Board: React.FC<{
     </Card>
   );
 };
+
+export type PlanNode = {id: string; label: string; value?: string; x: number; y: number; ask: number; solve?: number; given?: boolean; w?: number};
+
+/**
+ * Peta berpikir untuk contoh soal (SVG, di dalam Stage). Fase mundur: kotak muncul pada `ask` dengan tanda "?"
+ * (atau langsung bernilai bila `given`), panah dari kotak kebutuhan ke kotak yang membutuhkannya. Fase maju:
+ * pada `solve`, denyut cahaya mengalir sepanjang panah masuk dan kotak terisi nilainya.
+ */
+export const Plan: React.FC<{t: number; op: number; nodes: PlanNode[]; edges: [string, string][]; accent?: string; title?: string; tx?: number; ty?: number}> = ({
+  t,
+  op,
+  nodes,
+  edges,
+  accent = C.gold,
+  title,
+  tx = 0,
+  ty = 0,
+}) => {
+  if (op <= 0.001) return null;
+  const byId = Object.fromEntries(nodes.map((n) => [n.id, n]));
+  const H = 72;
+  return (
+    <g opacity={op} transform={`translate(${tx} ${ty})`}>
+      {title ? (
+        <text x={nodes.reduce((a, n) => Math.min(a, n.x - (n.w ?? 170) / 2), 1e9)} y={nodes.reduce((a, n) => Math.min(a, n.y), 1e9) - 52} fontFamily={FONT.mono} fontSize={20} letterSpacing={2} fill={accent}>
+          {title}
+        </text>
+      ) : null}
+      {edges.map(([from, to], i) => {
+        const a = byId[from];
+        const b = byId[to];
+        if (!a || !b) return null;
+        const p = ramp(t, Math.max(a.ask, b.ask) - 0.1, Math.max(a.ask, b.ask) + 0.5);
+        if (p <= 0.001) return null;
+        const y1 = a.y - H / 2;
+        const y2 = b.y + H / 2;
+        const d = `M${a.x},${y1} C${a.x},${(y1 + y2) / 2} ${b.x},${(y1 + y2) / 2} ${b.x},${y2 + 8}`;
+        const ph = b.solve !== undefined ? (t - (b.solve - 0.7)) / 0.7 : -1;
+        return (
+          <g key={i} opacity={p}>
+            <path d={d} fill="none" stroke={C.muted} strokeWidth={2.5} strokeDasharray="5 6" />
+            <Head x={b.x} y={y2 + 6} ang={-90} color={C.muted} s={8} />
+            {ph > 0 && ph < 1 ? (
+              <circle cx={mixN(a.x, b.x, ph)} cy={mixN(y1, y2, ph)} r={7} fill={accent} opacity={Math.sin(Math.PI * ph)} />
+            ) : null}
+          </g>
+        );
+      })}
+      {nodes.map((n) => {
+        const p = ramp(t, n.ask - 0.15, n.ask + 0.45);
+        if (p <= 0.001) return null;
+        const solved = n.given ? 1 : n.solve !== undefined ? ramp(t, n.solve - 0.1, n.solve + 0.5) : 0;
+        const w = Math.max(n.w ?? 190, 190);
+        const flash = n.solve !== undefined ? Math.max(0, 1 - Math.abs(t - n.solve - 0.3) / 0.8) : 0;
+        const col = n.given ? C.cyan : solved > 0.5 ? accent : C.kin;
+        return (
+          <g key={n.id} opacity={p} transform={`translate(${n.x} ${n.y}) scale(${0.9 + 0.1 * p + 0.06 * flash})`}>
+            <rect x={-w / 2} y={-H / 2} width={w} height={H} rx={16} fill="rgba(10,16,36,0.92)" stroke={col} strokeWidth={2.5 + 2 * flash} />
+            <text x={0} y={-12} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.serif} fontStyle="italic" fontSize={26} fill={C.ink}>
+              {n.label}
+            </text>
+            <text x={0} y={17} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontSize={23} fontWeight={700} fill={col} opacity={1 - solved}>
+              ?
+            </text>
+            {n.value ? (
+              <text x={0} y={17} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontSize={23} fontWeight={700} fill={col} opacity={solved}>
+                {n.value}
+              </text>
+            ) : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+const mixN = (a: number, b: number, p: number) => a + (b - a) * p;

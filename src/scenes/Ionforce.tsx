@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, FieldLines, Head, Ion, Steps, fieldLines, slot, type Q} from '../components/elec';
+import {Charge as Pt, FieldLines, Head, Ion, Plan, Steps, fieldLines, slot, type Q} from '../components/elec';
 import {Frac, Label, Sqrt, Stage, Sup} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C} from '../theme';
@@ -135,24 +135,37 @@ export const Ionforce: React.FC = () => {
             </g>
           </g>
         </g>
+        <Plan
+          t={t}
+          op={sA}
+          title="PETA BERPIKIR"
+          nodes={[
+            {id: 'q', label: 'muatan q', value: '0,11 μC', x: 1500, y: 230, ask: wordOf(0, 'Ditanya'), solve: wordOf(4, 'akar') + 0.4},
+            {id: 'F', label: 'gaya F', value: '3,46 mN', x: 1340, y: 370, ask: wordOf(0, 'butuh'), solve: wordOf(3, 'tiga')},
+            {id: 'r', label: 'jarak r', value: '0,174 m', x: 1660, y: 370, ask: wordOf(0, 'butuh') + 0.3, solve: wordOf(3, 'nol')},
+            {id: 'm', label: 'seimbang', value: 'm, g, θ', x: 1340, y: 500, ask: wordOf(2, 'keseimbangan'), given: true},
+            {id: 'g', label: 'geometri', value: 'L, θ', x: 1660, y: 500, ask: wordOf(3, 'geometri'), given: true},
+          ]}
+          edges={[
+            ['F', 'q'],
+            ['r', 'q'],
+            ['m', 'F'],
+            ['g', 'r'],
+          ]}
+        />
       </Stage>
 
       <Steps
         x={1500}
-        y={430}
+        y={720}
         t={t}
         op={sA}
         accent={C.force}
-        title="Contoh: dua bola bertali"
-        size={31}
+        size={30}
         rows={[
-          {at: cue(1) + 0.2, node: <>m = 2,0 g, L = 0,50 m, θ = 10°</>},
-          {at: cue(2) + 0.2, node: <>T cos θ = mg,&nbsp; T sin θ = F</>},
-          {at: wordOf(2, 'Bagi'), node: <>F = mg tan θ</>},
-          {at: cue(3) + 0.2, node: <>F = (0,0020)(9,8) tan 10° ≈ 3,46 mN</>, hl: true},
-          {at: wordOf(3, 'Jarak'), node: <>r = 2L sin θ ≈ 0,174 m</>},
-          {at: cue(4) + 0.2, node: <>|q| = <Sqrt><Frac n="F r²" d="k" /></Sqrt></>},
-          {at: wordOf(4, 'nol'), node: <>|q| ≈ 1,1 × {ten('−7')} C = 0,11 μC</>, hl: true},
+          {at: wordOf(2, 'tangen'), node: <>F = mg tan θ = (0,0020)(9,8) tan 10°</>},
+          {at: wordOf(3, 'tiga'), node: <>F ≈ 3,46 × {ten('−3')} N,&nbsp; r = 2L sin θ ≈ 0,174 m</>},
+          {at: wordOf(4, 'akar'), node: <>|q| = <Sqrt><Frac n="F r²" d="k" /></Sqrt> ≈ 1,1 × {ten('−7')} C</>, hl: true},
         ]}
       />
       <Steps

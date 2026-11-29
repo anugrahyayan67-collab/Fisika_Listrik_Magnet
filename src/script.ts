@@ -217,58 +217,58 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Untuk muatan minus satu mikrocoulomb, bagi besar muatan dengan e. Ada sekitar enam koma dua kali sepuluh pangkat dua belas elektron berlebih.",
+        "text": "Contoh pertama: bola bermuatan minus satu mikrocoulomb. Ditanya: berapa elektron berlebih? Rumus yang menghubungkan muatan dengan jumlah elektron adalah q sama dengan n e, jadi n sama dengan q dibagi e.",
         "hl": [
-          "bagi besar muatan"
+          "Ditanya"
         ],
         "pause": 0.7
       },
       {
-        "text": "Pada balon bermuatan minus lima puluh nanocoulomb, pembagian yang sama memberi sekitar tiga koma satu kali sepuluh pangkat sebelas elektron tambahan.",
+        "text": "Satuan dulu: mikro berarti sepuluh pangkat minus enam. Satu kali sepuluh pangkat minus enam dibagi satu koma enam nol dua kali sepuluh pangkat minus sembilan belas memberi sekitar enam koma dua kali sepuluh pangkat dua belas elektron.",
         "hl": [
-          "elektron tambahan"
+          "Satuan dulu"
         ],
         "pause": 1.0
       },
       {
-        "text": "Bagi massa tiga gram tembaga dengan massa molarnya, lalu kalikan dengan tetapan Avogadro untuk menghitung atomnya.",
+        "text": "Contoh kedua lebih panjang: keping tembaga tiga gram bermuatan positif lima puluh nanocoulomb. Ditanya: berapa bagian elektronnya yang hilang? Pecahan butuh dua angka: elektron yang hilang dan elektron total.",
         "hl": [
-          "massa molarnya"
+          "Pecahan butuh dua angka"
         ],
         "pause": 0.7
       },
       {
-        "text": "Tiap atom memiliki dua puluh sembilan elektron. Kalikan jumlah elektron dengan muatan satu elektron, hasilnya sekitar minus satu koma tiga kali sepuluh pangkat lima coulomb.",
+        "text": "Elektron yang hilang mudah: lima puluh nanocoulomb dibagi e. Elektron total belum ada. Untuk itu kita butuh jumlah atom, dan untuk jumlah atom kita butuh mol.",
         "hl": [
-          "jumlah elektron"
+          "butuh mol"
         ],
         "pause": 0.7
       },
       {
-        "text": "Pada keping bermuatan positif lima puluh nanocoulomb, hanya sekitar empat dari sepuluh triliun elektronnya yang hilang.",
+        "text": "Sekarang jalan maju. Mol sama dengan tiga gram dibagi enam puluh tiga koma lima lima. Kali tetapan Avogadro, sekitar dua koma delapan kali sepuluh pangkat dua puluh dua atom. Kali dua puluh sembilan, sekitar delapan koma dua kali sepuluh pangkat dua puluh tiga elektron.",
+        "hl": [
+          "jalan maju"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Bagi keduanya: hanya sekitar empat dari sepuluh triliun elektron yang hilang. Benda bermuatan pun hampir sempurna netral.",
         "hl": [
           "empat dari sepuluh triliun"
         ],
         "pause": 1.0
       },
       {
-        "text": "Untuk mengendapkan satu gram tembaga, kita perlu sekitar nol koma nol satu lima tujuh empat mol ion tembaga bermuatan positif dua.",
+        "text": "Contoh ketiga: berapa muatan untuk mengendapkan satu gram tembaga? Muatan dan jumlah zat dihubungkan tetapan Faraday: Q sama dengan z n F. Yang belum ada hanya n, yaitu massa dibagi massa molar, nol koma nol satu lima tujuh mol.",
         "hl": [
-          "satu gram tembaga"
+          "tetapan Faraday"
         ],
         "pause": 0.7
       },
       {
-        "text": "Tiap ion menerima dua elektron. Kalikan mol ion dengan dua, lalu dengan tetapan Faraday, besar muatan per mol elektron.",
+        "text": "Ion tembaga butuh dua elektron, jadi z sama dengan dua. Q sama dengan dua kali nol koma nol satu lima tujuh kali sembilan puluh enam ribu empat ratus delapan puluh lima, sekitar tiga ribu empat puluh coulomb. Muatan selalu kelipatan e, dan jumlahnya kekal.",
         "hl": [
-          "dua elektron"
-        ],
-        "pause": 1.0
-      },
-      {
-        "text": "Jadi, sekitar tiga ribu empat puluh coulomb berpindah selama pengendapan. Muatan berpindah dalam kelipatan e dan jumlahnya dalam sistem terisolasi tetap.",
-        "hl": [
-          "sistem terisolasi"
+          "kelipatan e"
         ],
         "pause": 1.0
       }
@@ -372,16 +372,17 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Muatan positif tiga dan negatif lima mikrocoulomb terpisah dua puluh sentimeter. Ubah ke coulomb dan meter sebelum menguadratkan jarak.",
+        "text": "Contoh: positif tiga dan negatif lima mikrocoulomb terpisah dua puluh sentimeter. Ditanya gayanya. Rumus Coulomb butuh q satu, q dua, dan r. Semuanya ada, tetapi satuannya belum SI, jadi ubah dulu: mikrocoulomb ke coulomb, sentimeter ke meter.",
         "hl": [
-          "sebelum menguadratkan jarak"
+          "ubah dulu"
         ],
-        "pause": 0.7
+        "pause": 0.7,
+        "tts": "Contoh: positif tiga dan negatif lima mikrocoulomb terpisah dua puluh sentimeter. Ditanya gayanya. Rumus Coulomb butuh q satu, q dua, dan r. Semuanya ada, tetapi satuannya belum es i, jadi ubah dulu: mikrocoulomb ke coulomb, sentimeter ke meter."
       },
       {
-        "text": "Tiap muatan menarik pasangannya dengan gaya sekitar tiga koma empat newton. Kedua gaya segaris dan berlawanan arah.",
+        "text": "Baru masukkan ke rumus. Hasilnya sekitar tiga koma empat newton, tarik-menarik. Cek akal sehat: beberapa newton untuk muatan mikro sejarak sejengkal, besarnya wajar.",
         "hl": [
-          "berlawanan arah"
+          "Cek akal sehat"
         ],
         "pause": 1.0
       },
@@ -418,9 +419,9 @@ export const SCRIPT: SceneScript[] = [
     "tail": 1.6,
     "lines": [
       {
-        "text": "Sekarang kita hitung dua gaya pada satu muatan. Tentukan besar dan arah tiap gaya, lalu jumlahkan panahnya.",
+        "text": "Bila ada banyak muatan, gaya dari masing-masing dihitung sendiri-sendiri, lalu dijumlahkan sebagai panah.",
         "hl": [
-          "jumlahkan panahnya"
+          "dijumlahkan sebagai panah"
         ],
         "pause": 0.7
       },
@@ -432,16 +433,16 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Pada muatan ketiga, yang pertama menolak ke kanan sekitar nol koma empat tiga newton. Yang kedua menarik ke kiri sekitar satu koma tiga lima newton.",
+        "text": "Ditanya gaya total pada muatan ketiga. Gaya total butuh dua gaya, dan tiap gaya butuh jaraknya. Jadi langkah pertama justru jarak: nol koma lima dan nol koma dua meter.",
         "hl": [
-          "menarik ke kiri"
+          "langkah pertama justru jarak"
         ],
         "pause": 0.7
       },
       {
-        "text": "Dengan arah kanan positif, hasilnya sekitar nol koma sembilan dua newton ke kiri. Muatan yang lebih dekat menarik lebih kuat.",
+        "text": "Lalu tiap gaya: nol koma empat tiga newton ke kanan dan satu koma tiga lima newton ke kiri. Dengan kanan positif, totalnya minus nol koma sembilan dua newton, ke kiri.",
         "hl": [
-          "ke kiri"
+          "totalnya minus"
         ],
         "pause": 1.0
       },
@@ -453,9 +454,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Di antara keduanya, gaya berlawanan arah. Agar besarnya sama, jarak ke muatan besar harus dua kali jarak ke muatan kecil, jadi titiknya dua puluh sentimeter dari muatan besar.",
+        "text": "Berpikir dulu sebelum menghitung: di luar pasangan itu kedua gaya searah, jadi titiknya pasti di antara. Agar sama besar, jarak ke muatan yang empat kali lebih besar harus dua kali lebih jauh. Jadi dua puluh sentimeter dari muatan besar.",
         "hl": [
-          "dua kali"
+          "Berpikir dulu sebelum menghitung"
         ],
         "pause": 1.0
       },
@@ -499,37 +500,37 @@ export const SCRIPT: SceneScript[] = [
     "tail": 1.6,
     "lines": [
       {
-        "text": "Sekarang kita cari muatan dua bola yang saling menolak dari sudut tali saat keduanya diam.",
+        "text": "Soal klasik: dua bola bermuatan sama digantung dan saling menolak. Ditanya muatannya. Mulai dari yang ditanya: muatan ada di hukum Coulomb, yang butuh F dan r.",
         "hl": [
-          "sudut tali"
+          "Mulai dari yang ditanya"
         ],
         "pause": 0.7
       },
       {
-        "text": "Massa tiap bola dua gram dan panjang tiap tali lima puluh sentimeter. Keduanya bermuatan sama dan tiap tali menyimpang sepuluh derajat dari garis tegak.",
+        "text": "Diketahui massa tiap bola dua gram, tali lima puluh sentimeter, dan tiap tali menyimpang sepuluh derajat. F dan r tidak diberikan, jadi keduanya harus dicari dulu.",
         "hl": [
-          "dari garis tegak"
+          "harus dicari dulu"
         ],
         "pause": 0.7
       },
       {
-        "text": "Komponen vertikal tegangan mengimbangi berat, komponen mendatarnya mengimbangi gaya listrik. Bagi kedua persamaan untuk menghilangkan tegangan.",
+        "text": "F dicari dari keseimbangan. Bola diam, jadi komponen tegangan tali mengimbangi berat dan gaya listrik. Bagi kedua persamaan, tegangan hilang, dan F sama dengan m g tangen theta.",
         "hl": [
-          "menghilangkan tegangan"
+          "dari keseimbangan"
         ],
         "pause": 0.7
       },
       {
-        "text": "Gaya listrik sama dengan berat kali tangen sudut, sekitar tiga koma empat enam milinewton. Jarak antarbola dua kali simpangan mendatar, sekitar nol koma satu tujuh empat meter.",
+        "text": "r dicari dari geometri: dua kali L sinus theta. Sekarang jalan maju: F sekitar tiga koma empat enam milinewton, r sekitar nol koma satu tujuh empat meter.",
         "hl": [
-          "dua kali simpangan mendatar"
+          "dari geometri"
         ],
         "pause": 0.7
       },
       {
-        "text": "Ambil akar dari gaya kali kuadrat jarak dibagi k. Besar muatan tiap bola sekitar nol koma satu satu mikrocoulomb.",
+        "text": "Terakhir, balik rumus Coulomb: muatan sama dengan akar F kali r kuadrat dibagi k, sekitar nol koma satu satu mikrocoulomb. Rantainya: muatan butuh F dan r, F dari keseimbangan, r dari geometri.",
         "hl": [
-          "tiap bola"
+          "Rantainya"
         ],
         "pause": 1.0
       },
