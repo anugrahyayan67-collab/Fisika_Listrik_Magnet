@@ -16,6 +16,7 @@ import {ConductorE} from './ConductorE';
 import {Spread} from './Spread';
 import {Potenergy} from './Potenergy';
 import {Potential} from './Potential';
+import {EV} from './EV';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -40,7 +41,7 @@ export const SCENES: Record<string, React.FC> = {
   spread: Spread,
   potenergy: Potenergy,
   potential: Potential,
-  ev: Stub,
+  ev: EV,
   gradient: Stub,
   capacitor: Stub,
   capenergy: Stub,
