@@ -27,6 +27,7 @@ import {Lattice} from './Lattice';
 import {Intermol} from './Intermol';
 import {Debye} from './Debye';
 import {Activity} from './Activity';
+import {Current} from './Current';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -62,7 +63,7 @@ export const SCENES: Record<string, React.FC> = {
   intermol: Intermol,
   debye: Debye,
   activity: Activity,
-  current: Stub,
+  current: Current,
   drift: Stub,
   ohm: Stub,
   resistivity: Stub,
