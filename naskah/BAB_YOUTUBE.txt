@@ -1,64 +1,64 @@
-Listrik yang Bergerak — Magnet (Fisika Umum) · SCIENTIAN
+Listrik versi lengkap — Fisika Umum Bab 12–13 · SCIENTIAN
 
-00:00 Pembuka: kompas & aurora
+00:00 Pembuka: garam yang lenyap
 01:05 Peta video
 
 BAGIAN 1 · Prinsip & teori dasar
-01:53 Bab 01 · Dua jenis muatan
-02:56 Bab 02 · Terkuantisasi dan kekal
-04:44 Bab 03 · Konduktor dan isolator
-05:57 Bab 04 · Hukum Coulomb
-07:23 Bab 05 · Asas superposisi
-09:10 Bab 06 · Gaya antara dua ion
+01:56 Bab 01 · Dua jenis muatan
+03:02 Bab 02 · Terkuantisasi dan kekal
+05:44 Bab 03 · Konduktor dan isolator
+07:01 Bab 04 · Hukum Coulomb
+08:45 Bab 05 · Asas superposisi
+10:45 Bab 06 · Gaya antara dua ion
 
 BAGIAN 2 · Implementasi dalam kimia
-10:34 Bab 07 · Dari gaya ke medan
-12:19 Bab 08 · Garis medan
-13:54 Bab 09 · Dipol listrik
-15:38 Bab 10 · Gerak muatan dalam medan
-17:45 Bab 11 · Fluks listrik
-18:54 Bab 12 · Hukum Gauss
-20:57 Bab 13 · Konduktor dalam kesetimbangan
-22:20 Bab 14 · Medan dari muatan tersebar
+12:30 Bab 07 · Dari gaya ke medan
+14:30 Bab 08 · Garis medan
+16:08 Bab 09 · Dipol listrik
+17:34 Bab 10 · Gerak muatan dalam medan
+19:22 Bab 11 · Fluks listrik
+20:36 Bab 12 · Hukum Gauss
+22:40 Bab 13 · Konduktor dalam kesetimbangan
+24:11 Bab 14 · Medan dari muatan tersebar
 
 BAGIAN 3 · Penerapan di industri
-23:37 Bab 15 · Energi potensial listrik
-24:53 Bab 16 · Potensial listrik
-26:12 Bab 17 · Elektronvolt
-27:35 Bab 18 · Medan dan potensial
-28:56 Bab 19 · Kapasitor
-30:23 Bab 20 · Energi kapasitor dan gabungannya
-31:33 Bab 21 · Dielektrik
-33:00 Bab 22 · Coulomb di dalam pelarut
+25:19 Bab 15 · Energi potensial listrik
+26:36 Bab 16 · Potensial listrik
+27:46 Bab 17 · Elektronvolt
+29:19 Bab 18 · Medan dan potensial
+30:36 Bab 19 · Kapasitor
+32:13 Bab 20 · Energi kapasitor dan gabungannya
+34:01 Bab 21 · Dielektrik
+35:08 Bab 22 · Coulomb di dalam pelarut
 
 BAGIAN 4 · undefined
-34:20 Bab 23 · Ikatan polar dan momen dipol
-36:06 Bab 24 · Energi kisi kristal ion
-37:29 Bab 25 · Gaya antarmolekul
-38:53 Bab 26 · Awan ion dan perisai
-40:06 Bab 27 · Koefisien aktivitas
+36:41 Bab 23 · Ikatan polar dan momen dipol
+38:31 Bab 24 · Energi kisi kristal ion
+39:49 Bab 25 · Gaya antarmolekul
+41:17 Bab 26 · Awan ion dan perisai
+42:34 Bab 27 · Koefisien aktivitas
 
 BAGIAN 5 · undefined
-41:23 Bab 28 · Arus listrik
-42:43 Bab 29 · Kelajuan hanyut
-43:43 Bab 30 · Hukum Ohm
-44:25 Bab 31 · Hambat jenis dan suhu
-45:18 Bab 32 · Gambaran mikroskopik hambatan
-46:10 Bab 33 · Energi dan daya listrik
-47:17 Bab 34 · Listrik dan tubuh
+44:16 Bab 28 · Arus listrik
+45:36 Bab 29 · Kelajuan hanyut
+46:50 Bab 30 · Hukum Ohm
+47:28 Bab 31 · Hambat jenis dan suhu
+48:29 Bab 32 · Gambaran mikroskopik hambatan
+49:20 Bab 33 · Energi dan daya listrik
+50:31 Bab 34 · Listrik dan tubuh
 
 BAGIAN 6 · undefined
-47:59 Bab 35 · Ggl dan hambatan dalam
-49:03 Bab 36 · Seri dan paralel
-50:17 Bab 37 · Hukum Kirchhoff
-51:42 Bab 38 · Alat ukur listrik
-52:39 Bab 39 · Rangkaian RC
+51:10 Bab 35 · Ggl dan hambatan dalam
+53:00 Bab 36 · Seri dan paralel
+54:38 Bab 37 · Hukum Kirchhoff
+56:35 Bab 38 · Alat ukur listrik
+57:57 Bab 39 · Rangkaian RC
 
 BAGIAN 7 · undefined
-53:51 Bab 40 · Hantaran dalam larutan
-55:09 Bab 41 · Elektrolisis dan hukum Faraday
-56:13 Bab 42 · Sel Galvani: ggl dari reaksi kimia
-57:20 Bab 43 · Semikonduktor
-58:48 Bab 44 · Sel elektrokimia yang bekerja
+59:37 Bab 40 · Hantaran dalam larutan
+61:02 Bab 41 · Elektrolisis dan hukum Faraday
+62:35 Bab 42 · Sel Galvani: ggl dari reaksi kimia
+64:05 Bab 43 · Semikonduktor
+66:00 Bab 44 · Sel elektrokimia yang bekerja
 
-60:12 Bab 45 · Rangkuman
+67:27 Bab 45 · Rangkuman
