@@ -1838,7 +1838,7 @@ export const SCRIPT: SceneScript[] = [
     "tail": 1.6,
     "lines": [
       {
-        "text": "Sejauh ini muatan kita diam. Begitu muatan dibiarkan mengalir, lahirlah arus listrik, dan dari sanalah lampu, baterai, dan elektrolisis bekerja.",
+        "text": "Sejauh ini muatan kita diam. Begitu muatan dibiarkan mengalir, lahirlah arus listrik.",
         "hl": [
           "arus listrik"
         ],
@@ -1852,7 +1852,7 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Arus satu ampere berarti sekitar enam miliar miliar elektron melewati penampang setiap detik. Tetapi itu baru sepersepuluh ribu mol: perlu dua puluh tujuh jam untuk mengalirkan satu mol elektron.",
+        "text": "Arus satu ampere berarti sekitar enam miliar miliar elektron tiap detik, tetapi itu baru sepersepuluh ribu mol. Satu mol elektron butuh dua puluh tujuh jam.",
         "hl": [
           "dua puluh tujuh jam"
         ],
@@ -1873,9 +1873,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Kapasitas baterai ponsel tiga ribu miliampere jam adalah muatan sepuluh ribu delapan puluh coulomb, sekitar nol koma satu satu mol elektron. Baterai adalah reaktor kimia yang hasilnya dihitung dalam coulomb.",
+        "text": "Contoh: baterai ponsel tiga ribu miliampere jam. Berapa mol elektron yang dialirkannya? Mol dari muatan dibagi F, jadi kita butuh muatan dalam coulomb. Ubah dulu: tiga ampere kali tiga ribu enam ratus detik, sepuluh ribu delapan puluh coulomb, sekitar nol koma satu satu mol.",
         "hl": [
-          "reaktor kimia"
+          "Ubah dulu"
         ],
         "pause": 1.0
       }
@@ -1898,9 +1898,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Untuk kawat tembaga satu milimeter persegi berarus satu ampere, kelajuan hanyutnya hanya sekitar tujuh kali sepuluh pangkat minus lima meter per detik, kurang dari sepersepuluh milimeter per detik.",
+        "text": "Contoh: kawat tembaga satu milimeter persegi berarus satu ampere. Balik rumusnya untuk v: I dibagi n e A. Rapat elektron bebas tembaga delapan koma empat tujuh kali sepuluh pangkat dua puluh delapan per meter kubik, dan luas harus dalam meter persegi, sepuluh pangkat minus enam. Hasilnya sekitar tujuh kali sepuluh pangkat minus lima meter per detik.",
         "hl": [
-          "sepersepuluh milimeter per detik"
+          "Balik rumusnya untuk v"
         ],
         "pause": 0.7
       },
@@ -1951,13 +1951,6 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Contohnya, tegangan dua belas volt pada hambatan empat ohm menghasilkan arus tiga ampere.",
-        "hl": [
-          "tiga ampere"
-        ],
-        "pause": 0.7
-      },
-      {
         "text": "Hukum Ohm bukan hukum alam yang mendasar, melainkan sifat bahan tertentu. Lampu pijar, dioda, dan larutan elektrolit pada tegangan rendah tidak mematuhinya.",
         "hl": [
           "sifat bahan tertentu"
@@ -1983,9 +1976,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Kawat tembaga sepuluh meter dengan penampang satu milimeter persegi berhambatan sekitar nol koma satu tujuh ohm. Pada arus sepuluh ampere, tegangannya turun satu koma tujuh volt.",
+        "text": "Contoh: kawat tembaga sepuluh meter, penampang satu milimeter persegi. Rho tembaga satu koma enam delapan kali sepuluh pangkat minus delapan ohm meter, jadi luasnya juga harus dalam meter persegi. Hambatannya sekitar nol koma satu tujuh ohm.",
         "hl": [
-          "nol koma satu tujuh ohm"
+          "luasnya juga harus dalam meter persegi"
         ],
         "pause": 0.7
       },
@@ -2022,14 +2015,7 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Dari hambat jenis tembaga, waktu rata-rata antartumbukan sekitar dua koma lima kali sepuluh pangkat minus empat belas detik.",
-        "hl": [
-          "waktu rata-rata antartumbukan"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Dalam waktu itu elektron menempuh tiga puluh sembilan nanometer, melewati sekitar seratus lima puluh atom tanpa menabrak.",
+        "text": "Dari hambat jenis tembaga, waktu rata-rata antartumbukan sekitar dua koma lima kali sepuluh pangkat minus empat belas detik. Dalam waktu itu elektron menempuh tiga puluh sembilan nanometer, melewati sekitar seratus lima puluh atom tanpa menabrak.",
         "hl": [
           "seratus lima puluh atom"
         ],
@@ -2075,16 +2061,16 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Mengapa listrik dikirim dengan tegangan tinggi? Daya seratus kilowatt melalui kabel dua ohm pada dua ratus dua puluh volt membutuhkan arus empat ratus lima puluh lima ampere. Kalor yang hilang di kabel empat ratus tiga belas kilowatt, lebih besar daripada daya yang dikirim.",
+        "text": "Mengapa listrik dikirim dengan tegangan tinggi? Ditanya kalor yang hilang di kabel dua ohm saat mengirim seratus kilowatt. Kalor di kabel adalah I kuadrat R, jadi kita butuh arus, dan arus adalah daya dibagi tegangan.",
         "hl": [
-          "tegangan tinggi"
+          "kita butuh arus"
         ],
         "pause": 0.7
       },
       {
-        "text": "Pada dua puluh kilovolt, arusnya hanya lima ampere dan kalor yang hilang tinggal lima puluh watt. Rugi sebanding dengan kuadrat arus, maka tegangan dinaikkan agar arus kecil.",
+        "text": "Pada dua ratus dua puluh volt, arusnya empat ratus lima puluh lima ampere dan kalornya empat ratus tiga belas kilowatt, lebih besar dari yang dikirim. Pada dua puluh kilovolt, arusnya lima ampere dan kalornya tinggal lima puluh watt.",
         "hl": [
-          "kuadrat arus"
+          "lima puluh watt"
         ],
         "pause": 1.0
       }
@@ -2114,7 +2100,7 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Bila kulit basah, hambatannya turun menjadi sekitar seribu lima ratus ohm, dan arusnya melonjak menjadi seratus lima puluh miliampere. Itulah sebabnya alat listrik tidak boleh disentuh dengan tangan basah.",
+        "text": "Bila kulit basah, hambatannya turun menjadi sekitar seribu lima ratus ohm, dan arusnya melonjak menjadi seratus lima puluh miliampere. Jangan sentuh alat listrik dengan tangan basah.",
         "hl": [
           "tangan basah"
         ],
