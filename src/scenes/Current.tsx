@@ -39,7 +39,7 @@ export const Current: React.FC = () => {
 
   // jam: 1 mol elektron pada 1 A = 26,8 jam
   const clockIn = ramp(t, wordOf(2, 'Satu', 1) - 0.3, wordOf(2, 'Satu', 1) + 0.5) * (1 - up);
-  const hours = 26.8 * ramp(t, wordOf(2, 'Satu', 1) + 0.2, wordOf(2, 'jam') + 0.6, EASE_IN_OUT);
+  const hours = 26.8 * ramp(t, wordOf(2, 'Satu', 1) + 0.2, wordOf(2, 'jam'), EASE_IN_OUT);
 
   // B: larutan antara dua elektrode
   const cell = ramp(t, cue(4) - 0.1, cue(4) + 1.0);
