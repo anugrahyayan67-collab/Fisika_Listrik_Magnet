@@ -22,7 +22,7 @@ const precise = (sec: number) => `${formatTime(sec)}.${String(Math.floor((sec % 
 // ---------- Naskah voice-over (teleprompter) ----------
 const md: string[] = [];
 const words = TIMELINE.scenes.reduce((n, s) => n + s.tLines.reduce((m, l) => m + l.words.length, 0), 0);
-md.push('# Naskah Voice-Over — *Listrik yang Bergerak* (Fisika Umum: Magnet)');
+md.push('# Naskah Voice-Over — *Listrik* versi lengkap (Fisika Umum Bab 12–13)');
 md.push('');
 md.push(`Durasi total **${formatTime(TIMELINE.total)}** (${TIMELINE.total.toFixed(1)} dtk) · ${words} kata · tempo baca ±${SYLLABLES_PER_SECOND} suku kata/detik (±${Math.round((words / TIMELINE.scenes.reduce((n, s) => n + s.tLines.reduce((m, l) => m + (l.end - l.start), 0), 0)) * 60)} kata/menit saat berbicara).`);
 md.push('');
@@ -75,7 +75,7 @@ writeFileSync(
 
 // ---------- Daftar bab untuk deskripsi YouTube / LMS ----------
 const PART_NAMES: Record<number, string> = {1: 'Prinsip & teori dasar', 2: 'Implementasi dalam kimia', 3: 'Penerapan di industri'};
-const chapters: string[] = ['Listrik yang Bergerak — Magnet (Fisika Umum) · SCIENTIAN', ''];
+const chapters: string[] = ['Listrik versi lengkap — Fisika Umum Bab 12–13 · SCIENTIAN', ''];
 let lastPart = 0;
 for (const s of TIMELINE.scenes) {
   if (s.id === 'title' || s.id === 'outro') continue;
@@ -84,7 +84,7 @@ for (const s of TIMELINE.scenes) {
     lastPart = s.part;
   }
   if (!s.part && lastPart && s.chapter) chapters.push('');
-  chapters.push(`${formatTime(s.start)} ${s.chapter ? `Bab ${s.chapter} · ` : ''}${s.id === 'hook' ? 'Pembuka: kompas & aurora' : s.title}`);
+  chapters.push(`${formatTime(s.start)} ${s.chapter ? `Bab ${s.chapter} · ` : ''}${s.id === 'hook' ? 'Pembuka: garam yang lenyap' : s.title}`);
 }
 writeFileSync('naskah/BAB_YOUTUBE.txt', chapters.join('\n') + '\n');
 
