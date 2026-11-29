@@ -46,8 +46,9 @@ import {Electrolysis} from './Electrolysis';
 import {Galvanic} from './Galvanic';
 import {Semicond} from './Semicond';
 import {Cell} from './Cell';
+import {Recap} from './Recap';
 import {Outro} from './Outro';
-import {Stub} from './Stub';
+
 
 // Pemetaan id adegan di naskah → komponen visual (ditulis scripts/gen-index.py; Stub = belum dibuat).
 export const SCENES: Record<string, React.FC> = {
@@ -98,6 +99,6 @@ export const SCENES: Record<string, React.FC> = {
   galvanic: Galvanic,
   semicond: Semicond,
   cell: Cell,
-  recap: Stub,
+  recap: Recap,
   outro: Outro,
 };

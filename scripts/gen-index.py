@@ -11,7 +11,7 @@ imp = '\n'.join(f"import {{{names[i]}}} from './{names[i]}';" for i in have)
 body = '\n'.join(f"  {i}: {names[i] if i in have else 'Stub'}," for i in ids)
 open('src/scenes/index.ts', 'w').write(f"""import type React from 'react';
 {imp}
-import {{Stub}} from './Stub';
+{"import {Stub} from './Stub';" if len(have) < len(ids) else ''}
 
 // Pemetaan id adegan di naskah → komponen visual (ditulis scripts/gen-index.py; Stub = belum dibuat).
 export const SCENES: Record<string, React.FC> = {{
