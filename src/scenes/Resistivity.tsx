@@ -112,12 +112,11 @@ export const Resistivity: React.FC = () => {
         <g opacity={thermo}>
           {/* gelas penangas */}
           <path d="M190,640 L190,850 Q190,870 210,870 L470,870 Q490,870 490,850 L490,640" fill="none" stroke="#c8d3f0" strokeWidth={4} />
-          <rect x={194} y={mix(700, 690, heat)} width={292} height={mix(166, 176, heat)} rx={6} fill={heat > 0 ? C.heat : C.pot} opacity={0} />
-          <rect x={194} y={690} width={292} height={176} rx={6} fill={C.pot} opacity={0.3 * (1 - heat)} />
+                    <rect x={194} y={690} width={292} height={176} rx={6} fill={C.pot} opacity={0.3 * (1 - heat)} />
           <rect x={194} y={690} width={292} height={176} rx={6} fill={C.heat} opacity={0.3 * heat} />
           {Array.from({length: 6}, (_, k) => {
-            const ph = (((t * 0.5 + k / 6) % 1) + 1) % 1;
-            return <circle key={k} cx={230 + k * 45} cy={860 - 160 * ph} r={5} fill="#fff" opacity={heat * 0.6 * Math.sin(Math.PI * ph)} />;
+            const ph = (((t * (0.35 + 0.4 * heat) + k / 6) % 1) + 1) % 1;
+            return <circle key={k} cx={230 + k * 45 + 6 * Math.sin(t * 2 + k)} cy={860 - 160 * ph} r={4 + 2 * heat} fill="#fff" opacity={(0.25 + 0.4 * heat) * Math.sin(Math.PI * ph)} />;
           })}
           {/* probe platina */}
           <rect x={330} y={600} width={20} height={230} rx={8} fill="#cfd6e6" />

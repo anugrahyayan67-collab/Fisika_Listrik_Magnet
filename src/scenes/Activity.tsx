@@ -31,9 +31,10 @@ const NACL = mob(14, 10);
 const AGCL = mob(16, 200); // 8 pasang Ag⁺/Cl⁻ terlarut
 const SPEC = mob(14, 400); // K⁺ / NO₃⁻
 
-const pos = (m: Mob, t: number, amp = 26): [number, number] => {
+const pos = (m: Mob, t: number, amp0 = 26): [number, number] => {
+  const amp = amp0 * 1.8;
   const [x, y] = inBeaker(m.u, m.v);
-  return [x + amp * Math.sin(t * m.w + m.ph) + 10 * Math.sin(t * m.w * 2.1 + m.ph * 1.3), y + amp * 0.8 * Math.cos(t * m.w * 0.8 + m.ph * 1.7)];
+  return [x + amp * Math.sin(t * m.w * 1.6 + m.ph) + 10 * Math.sin(t * m.w * 2.1 + m.ph * 1.3), y + amp * 0.8 * Math.cos(t * m.w * 0.8 + m.ph * 1.7)];
 };
 
 /** Awan bermuatan lawan di sekitar ion (gradien radial). */

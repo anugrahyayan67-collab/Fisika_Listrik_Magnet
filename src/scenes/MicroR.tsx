@@ -143,9 +143,9 @@ export const MicroR: React.FC = () => {
         {/* B: deretan atom rapat */}
         <g opacity={dense}>
           {Array.from({length: NAT + 8}, (_, k) => (
-            <circle key={k} cx={DX0 + k * DSP} cy={400 + 1.5 * Math.sin(t * 7 + k)} r={2.6} fill={k < passed ? C.heat : '#7d5560'} opacity={k < passed ? 0.95 : 0.6} />
+            <circle key={k} cx={DX0 + k * DSP} cy={400 + 4 * Math.sin(t * 5 + k * 0.7)} r={2.6} fill={k < passed ? C.heat : '#7d5560'} opacity={k < passed ? 0.95 : 0.6} />
           ))}
-          <circle cx={DX0 + passed * DSP} cy={372} r={11} fill={C.pot} stroke="#fff" strokeWidth={2} />
+          <circle cx={DX0 + passed * DSP + 4 * Math.sin(t * 3)} cy={372 + 5 * Math.sin(t * 2.3)} r={11} fill={C.pot} stroke="#fff" strokeWidth={2} />
           <line x1={DX0} y1={372} x2={DX0 + passed * DSP} y2={372} stroke="#9fd4ff" strokeWidth={3} opacity={0.6} />
           <line x1={DX0} y1={450} x2={DX0 + NAT * DSP} y2={450} stroke={C.gold} strokeWidth={2.5} />
           <line x1={DX0} y1={438} x2={DX0} y2={462} stroke={C.gold} strokeWidth={2.5} />

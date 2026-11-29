@@ -67,7 +67,7 @@ export const Lattice: React.FC = () => {
 
   const appear = ramp(t, -0.2, 1.4, EASE_IN_OUT);
   // berayun pelan di antara sudut miring (tidak pernah tepat menghadap sisi kubus, agar ion tidak bertumpuk segaris)
-  const yaw = 0.62 + 0.24 * Math.sin(t * 0.22);
+  const yaw = 0.62 + 0.3 * Math.sin(t * 0.4);
   const pitch = 0.5 + 0.06 * Math.sin(t * 0.31);
 
   // sorotan tetangga bergantian
