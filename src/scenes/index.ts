@@ -15,6 +15,7 @@ import {Gauss} from './Gauss';
 import {ConductorE} from './ConductorE';
 import {Spread} from './Spread';
 import {Potenergy} from './Potenergy';
+import {Potential} from './Potential';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -38,7 +39,7 @@ export const SCENES: Record<string, React.FC> = {
   conductorE: ConductorE,
   spread: Spread,
   potenergy: Potenergy,
-  potential: Stub,
+  potential: Potential,
   ev: Stub,
   gradient: Stub,
   capacitor: Stub,
