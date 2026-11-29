@@ -355,9 +355,10 @@ export const Board: React.FC<{
   width?: number;
   size?: number;
 }> = ({t, op, items, title, accent = C.cyan, x = 1490, y = 500, width = 640, size = 28}) => {
-  if (op <= 0.001) return null;
+  const first = items.length ? ramp(t, items[0].at - 0.5, items[0].at + 0.1) : 1;
+  if (op * first <= 0.001) return null;
   return (
-    <Card x={x} y={y} opacity={op} accent={accent} style={{padding: '22px 30px', width}}>
+    <Card x={x} y={y} opacity={op * first} accent={accent} style={{padding: '22px 30px', width}}>
       {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 12, textTransform: 'uppercase'}}>{title}</div> : null}
       {items.map((it, i) => {
         const p = ramp(t, it.at - 0.15, it.at + 0.45);
