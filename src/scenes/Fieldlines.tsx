@@ -65,8 +65,9 @@ export const Fieldlines: React.FC = () => {
   const d1 = (xs - X0) / PXC;
   const d2 = (xs - xN) / PXC;
   const k = 8000;
-  const e1 = Math.abs(d1) < 0.8 ? 0 : Math.sign(d1) * Math.min(220, (9 / (d1 * d1)) * k);
-  const e2 = Math.abs(d2) < 0.8 ? 0 : -Math.sign(d2) * Math.min(220, (4 / (d2 * d2)) * k);
+  const near = (d: number) => Math.min(1, Math.max(0, (Math.abs(d) - 0.6) / 1.2)) ** 2; // memudar mulus saat melewati muatan
+  const e1 = Math.sign(d1) * Math.min(220, (9 / Math.max(d1 * d1, 0.01)) * k) * near(d1);
+  const e2 = -Math.sign(d2) * Math.min(220, (4 / Math.max(d2 * d2, 0.01)) * k) * near(d2);
 
   return (
     <AbsoluteFill style={{opacity: out}}>
@@ -81,8 +82,17 @@ export const Fieldlines: React.FC = () => {
           <g opacity={like}>
             <Pt x={820} y={AY} r={36} sign={1} t={t} />
           </g>
-          <Tag x={380} y={AY - 90} text={like > 0.5 ? '+q' : '+2q · 16 garis'} color={C.heat} op={ramp(t, wordOf(2, 'Banyaknya') - 0.3, wordOf(2, 'Banyaknya') + 0.4)} />
-          <Tag x={820} y={AY - 90} text={like > 0.5 ? '+q' : '−q · 8 garis'} color={like > 0.5 ? C.heat : C.pot} op={ramp(t, wordOf(2, 'Banyaknya') - 0.3, wordOf(2, 'Banyaknya') + 0.4)} />
+          {(() => {
+            const tg = ramp(t, wordOf(2, 'Banyaknya') - 0.3, wordOf(2, 'Banyaknya') + 0.4);
+            return (
+              <>
+                <Tag x={380} y={AY - 90} text="+2q · 16 garis" color={C.heat} op={tg * (1 - like)} />
+                <Tag x={820} y={AY - 90} text="−q · 8 garis" color={C.pot} op={tg * (1 - like)} />
+                <Tag x={380} y={AY - 90} text="+q" color={C.heat} op={tg * like} />
+                <Tag x={820} y={AY - 90} text="+q" color={C.heat} op={tg * like} />
+              </>
+            );
+          })()}
           {/* singgung */}
           <g opacity={tan}>
             <circle cx={pA[0]} cy={pA[1]} r={9} fill={C.gold} />

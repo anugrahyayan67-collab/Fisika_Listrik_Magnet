@@ -33,13 +33,17 @@ export const Coulomb: React.FC = () => {
   const r = mix(240, 480, dbl);
   const x1 = 620 - r / 2;
   const x2 = 620 + r / 2;
-  const s2 = ex > 0.5 ? -1 : 1; // muatan kanan: + (pengantar, sejenis) → − (contoh, tarik)
-  const qs: Q[] = [
+  // muatan kanan: + (pengantar, sejenis) → − (contoh, tarik); dua versi garis medan bersilang-pudar
+  const qsL: Q[] = [
     {p: [x1, CY], q: 1},
-    {p: [x2, CY], q: s2},
+    {p: [x2, CY], q: 1},
   ];
-  const lines = fieldLines(qs, 0, 14, {box: [60, 1180, 150, 860]});
-  const lines2 = s2 > 0 ? fieldLines(qs, 1, 14, {box: [60, 1180, 150, 860]}) : [];
+  const qsU: Q[] = [
+    {p: [x1, CY], q: 1},
+    {p: [x2, CY], q: -1},
+  ];
+  const linesL = [...fieldLines(qsL, 0, 14, {box: [60, 1180, 150, 860]}), ...fieldLines(qsL, 1, 14, {box: [60, 1180, 150, 860]})];
+  const linesU = fieldLines(qsU, 0, 14, {box: [60, 1180, 150, 860]});
   const fLen = (240 * 240 * 90) / (r * r); // panjang panah ∝ 1/r²
   const fOp = ramp(t, cue(1) + 0.4, cue(1) + 1.2);
 
@@ -74,8 +78,8 @@ export const Coulomb: React.FC = () => {
 
         {/* B: dua muatan + garis medan + panah gaya */}
         <g opacity={sB}>
-          <FieldLines lines={lines} p={ramp(t, cue(1) - 0.2, cue(1) + 1.6)} t={t} op={0.85} />
-          {lines2.length ? <FieldLines lines={lines2} p={ramp(t, cue(1) - 0.2, cue(1) + 1.6)} t={t} op={0.85 * (1 - ex)} /> : null}
+          <FieldLines lines={linesL} p={ramp(t, cue(1) - 0.2, cue(1) + 1.6)} t={t} op={0.85 * (1 - ex)} />
+          <FieldLines lines={linesU} p={ramp(t, cue(1) - 0.2, cue(1) + 1.6)} t={t} op={0.85 * ex} />
           <Pt x={x1} y={CY} r={34} sign={1} t={t} />
           <g opacity={1 - ex}>
             <Pt x={x2} y={CY} r={34} sign={1} t={t} />
@@ -84,20 +88,28 @@ export const Coulomb: React.FC = () => {
             <Pt x={x2} y={CY} r={34} sign={-1} t={t} />
           </g>
           {/* panah gaya: tolak (pengantar) / tarik (contoh) */}
-          <g opacity={fOp}>
-            <line x1={x1 - 40 * (1 - ex) + 40 * ex} y1={CY} x2={x1 + (ex > 0.5 ? fLen : -fLen)} y2={CY} stroke={C.force} strokeWidth={7} />
-            <Head x={x1 + (ex > 0.5 ? fLen : -fLen)} y={CY} ang={ex > 0.5 ? 0 : 180} color={C.force} s={15} />
-            <line x1={x2 + 40 * (1 - ex) - 40 * ex} y1={CY} x2={x2 + (ex > 0.5 ? -fLen : fLen)} y2={CY} stroke={C.force} strokeWidth={7} />
-            <Head x={x2 + (ex > 0.5 ? -fLen : fLen)} y={CY} ang={ex > 0.5 ? 180 : 0} color={C.force} s={15} />
-          </g>
+          {[0, 1].map((m) => (
+            <g key={m} opacity={fOp * (m ? ex : 1 - ex)}>
+              <line x1={x1 + (m ? 40 : -40)} y1={CY} x2={x1 + (m ? fLen : -fLen)} y2={CY} stroke={C.force} strokeWidth={7} />
+              <Head x={x1 + (m ? fLen : -fLen)} y={CY} ang={m ? 0 : 180} color={C.force} s={15} />
+              <line x1={x2 + (m ? -40 : 40)} y1={CY} x2={x2 + (m ? -fLen : fLen)} y2={CY} stroke={C.force} strokeWidth={7} />
+              <Head x={x2 + (m ? -fLen : fLen)} y={CY} ang={m ? 180 : 0} color={C.force} s={15} />
+            </g>
+          ))}
           {/* penanda jarak r */}
           <g opacity={fOp}>
             <line x1={x1} y1={CY + 110} x2={x2} y2={CY + 110} stroke={C.ink} strokeWidth={2.5} />
             <line x1={x1} y1={CY + 95} x2={x1} y2={CY + 125} stroke={C.ink} strokeWidth={2.5} />
             <line x1={x2} y1={CY + 95} x2={x2} y2={CY + 125} stroke={C.ink} strokeWidth={2.5} />
-            <Label x={620} y={CY + 145} size={32} color={C.ink} font="serif" italic>
-              {ex > 0.5 ? 'r = 0,20 m' : dbl > 0.5 ? '2r' : 'r'}
-            </Label>
+            {[
+              {s: 'r', o: (1 - ex) * (1 - dbl)},
+              {s: '2r', o: (1 - ex) * dbl},
+              {s: 'r = 0,20 m', o: ex},
+            ].map((l) => (
+              <Label key={l.s} x={620} y={CY + 145} size={32} color={C.ink} font="serif" italic opacity={l.o}>
+                {l.s}
+              </Label>
+            ))}
           </g>
           <Tag x={620} y={CY - 150} text="F → F/4" color={C.force} op={ramp(t, wordOf(2, 'seperempat') - 0.2, wordOf(2, 'seperempat') + 0.4) * (1 - ex)} size={32} />
           <Tag x={x1} y={CY - 90} text="+3,0 μC" color={C.heat} op={ex} />

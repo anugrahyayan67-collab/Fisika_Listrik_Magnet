@@ -55,7 +55,7 @@ export const Superpose: React.FC = () => {
   const BS = 2400;
   const bx2 = BX0 + 0.3 * BS;
   const slide = ramp(t, cue(4) + 0.6, cue(5) + 2.2, EASE_IN_OUT);
-  const xu = mix(BX0 - 160, BX0 + 0.2 * BS, slide) + (slide < 1 ? 0 : 4 * Math.sin(t * 3));
+  const xu = mix(BX0 - 160, BX0 + 0.2 * BS, slide) + 4 * Math.sin(t * 3) * slide ** 4;
   const xm = (xu - BX0) / BS;
   const F1 = (dx: number) => (dx === 0 ? 0 : Math.sign(dx) / (dx * dx));
   const fa = 4 * F1(xm) * 1.6;

@@ -99,12 +99,16 @@ export const Field: React.FC = () => {
           <g opacity={qIn * (1 - ex6)}>
             <Pt x={tx} y={ty} r={mix(14, 20, dbl)} sign={1} t={t} glow={false} />
             <ArrowV x={tx} y={ty} dx={Math.cos(th) * F0 * (1 + dbl)} dy={Math.sin(th) * F0 * (1 + dbl)} color={C.force} w={6} />
-            <Label x={tx + 40} y={ty - 40} size={26} color={C.heat} font="serif" italic>
-              {dbl > 0.5 ? '2q₀' : 'q₀'}
-            </Label>
-            <Label x={tx + Math.cos(th) * (F0 * (1 + dbl) + 40)} y={ty + Math.sin(th) * (F0 * (1 + dbl) + 40)} size={26} color={C.force} font="serif" italic>
-              {dbl > 0.5 ? '2F' : 'F'}
-            </Label>
+            {[0, 1].map((m) => (
+              <g key={m} opacity={m ? dbl : 1 - dbl}>
+                <Label x={tx + 40} y={ty - 40} size={26} color={C.heat} font="serif" italic>
+                  {m ? '2q₀' : 'q₀'}
+                </Label>
+                <Label x={tx + Math.cos(th) * (F0 * (1 + dbl) + 40)} y={ty + Math.sin(th) * (F0 * (1 + dbl) + 40)} size={26} color={C.force} font="serif" italic>
+                  {m ? '2F' : 'F'}
+                </Label>
+              </g>
+            ))}
           </g>
           <g opacity={neg * (1 - ex6)}>
             <Pt x={nx} y={ny} r={16} sign={-1} t={t} glow={false} />

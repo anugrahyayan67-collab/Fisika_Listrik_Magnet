@@ -24,7 +24,7 @@ export const Spread: React.FC = () => {
   const cut = ramp(t, cue(0) + 0.6, cue(0) + 2.2);
   // titik P bergerak sepanjang sumbu pada baris 3 (menunjukkan puncak)
   const zMove = ramp(t, cue(3) + 0.2, cue(3) + 4, EASE_IN_OUT);
-  const zpx = cue(3) < t ? mix(10, 700, 0.5 - 0.5 * Math.cos(Math.PI * 2 * zMove)) : 420;
+  const zpx = 420 + 300 * Math.sin(Math.PI * 2 * zMove); // 420 → 720 → 420 → 120 → 420, tanpa lompatan
   const PX = RCX + zpx;
   const PY = RCY;
   const dE = ramp(t, cue(1) - 0.2, cue(1) + 0.8);

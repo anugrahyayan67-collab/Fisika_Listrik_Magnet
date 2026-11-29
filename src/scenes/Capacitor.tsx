@@ -31,7 +31,7 @@ export const Capacitor: React.FC = () => {
   const yTop = 470 - gap / 2;
   const yBot = 470 + gap / 2;
   const nQ = Math.round((8 + 5 * wide + 5 * narrow) * charge);
-  const flowOn = charge > 0.02 && charge < 0.98 ? 1 : 0.25;
+  const flowOn = 0.25 + 0.75 * Math.min(1, charge / 0.06) * Math.min(1, (1 - charge) / 0.06);
   const topWire: P[] = [[cx, yTop - 14], [cx, 200], [200, 200], [200, 400]];
   const botWire: P[] = [[200, 540], [200, 760], [cx, 760], [cx, yBot + 14]];
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, interpolateColors} from 'remotion';
 import {EASE_IN_OUT, mix, ramp} from '../anim';
 import {Board, Charge as Pt, Head, Plan, Steps, slot} from '../components/elec';
 import {Frac, Label, Stage, Sup} from '../components/primitives';
@@ -55,7 +55,7 @@ export const ConductorE: React.FC = () => {
               </g>
             );
           })}
-          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={30} fill="#3a4672" opacity={0.85} stroke={surf > 0.5 ? C.gold : '#c8cfe6'} strokeWidth={3 + 2 * surf} />
+          <rect x={BX0} y={BY0} width={BX1 - BX0} height={BY1 - BY0} rx={30} fill="#3a4672" opacity={0.85} stroke={interpolateColors(Math.min(1, Math.max(0, surf)), [0, 1], ['#c8cfe6', C.gold])} strokeWidth={3 + 2 * surf} />
           {/* ion + tetap, elektron bergeser ke kiri */}
           {Array.from({length: 20}, (_, k) => {
             const cx = BX0 + 60 + (k % 5) * 75;
@@ -149,7 +149,7 @@ export const ConductorE: React.FC = () => {
           {/* meter medan permukaan */}
           <g transform="translate(1000 760)">
             <rect x={0} y={-420} width={40} height={420} rx={20} fill="#1b2550" stroke={C.faint} strokeWidth={2} />
-            <rect x={0} y={-420 * charge} width={40} height={420 * charge} rx={20} fill={charge > 0.95 ? C.heat : C.force} />
+            <rect x={0} y={-420 * charge} width={40} height={420 * charge} rx={20} fill={interpolateColors(Math.min(1, Math.max(0, (charge - 0.85) / 0.15)), [0, 1], [C.force, C.heat])} />
             <line x1={-10} y1={-400} x2={50} y2={-400} stroke={C.heat} strokeWidth={3} />
             <Label x={60} y={-400} size={22} color={C.heat} font="mono" anchor="start">
               3 × 10⁶ N/C

@@ -65,7 +65,8 @@ export const Potential: React.FC = () => {
           {/* muatan uji q₀ → 2q₀ di titik yang sama */}
           <g opacity={1 - hill}>
             <Pt x={QX + 300} y={QY} r={mix(14, 20, dbl)} sign={1} t={t} glow={false} />
-            <Tag x={QX + 300} y={QY - 70} text={dbl > 0.5 ? '2q₀ → 2U' : 'q₀ → U'} color={C.kin} size={28} />
+            <Tag x={QX + 300} y={QY - 70} text="q₀ → U" color={C.kin} size={28} op={1 - dbl} />
+            <Tag x={QX + 300} y={QY - 70} text="2q₀ → 2U" color={C.kin} size={28} op={dbl} />
             <Tag x={QX + 300} y={QY + 70} text="U/q₀ tetap" color={C.spr} size={28} op={ramp(t, cue(1) - 0.2, cue(1) + 0.4)} />
           </g>
           {/* bola menggelinding turun */}

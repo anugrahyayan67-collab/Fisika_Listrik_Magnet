@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, interpolateColors} from 'remotion';
 import {EASE_IN_OUT, ramp} from '../anim';
 import {Board, Charge as Pt, FieldLines, Head, Steps, fieldLines, slot} from '../components/elec';
 import {Label, Stage} from '../components/primitives';
@@ -47,13 +47,13 @@ export const Flux: React.FC = () => {
       <Stage>
         <g opacity={sA}>
           {ys.map((y, k) => {
-            const hit = hits(y);
+            const hit = Math.min(1, Math.max(0, (fy + 12 - Math.abs(y - CY)) / 24)); // lunak: tanpa ganti warna mendadak
             const ph = (((t * 0.4 + k * 0.11) % 1) + 1) % 1;
             return (
               <g key={k}>
-                <line x1={90} y1={y} x2={1130} y2={y} stroke={hit ? C.force : C.faint} strokeOpacity={hit ? 0.85 : 0.6} strokeWidth={hit ? 3 : 2} />
-                <Head x={1130} y={y} ang={0} color={hit ? C.force : C.faint} s={9} />
-                <circle cx={90 + 1040 * ph} cy={y} r={hit ? 4.5 : 3} fill="#fff" opacity={(hit ? 0.85 : 0.35) * Math.min(1, ph * 6) * (1 - ph)} />
+                <line x1={90} y1={y} x2={1130} y2={y} stroke={interpolateColors(hit, [0, 1], [C.faint, C.force])} strokeOpacity={0.6 + 0.25 * hit} strokeWidth={2 + hit} />
+                <Head x={1130} y={y} ang={0} color={interpolateColors(hit, [0, 1], [C.faint, C.force])} s={9} />
+                <circle cx={90 + 1040 * ph} cy={y} r={3 + 1.5 * hit} fill="#fff" opacity={(0.35 + 0.5 * hit) * Math.min(1, ph * 6) * (1 - ph)} />
               </g>
             );
           })}

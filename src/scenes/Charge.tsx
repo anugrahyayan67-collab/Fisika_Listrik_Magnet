@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill} from 'remotion';
+import {AbsoluteFill, interpolateColors} from 'remotion';
 import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
 import {Board, Charge as Pt, Head, Tag, slot} from '../components/elec';
 import {Glow, Label, Stage} from '../components/primitives';
@@ -136,10 +136,12 @@ export const Charge: React.FC = () => {
           })}
           </g>
           <g opacity={ramp(t, cue(4), cue(4) + 0.5)}>
-            <rect x={380} y={790} width={440} height={64} rx={32} fill="rgba(10,16,36,0.85)" stroke={zero > 0.5 ? C.gold : C.faint} strokeWidth={2.5} />
-            <Label x={600} y={822} size={32} color={C.ink} font="mono">
-              {`${cnt29} p⁺ · ${cnt29} e⁻ → ${zero > 0.5 ? '0 C' : '…'}`}
+            <rect x={380} y={790} width={440} height={64} rx={32} fill="rgba(10,16,36,0.85)" stroke={interpolateColors(Math.min(1, Math.max(0, zero)), [0, 1], [C.faint, C.gold])} strokeWidth={2.5} />
+            <Label x={700} y={822} size={30} color={C.ink} font="mono" anchor="end">
+              {`${cnt29} p⁺ · ${cnt29} e⁻ →`}
             </Label>
+            <Label x={716} y={822} size={30} color={C.ink} font="mono" anchor="start" opacity={1 - Math.min(1, Math.max(0, zero))}>…</Label>
+            <Label x={716} y={822} size={30} color={C.gold} font="mono" anchor="start" opacity={Math.min(1, Math.max(0, zero))}>0 C</Label>
           </g>
         </g>
         {/* D: gesekan */}

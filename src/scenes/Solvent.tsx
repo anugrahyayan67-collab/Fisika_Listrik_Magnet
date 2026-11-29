@@ -133,7 +133,12 @@ export const Solvent: React.FC = () => {
             const a = k * 2.4;
             const x = x0 + away * 380 * Math.cos(a);
             const y = y0 + away * 300 * Math.sin(a);
-            return <Ion key={k} x={Math.max(110, Math.min(1130, x))} y={Math.max(190, Math.min(840, y))} r={na ? 18 : 25} label="" color={na ? C.work : C.spr} t={t} />;
+            const fade = 1 - Math.min(1, Math.max(0, (away - 0.55) / 0.45)); // menyebar lalu memudar, tidak menempel di tepi
+            return (
+              <g key={k} opacity={fade}>
+                <Ion x={x} y={y} r={na ? 18 : 25} label="" color={na ? C.work : C.spr} t={t} />
+              </g>
+            );
           })}
           <Label x={600} y={860} size={30} color={C.gold} opacity={ramp(t, wordOf(6, 'tetapan') - 0.2, wordOf(6, 'tetapan') + 0.6)}>
             jawabannya: tetapan dielektrik air ≈ 78,5
