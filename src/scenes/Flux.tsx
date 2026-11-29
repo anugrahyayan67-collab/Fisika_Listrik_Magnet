@@ -126,7 +126,7 @@ export const Flux: React.FC = () => {
         rows={[
           {at: cue(3) + 0.3, node: <>E = 500 N/C, A = 0,20 m², θ = 60°</>},
           {at: wordOf(3, 'kali'), node: <>Φ = (500)(0,20)(cos 60°)</>},
-          {at: wordOf(3, 'puluh'), node: <>Φ = 50 N·m²/C</>, hl: true},
+          {at: wordOf(3, 'puluh', 1), node: <>Φ = 50 N·m²/C</>, hl: true},
         ]}
       />
       <Board

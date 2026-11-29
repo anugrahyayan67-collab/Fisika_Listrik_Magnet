@@ -193,7 +193,7 @@ export const Motion: React.FC = () => {
             {id: 'a', label: 'percepatan a', value: '1,8 × 10¹⁵', x: 1340, y: 340, ask: wordOf(4, 'butuh'), solve: wordOf(5, 'percepatannya')},
             {id: 'tt', label: 'waktu t', value: '2,0 ns', x: 1660, y: 340, ask: wordOf(4, 'butuh') + 0.3, solve: wordOf(5, 'waktunya')},
             {id: 'aa', label: 'e, E, m', value: 'a = eE/m', x: 1340, y: 470, ask: wordOf(4, 'Percepatan', 1), given: true},
-            {id: 'tb', label: 'L, vₓ', value: 't = L/vₓ', x: 1660, y: 470, ask: wordOf(4, 'Waktu'), given: true},
+            {id: 'tb', label: 'L, vₓ', value: 't = L/vₓ', x: 1660, y: 470, ask: wordOf(4, 'Waktu', 1), given: true},
           ]}
           edges={[
             ['a', 'y'],
