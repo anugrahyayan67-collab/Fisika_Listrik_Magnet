@@ -251,7 +251,7 @@ export const Resistor: React.FC<{x: number; y: number; rot?: number; label?: str
     <g opacity={op} transform={`translate(${x},${y}) rotate(${rot})`}>
       <rect x={-len / 2 - 4} y={-24} width={len + 8} height={48} fill={C.bg} />
       {h > 0.01 ? <path d={zig} fill="none" stroke={C.press} strokeOpacity={0.3 * h} strokeWidth={18} strokeLinejoin="round" /> : null}
-      <path d={zig} fill="none" stroke={h > 0.01 ? C.press : '#c8cfe6'} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={zig} fill="none" stroke={interpolateColors(Math.min(1, h * 3), [0, 1], ['#c8cfe6', C.press])} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round" />
       {label ? (
         <text x={0} y={-42} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontWeight={600} fontSize={24} fill={C.ink} transform={`rotate(${-rot},0,-42)`}>
           {label}

@@ -29,6 +29,7 @@ import {Debye} from './Debye';
 import {Activity} from './Activity';
 import {Current} from './Current';
 import {Drift} from './Drift';
+import {Ohm} from './Ohm';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -66,7 +67,7 @@ export const SCENES: Record<string, React.FC> = {
   activity: Activity,
   current: Current,
   drift: Drift,
-  ohm: Stub,
+  ohm: Ohm,
   resistivity: Stub,
   microR: Stub,
   power: Stub,
