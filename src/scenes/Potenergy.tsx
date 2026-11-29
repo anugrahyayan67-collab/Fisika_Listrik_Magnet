@@ -193,7 +193,7 @@ export const Potenergy: React.FC = () => {
         rows={[
           {at: cue(5) + 0.2, node: <>q₁ = 5 × {ten('−9')} C, q₂ = 2 × {ten('−6')} C, r = 0,30 m</>},
           {at: wordOf(5, 'hasilnya'), node: <>U = <Frac n={<>(8,99 × {ten(9)})(5 × {ten('−9')})(2 × {ten('−6')})</>} d="0,30" /></>},
-          {at: wordOf(5, 'tiga'), node: <>U ≈ 3,0 × {ten('−4')} J = 0,30 mJ</>, hl: true},
+          {at: wordOf(5, 'tiga', 1), node: <>U ≈ 3,0 × {ten('−4')} J = 0,30 mJ</>, hl: true},
         ]}
       />
       <Board
