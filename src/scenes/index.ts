@@ -18,6 +18,7 @@ import {Potenergy} from './Potenergy';
 import {Potential} from './Potential';
 import {EV} from './EV';
 import {Gradient} from './Gradient';
+import {Capacitor} from './Capacitor';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -44,7 +45,7 @@ export const SCENES: Record<string, React.FC> = {
   potential: Potential,
   ev: EV,
   gradient: Gradient,
-  capacitor: Stub,
+  capacitor: Capacitor,
   capenergy: Stub,
   dielectric: Stub,
   solvent: Stub,
