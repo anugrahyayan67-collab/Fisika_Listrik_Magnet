@@ -2254,6 +2254,20 @@ export const SCRIPT: SceneScript[] = [
           "hambatan dalamnya membesar"
         ],
         "pause": 1.0
+      },
+      {
+        "text": "Aki mobil bertegangan dua belas koma enam volt tanpa beban turun menjadi sepuluh koma enam volt saat motor starter menarik lima puluh ampere. Selisih dua volt itu jatuh di hambatan dalam, jadi r sama dengan dua volt dibagi lima puluh ampere, nol koma nol empat ohm.",
+        "hl": [
+          "nol koma nol empat ohm"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Bila kedua kutubnya terhubung singkat, hanya hambatan dalam itu yang membatasi arus: tiga ratus lima belas ampere, cukup untuk melelehkan kunci pas. Daya terbesar ke beban, sekitar satu kilowatt, didapat saat hambatan beban sama dengan hambatan dalam.",
+        "hl": [
+          "terhubung singkat"
+        ],
+        "pause": 1.0
       }
     ]
   },
@@ -2298,6 +2312,20 @@ export const SCRIPT: SceneScript[] = [
         "text": "Arus lebih banyak memilih jalan yang mudah, tetapi tidak seluruhnya. Hambatan pengganti paralel selalu lebih kecil daripada cabang terkecilnya.",
         "hl": [
           "memilih jalan yang mudah"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Rangkaian gabungan diselesaikan dari dalam ke luar. Enam dan tiga ohm yang paralel setara dua ohm. Ditambah empat ohm yang seri, totalnya enam ohm, sehingga baterai dua belas volt mengalirkan dua ampere.",
+        "hl": [
+          "dari dalam ke luar"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Tegangan di bagian paralel dua ampere kali dua ohm, empat volt. Arus terbagi: nol koma enam tujuh ampere lewat enam ohm dan satu koma tiga tiga ampere lewat tiga ohm. Jumlahnya kembali dua ampere.",
+        "hl": [
+          "Jumlahnya kembali dua ampere"
         ],
         "pause": 0.7
       },
@@ -2355,6 +2383,13 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
+        "text": "Dari kedua persamaan simpal, nyatakan I satu dan I dua dalam I tiga, lalu masukkan ke persamaan titik cabang. Tiga persamaan, tiga anu, satu jawaban.",
+        "hl": [
+          "tiga anu"
+        ],
+        "pause": 0.7
+      },
+      {
         "text": "Hasilnya: arus tengah satu koma delapan lima ampere, arus kiri dua koma tiga satu ampere, dan arus kanan minus nol koma empat enam ampere.",
         "hl": [
           "minus nol koma empat enam"
@@ -2365,6 +2400,13 @@ export const SCRIPT: SceneScript[] = [
         "text": "Tanda minus bukan kesalahan. Artinya arus kanan mengalir berlawanan dengan tebakan kita, masuk ke kutub positif baterai enam volt. Baterai kecil itu sedang diisi oleh baterai besar.",
         "hl": [
           "Tanda minus bukan kesalahan"
+        ],
+        "pause": 1.0
+      },
+      {
+        "text": "Neraca energinya cocok: baterai dua belas volt memberi dua puluh tujuh koma tujuh watt, baterai enam volt menyerap dua koma delapan watt, dan ketiga hambatan membuang dua puluh lima watt sebagai kalor.",
+        "hl": [
+          "Neraca energinya cocok"
         ],
         "pause": 1.0
       }
@@ -2383,6 +2425,13 @@ export const SCRIPT: SceneScript[] = [
         "text": "Untuk mengukur arus, amperemeter dipasang seri, sehingga hambatannya harus sangat kecil. Untuk mengukur tegangan, voltmeter dipasang paralel, sehingga hambatannya harus sangat besar.",
         "hl": [
           "dipasang seri"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Keduanya bisa dibuat dari satu galvanometer yang menyimpang penuh pada satu miliampere dan berhambatan lima puluh ohm. Pasang hambatan paralel nol koma nol lima ohm, dan ia menjadi amperemeter satu ampere. Pasang sembilan ribu sembilan ratus lima puluh ohm seri, dan ia menjadi voltmeter sepuluh volt.",
+        "hl": [
+          "satu galvanometer"
         ],
         "pause": 0.7
       },
@@ -2447,7 +2496,14 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Saat dikosongkan, tegangannya meluruh dengan tetapan waktu yang sama. Membran sel saraf juga rangkaian RC, dengan tau sekitar sepuluh milidetik, yang menentukan seberapa cepat sinyal saraf bisa naik turun.",
+        "text": "Saat dikosongkan, tegangannya meluruh dengan tetapan waktu yang sama. Defibrilator tujuh puluh mikrofarad yang dikosongkan melalui dada berhambatan lima puluh ohm punya tau tiga koma lima milidetik, arus awal seratus ampere, dan dalam enam belas milidetik tegangannya tinggal satu persen.",
+        "hl": [
+          "enam belas milidetik"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Membran sel saraf juga rangkaian RC, dengan tau sekitar sepuluh milidetik, yang menentukan seberapa cepat sinyal saraf bisa naik turun.",
         "hl": [
           "sepuluh milidetik"
         ],
