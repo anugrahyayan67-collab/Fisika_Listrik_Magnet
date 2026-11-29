@@ -137,30 +137,30 @@ export const Potenergy: React.FC = () => {
           <Label x={1130} y={Y0 + 30} size={24} color={C.muted} font="serif" italic>
             r
           </Label>
-          <Label x={X0 + 30} y={170} size={24} color={C.kin} font="serif" italic anchor="start">
+          <Label x={X0 - 22} y={180} size={26} color={C.kin} font="serif" italic anchor="start">
             U
           </Label>
-          <path d={Array.from({length: 60}, (_, i) => {
-            const r = 0.25 + (10 * i) / 59;
-            return `${i ? 'L' : 'M'}${sx(r).toFixed(1)},${Math.max(170, Y0 - Ux(r, 1)).toFixed(1)}`;
+          <path d={Array.from({length: 90}, (_, i) => {
+            const r = 1.12 * (10.5 / 1.12) ** (i / 89); // mulai dari U ≈ 270 px: tanpa potongan datar di atas
+            return `${i ? 'L' : 'M'}${sx(r).toFixed(1)},${(Y0 - Ux(r, 1)).toFixed(1)}`;
           }).join(' ')} fill="none" stroke={C.heat} strokeWidth={4} />
           <Label x={sx(1.6)} y={250} size={26} color={C.heat} anchor="start">
             sejenis: naik saat mendekat
           </Label>
-          <path d={Array.from({length: 80}, (_, i) => {
-            const r = 0.55 + (10 * i) / 79;
-            return `${i ? 'L' : 'M'}${sx(r).toFixed(1)},${Math.min(820, Math.max(170, Y0 - well(r))).toFixed(1)}`;
+          <path d={Array.from({length: 120}, (_, i) => {
+            const r = 0.66 * (10.5 / 0.66) ** (i / 119); // dinding tolak mulai dari U ≈ 270 px
+            return `${i ? 'L' : 'M'}${sx(r).toFixed(1)},${(Y0 - well(r)).toFixed(1)}`;
           }).join(' ')} fill="none" stroke={C.pot} strokeWidth={4} opacity={ramp(t, wordOf(6, 'berlainan') - 0.2, wordOf(6, 'berlainan') + 0.6)} />
           <Label x={sx(3.5)} y={Y0 + 120} size={26} color={C.pot} anchor="start" opacity={ramp(t, wordOf(6, 'berlainan'), wordOf(6, 'berlainan') + 0.6)}>
             berlainan: turun, membentuk lembah
           </Label>
           {/* bola di lembah = ikatan */}
           {(() => {
-            const r = mix(6, 1.05, roll) + 0.05 * Math.sin(t * 3) * roll;
+            const r = mix(6, 1.107, roll) + 0.05 * Math.sin(t * 3) * roll;
             return (
               <g opacity={ramp(t, cue(7), cue(7) + 0.5)}>
-                <Ion x={sx(r)} y={Math.min(800, Y0 - well(r)) - 26} r={22} label="" color={C.gold} t={t} />
-                <Label x={sx(1.05)} y={Math.min(800, Y0 - well(1.05)) + 50} size={26} color={C.gold} opacity={roll}>
+                <Ion x={sx(r)} y={Y0 - well(r) - 26} r={22} label="" color={C.gold} t={t} />
+                <Label x={sx(1.107) + 50} y={Y0 - well(1.107) + 56} size={26} color={C.gold} anchor="start" opacity={roll}>
                   ikatan = lembah energi
                 </Label>
               </g>
