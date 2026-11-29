@@ -9,6 +9,7 @@ import {Ionforce} from './Ionforce';
 import {Field} from './Field';
 import {Fieldlines} from './Fieldlines';
 import {Dipole} from './Dipole';
+import {Motion} from './Motion';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -26,7 +27,7 @@ export const SCENES: Record<string, React.FC> = {
   field: Field,
   fieldlines: Fieldlines,
   dipole: Dipole,
-  motion: Stub,
+  motion: Motion,
   flux: Stub,
   gauss: Stub,
   conductorE: Stub,
