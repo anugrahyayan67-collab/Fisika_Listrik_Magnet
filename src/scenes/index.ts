@@ -1,37 +1,58 @@
 import type React from 'react';
-import {Generator} from './Generator';
-import {Hook} from './Hook';
-import {Induction} from './Induction';
-import {Lorentz} from './Lorentz';
-import {MRI} from './MRI';
-import {MassSpec} from './MassSpec';
-import {Motor} from './Motor';
-import {NMR} from './NMR';
-import {Oersted} from './Oersted';
-import {Outro} from './Outro';
-import {Poles} from './Poles';
-import {Recap} from './Recap';
-import {Roadmap} from './Roadmap';
-import {Spin} from './Spin';
 import {Title} from './Title';
-import {WireForce} from './WireForce';
+import {Charge} from './Charge';
+import {Outro} from './Outro';
+import {Stub} from './Stub';
 
-// Pemetaan id adegan di naskah → komponen visual.
+// Pemetaan id adegan di naskah → komponen visual (ditulis scripts/gen-index.py; Stub = belum dibuat).
 export const SCENES: Record<string, React.FC> = {
-  hook: Hook,
+  hook: Stub,
   title: Title,
-  roadmap: Roadmap,
-  poles: Poles,
-  oersted: Oersted,
-  lorentz: Lorentz,
-  wireforce: WireForce,
-  induction: Induction,
-  massspec: MassSpec,
-  spin: Spin,
-  nmr: NMR,
-  motor: Motor,
-  generator: Generator,
-  mri: MRI,
-  recap: Recap,
+  roadmap: Stub,
+  charge: Charge,
+  quantize: Stub,
+  conductor: Stub,
+  coulomb: Stub,
+  superpose: Stub,
+  ionforce: Stub,
+  field: Stub,
+  fieldlines: Stub,
+  dipole: Stub,
+  motion: Stub,
+  flux: Stub,
+  gauss: Stub,
+  conductorE: Stub,
+  spread: Stub,
+  potenergy: Stub,
+  potential: Stub,
+  ev: Stub,
+  gradient: Stub,
+  capacitor: Stub,
+  capenergy: Stub,
+  dielectric: Stub,
+  solvent: Stub,
+  polar: Stub,
+  lattice: Stub,
+  intermol: Stub,
+  debye: Stub,
+  activity: Stub,
+  current: Stub,
+  drift: Stub,
+  ohm: Stub,
+  resistivity: Stub,
+  microR: Stub,
+  power: Stub,
+  body: Stub,
+  emf: Stub,
+  series: Stub,
+  kirchhoff: Stub,
+  meters: Stub,
+  rc: Stub,
+  conductivity: Stub,
+  electrolysis: Stub,
+  galvanic: Stub,
+  semicond: Stub,
+  cell: Stub,
+  recap: Stub,
   outro: Outro,
 };

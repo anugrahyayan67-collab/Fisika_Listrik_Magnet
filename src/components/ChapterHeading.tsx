@@ -7,9 +7,13 @@ import {TIMELINE} from '../timeline.ts';
 const CHAPTERS = TIMELINE.scenes.filter((s) => s.chapter);
 
 export const PARTS: Record<number, {label: string; color: string}> = {
-  1: {label: 'Bagian 1 · Konsep', color: C.cyan},
-  2: {label: 'Bagian 2 · Magnet di dunia kimia', color: C.spr},
-  3: {label: 'Bagian 3 · Penerapan', color: C.work},
+  1: {label: 'Bagian 1 · Muatan & Coulomb', color: C.heat},
+  2: {label: 'Bagian 2 · Medan & Gauss', color: C.force},
+  3: {label: 'Bagian 3 · Potensial & kapasitor', color: C.spr},
+  4: {label: 'Bagian 4 · Molekul & larutan', color: C.work},
+  5: {label: 'Bagian 5 · Arus & hambatan', color: C.cyan},
+  6: {label: 'Bagian 6 · Rangkaian', color: C.gold},
+  7: {label: 'Bagian 7 · Listrik & kimia', color: C.press},
 };
 
 /** Heading bab: nomor dalam lencana berbingkai + pil bagian + judul; kanan atas = meter kemajuan bersegmen. */

@@ -1,0 +1,315 @@
+hook-00	Sebutir garam dapur itu keras. Titik lelehnya delapan ratus satu derajat Selsius, dan ion-ionnya terikat oleh energi ratusan kali energi gerak termal.
+hook-01	Tetapi jatuhkan butir itu ke dalam segelas air, dan dalam beberapa detik ia lenyap. Ion-ionnya berpisah dengan sendirinya, tanpa dipanaskan.
+hook-02	Air tidak bereaksi dengan garam, dan suhunya hampir tidak berubah. Lalu apa yang membuat gaya sekuat itu tiba-tiba menjadi begitu lemah?
+hook-03	Jawabannya listrik. Hampir seluruh kimia adalah gaya listrik: elektron ke inti, atom ke atom, ion ke ion, molekul ke molekul.
+hook-04	Video ini membangun listrik dari dasar sampai bisa dipakai di kimia, dan di tengah jalan kita akan menjawab teka-teki garam itu dengan satu bilangan.
+roadmap-00	Perjalanan kita ada tujuh bagian. Tiga bagian pertama adalah listrik statis: muatan dan hukum Kulom, medan dan hukum Gauss, lalu potensial, kapasitor, dan dielektrik.
+roadmap-01	Bagian keempat memakai semuanya untuk molekul dan larutan: momen dipol, energi kisi, ikatan hidrogen, dan awan ion.
+roadmap-02	Tiga bagian terakhir adalah listrik dinamis: arus dan hambatan, rangkaian dan hukum Kirchhoff, lalu elektrolisis, sel Galvani, semikonduktor, dan sel yang sedang bekerja.
+roadmap-03	Setiap rumus akan kita bangun, setiap contoh kita hitung sampai selesai. Ambil kertas, dan mari mulai dari benda paling sederhana: muatan.
+charge-00	Sekarang kita gosok penggaris plastik pada rambut kering. Mengapa sobekan kertas terangkat sebelum penggaris menyentuhnya?
+charge-01	Gantung dua penggaris plastik yang sudah digosok dengan cara yang sama. Keduanya saling menolak.
+charge-02	Dekatkan batang kaca positif ke penggaris negatif. Keduanya saling menarik.
+charge-03	Di dalam inti, proton bermuatan positif dan neutron netral. Muatan elektron sama besar dengan muatan proton, tetapi negatif.
+charge-04	Pada atom tembaga netral, muatan dua puluh sembilan proton mengimbangi muatan dua puluh sembilan elektron.
+charge-05	Jumlahnya nol coulomb. Kulom adalah satuan muatan.
+charge-06	Saat bergesekan, rambut kehilangan elektron dan menjadi positif. Penggaris menerima elektron itu dan menjadi negatif.
+charge-07	Dua benda yang bermuatan sejenis saling menolak, sedangkan yang berlainan tanda saling menarik.
+quantize-00	Sekarang kita hitung elektron yang berpindah. Besar muatan elektron, e, sekitar satu koma enam nol dua kali sepuluh pangkat minus sembilan belas coulomb.
+quantize-01	Muatan bersih q sama dengan n kali e. Bilangan bulat n negatif jika elektron berlebih, positif jika elektron berkurang.
+quantize-02	Untuk muatan minus satu mikrocoulomb, bagi besar muatan dengan e. Ada sekitar enam koma dua kali sepuluh pangkat dua belas elektron berlebih.
+quantize-03	Pada balon bermuatan minus lima puluh nanocoulomb, pembagian yang sama memberi sekitar tiga koma satu kali sepuluh pangkat sebelas elektron tambahan.
+quantize-04	Bagi massa tiga gram tembaga dengan massa molarnya, lalu kalikan dengan tetapan Avogadro untuk menghitung atomnya.
+quantize-05	Tiap atom memiliki dua puluh sembilan elektron. Kalikan jumlah elektron dengan muatan satu elektron, hasilnya sekitar minus satu koma tiga kali sepuluh pangkat lima coulomb.
+quantize-06	Pada keping bermuatan positif lima puluh nanocoulomb, hanya sekitar empat dari sepuluh triliun elektronnya yang hilang.
+quantize-07	Untuk mengendapkan satu gram tembaga, kita perlu sekitar nol koma nol satu lima tujuh empat mol ion tembaga bermuatan positif dua.
+quantize-08	Tiap ion menerima dua elektron. Kalikan mol ion dengan dua, lalu dengan tetapan Faradei, besar muatan per mol elektron.
+quantize-09	Jadi, sekitar tiga ribu empat puluh coulomb berpindah selama pengendapan. Muatan berpindah dalam kelipatan e dan jumlahnya dalam sistem terisolasi tetap.
+conductor-00	Sekarang kita dekatkan batang kaca positif ke bola logam netral. Mengapa bola tertarik sebelum menyentuh kaca?
+conductor-01	Elektron bebas dalam logam bergerak mendekati batang. Sisi yang jauh pun kekurangan elektron.
+conductor-02	Jumlahkan muatan kedua sisi bola. Kelebihan dan kekurangan elektron saling mengimbangi, jadi hasilnya nol coulomb.
+conductor-03	Untuk memuati bola melalui induksi, tahan batang di tempat. Hubungkan bola ke bumi agar elektron mengalir dari bumi ke bola.
+conductor-04	Putuskan sambungan ke bumi dahulu, baru jauhkan batang. Bola kini kelebihan elektron dan bermuatan negatif.
+conductor-05	Dalam elektrolit, ion bebas berpindah. Pada isolator seperti kertas, elektron terikat tetapi bisa bergeser sedikit dalam molekul.
+conductor-06	Sisir negatif mendorong elektron menjauh. Sisi dekat tiap molekul menjadi sedikit positif dan sisi jauh sedikit negatif.
+conductor-07	Kertas netral tertarik karena polarisasi membuat tarikan pada sisi dekat lebih kuat daripada tolakan pada sisi jauh.
+coulomb-00	Sekarang kita ukur gaya dua bola bermuatan dengan neraca puntir. Makin kuat gayanya, makin jauh benang terpuntir.
+coulomb-01	Untuk dua muatan titik yang diam di ruang hampa, besar gaya sama dengan ka kali nilai mutlak hasil kali kedua muatan, dibagi kuadrat jaraknya.
+coulomb-02	Tetapan ka bergantung pada permitivitas ruang hampa, epsilon nol. Jika jarak menjadi dua kali semula, gaya tinggal seperempat.
+coulomb-03	Muatan positif tiga dan negatif lima mikrocoulomb terpisah dua puluh sentimeter. Ubah ke coulomb dan meter sebelum menguadratkan jarak.
+coulomb-04	Tiap muatan menarik pasangannya dengan gaya sekitar tiga koma empat newton. Kedua gaya segaris dan berlawanan arah.
+coulomb-05	Untuk proton dan elektron dalam hidrogen, ambil jarak lima koma dua sembilan kali sepuluh pangkat minus sebelas meter.
+coulomb-06	Tarikannya sekitar delapan koma dua kali sepuluh pangkat minus delapan newton. Untuk gravitasi, pembilangnya menjadi tetapan gravitasi kali hasil kali kedua massa.
+coulomb-07	Gaya gravitasi sekitar tiga koma enam kali sepuluh pangkat minus empat puluh tujuh newton, sehingga gaya listrik sekitar dua koma tiga kali sepuluh pangkat tiga puluh sembilan kali lebih kuat.
+superpose-00	Sekarang kita hitung dua gaya pada satu muatan. Tentukan besar dan arah tiap gaya, lalu jumlahkan panahnya.
+superpose-01	Letakkan muatan positif empat, negatif dua, dan positif tiga mikrocoulomb segaris di posisi nol, tiga puluh, dan lima puluh sentimeter.
+superpose-02	Pada muatan ketiga, yang pertama menolak ke kanan sekitar nol koma empat tiga newton. Yang kedua menarik ke kiri sekitar satu koma tiga lima newton.
+superpose-03	Dengan arah kanan positif, hasilnya sekitar nol koma sembilan dua newton ke kiri. Muatan yang lebih dekat menarik lebih kuat.
+superpose-04	Dua muatan positif, empat dan satu mikrocoulomb, terpisah tiga puluh sentimeter. Di mana gaya pada muatan uji saling meniadakan?
+superpose-05	Di antara keduanya, gaya berlawanan arah. Agar besarnya sama, jarak ke muatan besar harus dua kali jarak ke muatan kecil, jadi titiknya dua puluh sentimeter dari muatan besar.
+superpose-06	Kini semua muatan dalam mikrocoulomb. Taruh positif dua di titik asal, positif tiga di kanannya sejauh tiga puluh sentimeter, dan negatif empat di atasnya sejauh empat puluh sentimeter.
+superpose-07	Di titik asal, tolakan ke kiri sekitar nol koma enam nol newton dan tarikan ke atas sekitar nol koma empat lima newton.
+superpose-08	Dari segitiga siku-siku, resultannya sekitar nol koma tujuh lima newton dengan arah sekitar tiga puluh tujuh derajat ke atas dari arah kiri.
+superpose-09	Superposisi menjumlahkan gaya sebagai vektor, lengkap dengan arahnya.
+ionforce-00	Sekarang kita cari muatan dua bola yang saling menolak dari sudut tali saat keduanya diam.
+ionforce-01	Massa tiap bola dua gram dan panjang tiap tali lima puluh sentimeter. Keduanya bermuatan sama dan tiap tali menyimpang sepuluh derajat dari garis tegak.
+ionforce-02	Komponen vertikal tegangan mengimbangi berat, komponen mendatarnya mengimbangi gaya listrik. Bagi kedua persamaan untuk menghilangkan tegangan.
+ionforce-03	Gaya listrik sama dengan berat kali tangen sudut, sekitar tiga koma empat enam milinewton. Jarak antarbola dua kali simpangan mendatar, sekitar nol koma satu tujuh empat meter.
+ionforce-04	Ambil akar dari gaya kali kuadrat jarak dibagi ka. Besar muatan tiap bola sekitar nol koma satu satu mikrocoulomb.
+ionforce-05	Dalam natrium klorida fase gas, jarak antarion nol koma dua tiga enam nanometer. Muatan keduanya sama besar dengan e dan berlawanan tanda.
+ionforce-06	Bagi ka kali e kuadrat dengan kuadrat jarak itu. Gaya tariknya sekitar empat koma satu nanonewton.
+ionforce-07	Pada jarak antarion yang begitu pendek, tarikan dua muatan elementer ini sekitar sepuluh pangkat enam belas kali berat ion natrium.
+field-00	Hukum Kulom menyimpan teka-teki: bagaimana muatan di sini bisa mendorong muatan di sana, padahal di antaranya kosong?
+field-01	Jawaban fisika modern: muatan mengubah ruang di sekitarnya. Perubahan itu kita sebut medan listrik, dan muatan lain merasakan medan di tempatnya sendiri.
+field-02	Untuk mengukurnya, kita pakai muatan uji positif yang sangat kecil, supaya tidak menggeser muatan sumber.
+field-03	Gandakan muatan uji, gayanya ikut berlipat dua. Perbandingan gaya terhadap muatan tetap sama. Perbandingan inilah medan: E sama dengan ef per q nol, satuannya newton per coulomb.
+field-04	Medan adalah vektor. Arahnya adalah arah gaya pada muatan positif. Muatan negatif di titik yang sama didorong ke arah sebaliknya.
+field-05	Untuk muatan titik, gabungkan dengan hukum Kulom: E sama dengan ka kali ki dibagi er kuadrat. Medan melemah dengan kuadrat jarak, sama seperti gayanya.
+field-06	Contoh: tiga puluh sentimeter dari muatan positif lima nanocoulomb. Medannya sekitar lima ratus newton per coulomb, mengarah keluar.
+field-07	Elektron yang diletakkan di sana merasakan gaya e kali E, sekitar delapan kali sepuluh pangkat minus tujuh belas newton, menuju sumber.
+field-08	Bila ada banyak sumber, medannya dijumlahkan sebagai vektor. Di tengah dua muatan berlawanan enam nanocoulomb yang terpisah sepuluh sentimeter, kedua medan searah, totalnya sekitar empat puluh tiga ribu newton per coulomb.
+fieldlines-00	Panah di setiap titik terlalu ramai untuk digambar. Faradei punya cara yang lebih indah: garis medan.
+fieldlines-01	Aturannya ada tiga. Pertama, garis singgung di setiap titik menunjukkan arah medan.
+fieldlines-02	Kedua, garis keluar dari muatan positif dan masuk ke muatan negatif. Banyaknya garis sebanding dengan besar muatan.
+fieldlines-03	Ketiga, garis makin rapat di tempat medannya kuat. Garis tidak pernah berpotongan, sebab di satu titik medan hanya punya satu arah.
+fieldlines-04	Pada dipol, garis melengkung dari positif ke negatif. Pada dua muatan sejenis, garis saling menghindar dan ada titik di antaranya yang kosong dari garis.
+fieldlines-05	Titik bermedan nol bisa dihitung. Taruh positif sembilan nanocoulomb di titik nol dan negatif empat nanocoulomb di sepuluh sentimeter.
+fieldlines-06	Di antara keduanya, kedua medan searah, jadi tak mungkin nol. Di kiri muatan positif, muatan besar selalu menang. Jadi carilah di kanan muatan negatif.
+fieldlines-07	Samakan besar kedua medan. Karena sembilan dibanding empat sama dengan tiga kuadrat dibanding dua kuadrat, jarak ke muatan positif harus satu setengah kali jarak ke muatan negatif.
+fieldlines-08	Selisih kedua jarak sepuluh sentimeter. Maka titik itu berada di tiga puluh sentimeter, dua puluh sentimeter di kanan muatan negatif.
+dipole-00	Sepasang muatan sama besar dan berlawanan tanda, terpisah jarak kecil, disebut dipol listrik. Molekul air adalah dipol.
+dipole-01	Ukurannya adalah momen dipol pe, yaitu muatan kali jarak pisah. Arahnya dari negatif ke positif. Satuannya coulomb meter, dan di kimia sering dipakai debye.
+dipole-02	Dalam medan seragam, gaya pada kedua ujung sama besar dan berlawanan, sehingga gaya totalnya nol. Tetapi keduanya membentuk kopel yang memutar dipol.
+dipole-03	Torsinya pe E sinus teta, dan energi potensialnya minus pe E kosinus teta. Energi terendah tercapai saat dipol searah medan.
+dipole-04	Jauh dari dipol, medan kedua muatan hampir saling meniadakan. Sisanya turun sebanding dengan satu per er pangkat tiga, lebih cepat daripada medan muatan tunggal.
+dipole-05	Bandingkan dengan medan di dalam atom. Pada jarak lima koma dua sembilan kali sepuluh pangkat minus sebelas meter, proton memberi medan sekitar lima kali sepuluh pangkat sebelas newton per coulomb.
+dipole-06	Molekul air berjarak tiga persepuluh nanometer dari tetangganya merasakan medan sekitar empat miliar newton per coulomb dari dipol air itu.
+dipole-07	Dapatkah medan luar menjajarkan molekul air? Medan sejuta newton per coulomb memberi energi penjajaran hanya sekitar satu setengah perseribu energi termal pada suhu kamar.
+dipole-08	Jadi gerak termal menang telak. Molekul air dalam medan semacam itu tetap hampir acak, hanya sedikit lebih condong ke arah medan.
+motion-00	Di antara dua pelat sejajar bermuatan berlawanan, medannya seragam. Muatan di sana merasakan gaya tetap, jadi percepatannya juga tetap: q E dibagi em.
+motion-01	Ini persis seperti benda jatuh bebas, hanya gravitasinya diganti gaya listrik. Semua rumus gerak lurus berubah beraturan bisa langsung dipakai.
+motion-02	Lepaskan elektron dari diam dalam medan dua puluh ribu newton per coulomb. Percepatannya sekitar tiga koma lima kali sepuluh pangkat lima belas meter per sekon kuadrat, melawan arah medan.
+motion-03	Setelah menempuh satu sentimeter, lajunya sekitar delapan koma empat juta meter per sekon, dicapai hanya dalam dua koma empat nanosekon.
+motion-04	Sekarang elektron masuk mendatar dengan laju dua kali sepuluh pangkat tujuh meter per sekon, ke pelat sepanjang empat sentimeter bermedan sepuluh ribu newton per coulomb.
+motion-05	Gerak mendatarnya tetap, gerak tegaknya dipercepat. Hasilnya lintasan parabola, seperti bola yang dilempar mendatar.
+motion-06	Waktu di antara pelat dua nanosekon. Di ujung pelat elektron sudah turun sekitar tiga koma lima milimeter, dan arahnya membelok sekitar sepuluh derajat.
+motion-07	Millikan memakai prinsip yang sama untuk menimbang muatan. Tetes minyak berjari-jari satu mikrometer dengan tiga elektron berlebih melayang bila medannya sekitar tujuh puluh tujuh ribu newton per coulomb.
+motion-08	Dari ribuan tetes, muatannya selalu kelipatan bilangan bulat dari satu nilai: muatan elementer e.
+motion-09	Di dalam larutan, ion natrium dalam medan seribu newton per coulomb merasakan gaya sekitar satu koma enam kali sepuluh pangkat minus enam belas newton.
+motion-10	Tetapi air menghambatnya, sehingga ion tidak terus dipercepat. Ia hanyut dengan laju tetap, hanya sekitar lima perseratus milimeter per sekon.
+flux-00	Untuk memahami hukum Gauss, kita perlu satu besaran baru: fluks listrik, ukuran banyaknya garis medan yang menembus sebuah permukaan.
+flux-01	Bayangkan bingkai di tengah hujan. Bila bingkai menghadap hujan, air yang lewat paling banyak. Bila dimiringkan, makin sedikit, dan bila sejajar, tidak ada sama sekali.
+flux-02	Fluks sama dengan E kali a kali kosinus teta, dengan teta sudut antara medan dan garis normal, garis yang tegak lurus permukaan.
+flux-03	Medan lima ratus newton per coulomb menembus bingkai nol koma dua meter persegi yang normalnya miring enam puluh derajat. Fluksnya lima ratus kali nol koma dua kali setengah, yaitu lima puluh newton meter persegi per coulomb.
+flux-04	Untuk permukaan tertutup, seperti balon, normal selalu dipilih mengarah ke luar. Garis yang keluar memberi fluks positif, garis yang masuk memberi fluks negatif.
+flux-05	Bila muatan berada di luar balon, setiap garis yang masuk pasti keluar lagi. Fluks bersihnya nol.
+gauss-00	Hukum Gauss berbunyi: fluks bersih melalui permukaan tertutup apa pun sama dengan muatan di dalamnya dibagi epsilon nol.
+gauss-01	Mengapa bentuknya tidak berpengaruh? Ambil bola di sekitar muatan titik. Luas bola naik sebanding er kuadrat, sedangkan medan turun sebanding satu per er kuadrat.
+gauss-02	Hasil kalinya tetap: ka ki per er kuadrat kali empat pi er kuadrat sama dengan ki per epsilon nol. Jumlah garis yang menembus tidak berubah, berapa pun ukuran atau bentuk permukaannya.
+gauss-03	Kekuatan hukum ini muncul bila muatan tersusun setangkup. Ambil kulit bola berjari-jari sepuluh sentimeter bermuatan positif lima puluh nanocoulomb.
+gauss-04	Di dalam kulit, pada lima sentimeter, bola Gauss tidak mengurung muatan apa pun. Medannya nol.
+gauss-05	Di luar, pada dua puluh sentimeter, seluruh muatan terkurung. Medannya sekitar sebelas ribu newton per coulomb, persis seperti muatan titik di pusat.
+gauss-06	Inti emas berjari-jari sekitar tujuh femtometer memuat tujuh puluh sembilan proton. Di permukaannya, medannya sekitar dua kali sepuluh pangkat dua puluh satu newton per coulomb, miliaran kali medan di dalam atom hidrogen.
+gauss-07	Untuk kawat panjang, pilih tabung seporos. Medannya sebanding satu per er: pada lima sentimeter dari kawat bermuatan dua nanocoulomb per meter, sekitar tujuh ratus dua puluh newton per coulomb.
+gauss-08	Untuk bidang luas bermuatan seragam, hasilnya mengejutkan: medannya sigma per dua epsilon nol, sama besar di mana pun, tidak bergantung pada jarak.
+gauss-09	Dua bidang berlawanan muatan, seperti pelat kapasitor, menjumlahkan medannya di antara pelat dan saling meniadakan di luar. Itulah asal medan seragam yang kita pakai tadi.
+conductorE-00	Sekarang letakkan sepotong logam di dalam medan. Elektron bebasnya langsung bergeser melawan medan dan menumpuk di satu sisi, meninggalkan sisi lain bermuatan positif.
+conductorE-01	Muatan yang terpisah itu membuat medan sendiri yang melawan medan luar. Elektron baru berhenti bergeser ketika kedua medan saling meniadakan di dalam logam.
+conductorE-02	Jadi dalam kesetimbangan, medan di dalam konduktor nol. Ini terjadi dalam waktu yang sangat singkat, jauh di bawah sepersejuta detik.
+conductorE-03	Dari sini mengikuti dua hal. Muatan berlebih selalu berada di permukaan, dan medan tepat di luar permukaan selalu tegak lurus pada permukaan.
+conductorE-04	Rongga di dalam selubung logam pun terlindung dari medan statis luar. Itulah sangkar Faradei, alasan ponsel kehilangan sinyal di dalam lift logam.
+conductorE-05	Berapa muatan yang bisa ditampung bola logam? Udara mulai menghantar, terjadi percikan, bila medannya sekitar tiga juta newton per coulomb.
+conductorE-06	Untuk bola berjari-jari sepuluh sentimeter, muatan maksimumnya E kali R kuadrat dibagi ka, sekitar tiga koma tiga mikrocoulomb. Lebih dari itu, muatan bocor ke udara sebagai percikan.
+spread-00	Bagaimana bila muatan tersebar tanpa simetri yang cukup untuk hukum Gauss? Kita kembali ke cara dasar: potong muatan menjadi bagian-bagian kecil.
+spread-01	Setiap bagian dq diperlakukan sebagai muatan titik. Medannya dijumlahkan sebagai vektor, dan bila bagiannya sangat kecil, penjumlahan itu menjadi integral.
+spread-02	Pada sumbu cincin, setiap bagian punya pasangan di seberangnya. Komponen tegak lurus sumbu saling meniadakan, sehingga yang tersisa hanya komponen sepanjang sumbu.
+spread-03	Cincin berjari-jari lima sentimeter bermuatan sepuluh nanocoulomb. Lima sentimeter dari pusatnya, medannya sekitar dua belas ribu tujuh ratus newton per coulomb.
+spread-04	Di pusat cincin, medannya nol karena semua komponen saling meniadakan. Jauh sekali, cincin tampak seperti titik. Di antaranya ada puncak, sekitar tiga koma lima sentimeter dari pusat.
+spread-05	Cakram tersusun dari cincin-cincin sepusat. Makin lebar cakramnya, makin dekat medannya ke medan bidang luas, sigma per dua epsilon nol, yang tadi kita peroleh dengan hukum Gauss.
+potenergy-00	Gaya dan medan adalah vektor, dan menjumlahkan vektor sering merepotkan. Fisika punya jalan pintas yang lebih ringan: energi.
+potenergy-01	Dekatkan dua muatan positif perlahan-lahan. Apakah usaha yang kita keluarkan bergantung pada lintasannya?
+potenergy-02	Saat mendaki bukit, usaha melawan gravitasi hanya bergantung pada ketinggian awal dan akhir.
+potenergy-03	Gaya listrik statis juga konservatif. Usaha medan sama dengan berkurangnya energi potensial, apa pun lintasannya.
+potenergy-04	Untuk dua muatan titik di vakum, kalikan tetapan Kulom dengan kedua muatan beserta tandanya, lalu bagi dengan jaraknya.
+potenergy-05	Untuk lima nanocoulomb dan dua mikrocoulomb pada jarak tiga puluh sentimeter, hasilnya sekitar tiga persepuluh milijoule.
+potenergy-06	Mendekatkan muatan sejenis memerlukan energi, sedangkan mendekatkan muatan berlainan tanda melepaskan energi.
+potenergy-07	Inilah bahasa yang dipakai kimia. Ikatan terbentuk karena energi turun saat muatan berlawanan mendekat, dan memutus ikatan berarti mendaki kembali kurva itu.
+potential-00	Energi potensial bergantung pada dua muatan sekaligus. Kita ingin besaran yang hanya milik sumbernya, seperti medan. Caranya: ganti muatan uji dan lihat apa yang tetap.
+potential-01	Bagi energi potensial dengan muatan uji beserta tandanya. Hasilnya potensial listrik, dalam volt, yaitu jul per coulomb.
+potential-02	Bayangkan potensial sebagai ketinggian. Muatan positif cenderung mengalir dari potensial tinggi ke rendah, seperti air turun dari bukit. Beda potensial itulah yang kita sebut tegangan.
+potential-03	Kalikan tetapan Kulom dengan lima nanocoulomb lalu bagi dengan nol koma tiga meter. Hasilnya sekitar seratus lima puluh volt.
+potential-04	Usaha untuk membawa muatan tadi perlahan dari jauh adalah dua mikrocoulomb kali seratus lima puluh volt, sekitar tiga persepuluh milijoule.
+potential-05	Kini ada sumber positif dua nanocoulomb pada jarak tiga puluh sentimeter dan negatif tiga nanocoulomb pada jarak empat puluh sentimeter.
+potential-06	Karena potensial skalar, kita jumlahkan kedua kontribusi dengan tandanya dan mendapat sekitar minus tujuh koma lima volt.
+ev-00	Untuk atom dan molekul, ada satuan energi yang lebih praktis. Percepat satu muatan elementer melalui beda potensial satu volt. Energinya bertambah satu elektronvolt.
+ev-01	Nilainya satu koma enam nol dua kali sepuluh pangkat minus sembilan belas jul. Jul terlalu besar untuk satu atom, sedangkan elektronvolt pas dengan skala energi ikatan dan ionisasi.
+ev-02	Dalam hidrogen, pada jarak nol koma nol lima dua sembilan nanometer, energi potensial elektron sekitar minus dua puluh tujuh koma dua elektronvolt.
+ev-03	Energi kinetiknya setengah besar energi potensialnya. Totalnya sekitar minus tiga belas koma enam elektronvolt, jadi elektron terikat.
+ev-04	Dari diam, elektron dan proton yang masing-masing dipercepat lewat seribu volt memperoleh seribu elektronvolt. Proton lebih lambat karena massanya lebih besar.
+ev-05	Partikel alfa berenergi lima megaelektronvolt mendekati inti emas tepat dari depan. Di titik balik, energi kinetik awal seluruhnya menjadi energi potensial.
+ev-06	Dari kekekalan energi, jarak terdekatnya sekitar empat puluh enam femtometer dari pusat inti.
+gradient-00	Medan dan potensial adalah dua wajah dari satu hal. Bayangkan peta kontur gunung: garis-garis yang menghubungkan titik setinggi.
+gradient-01	Medan selalu menunjuk ke arah potensial turun paling curam, seperti air yang memilih jalan tercuram menuruni lereng. Makin rapat konturnya, makin kuat medannya.
+gradient-02	Untuk medan seragam, minus perubahan potensial dibagi perpindahan memberi komponen medan sepanjang sumbu ukur.
+gradient-03	Sepanjang permukaan ekuipotensial, potensial tetap. Karena itu komponen medan sepanjang permukaan nol dan garis medan memotongnya tegak lurus.
+gradient-04	Antarpelat, dua belas volt dibagi tiga milimeter memberi sekitar empat ribu volt per meter.
+gradient-05	Pada membran, tujuh puluh milivolt dalam tujuh nanometer memberi sekitar sepuluh juta volt per meter.
+gradient-06	Pada jarak nol koma dua tiga enam nanometer, energi Kulom pasangan ion natrium dan klorida dalam gas sekitar minus enam koma satu elektronvolt.
+gradient-07	Transfer elektron memerlukan satu koma lima tiga elektronvolt. Tarikan ion menurunkan energi sehingga pembentukan pasangan melepas sekitar empat koma lima tujuh elektronvolt.
+capacitor-00	Kapasitor adalah alat penyimpan muatan dan energi: dua penghantar yang dipisah isolator. Hubungkan dua pelat ke baterai. Elektron berpindah lewat kabel, memberi pelat muatan sama besar dan berlawanan tanda.
+capacitor-01	Kapasitansi adalah besar muatan satu pelat dibagi tegangan antarpelat. Satu farad berarti satu coulomb per volt.
+capacitor-02	Kapasitansi hanya bergantung pada bentuk dan ukuran, bukan pada muatannya. Untuk pelat sejajar, C sama dengan epsilon nol kali luas pelat dibagi lebar celah.
+capacitor-03	Pelat yang lebih luas menampung lebih banyak muatan pada tegangan yang sama. Celah yang lebih sempit membuat muatan berlawanan saling menarik lebih kuat, sehingga lebih banyak muatan bisa dikumpulkan.
+capacitor-04	Luas seratus sentimeter persegi dan celah satu milimeter memberi sekitar delapan puluh sembilan pikofarad. Pada dua belas volt muatannya sekitar satu koma satu nanocoulomb.
+capacitor-05	Membran sel juga memisahkan dua penghantar, yakni larutan di kedua sisinya. Gunakan permitivitas lemak dan tebal membran tiga nanometer.
+capacitor-06	Pada tujuh puluh milivolt, muatan tiap sisi setara sekitar empat koma sembilan juta ion bermuatan tunggal, sebagian kecil ion kalium sel.
+capenergy-00	Di mana energi kapasitor tersimpan, dan berapa besarnya? Isi kapasitor perlahan. Muatan berikutnya melewati beda potensial yang lebih besar.
+capenergy-01	Saat kapasitansi tetap, rata-ratanya setengah tegangan akhir. Energi dalam medan ialah setengah kapasitansi kali tegangan akhir kuadrat.
+capenergy-02	Pada lima ribu volt, kapasitor defibrilator tujuh puluh mikrofarad menyimpan delapan ratus tujuh puluh lima jul.
+capenergy-03	Bagi dengan waktu pelepasan lima milidetik. Daya rata-ratanya sekitar seratus delapan puluh kilowatt.
+capenergy-04	Pada tegangan sama, muatan cabang paralel dijumlahkan. Dua dan empat mikrofarad memberi kapasitansi total enam mikrofarad.
+capenergy-05	Pasang gabungan itu seri dengan tiga mikrofarad. Jumlahkan kebalikan kapasitansi lalu balik hasilnya, yakni dua mikrofarad.
+capenergy-06	Dalam seri, besar muatan sama, sehingga tiga mikrofarad mendapat delapan volt dan enam mikrofarad mendapat empat volt.
+dielectric-00	Hampir semua kapasitor nyata tidak berisi udara. Celahnya diisi isolator yang disebut dielektrik, dan kapasitansinya melonjak. Mengapa?
+dielectric-01	Medan di antara pelat memutar molekul polar hingga dipolnya cenderung searah medan.
+dielectric-02	Pada molekul tak polar, awan elektron bergeser terhadap inti. Muatan terikat di permukaan bahan menghasilkan medan yang melawan medan pelat.
+dielectric-03	Pada muatan pelat tetap dan celah terisi penuh, medan serta tegangan turun dengan faktor kapa, permitivitas relatif bahan. Karena C sama dengan ki per fe, kapasitansinya naik kapa kali.
+dielectric-04	Pada mika, kalikan delapan puluh sembilan pikofarad dengan lima koma empat. Hasilnya sekitar empat ratus delapan puluh pikofarad.
+dielectric-05	Pada tegangan tetap dua belas volt, baterai memasok muatan tambahan. Muatan dan energi menjadi lima koma empat kali semula.
+dielectric-06	Pada superkapasitor, lapisan ion berjarak sekitar setengah nanometer dari elektrode. Dengan kapa sekitar sepuluh, tiap meter persegi memberi sekitar nol koma satu delapan farad.
+dielectric-07	Dengan luas seribu meter persegi per gram karbon aktif, kapasitansinya sekitar seratus delapan puluh farad per gram.
+solvent-00	Kini rendam dua ion dalam air. Oksigen menghadap ion positif dan ujung hidrogen menghadap ion negatif, membentuk selubung hidrasi.
+solvent-01	Dalam model medium seragam, bagi gaya dan energi Kulom di vakum dengan permitivitas relatif air, sekitar tujuh puluh delapan koma lima.
+solvent-02	Untuk ion natrium dan klorida berjarak nol koma dua delapan dua nanometer, pemisahan di ruang hampa perlu sekitar lima koma satu elektronvolt.
+solvent-03	Dalam air, energinya sekitar nol koma nol enam lima elektronvolt. Biayanya turun dari sekitar dua ratus menjadi dua setengah kali energi termal.
+solvent-04	Pada jarak Bjerrum, besar energi Kulom dua ion bermuatan tunggal sama dengan energi termal.
+solvent-05	Hasilnya sekitar lima puluh enam nanometer di ruang hampa, nol koma tujuh satu nanometer di air, dan dua koma tiga nanometer di etanol.
+solvent-06	Dalam air, tarikan baru mengalahkan gerak termal pada jarak pendek, sehingga ion lebih mudah terpisah dan tersebar.
+solvent-07	Itulah jawaban teka-teki garam yang larut dalam air: bukan reaksi kimia, melainkan satu bilangan, tetapan dielektrik air yang besar.
+polar-00	Semua alat sudah terkumpul: Kulom, medan, potensial, dan energi. Sekarang kita pakai untuk menjawab pertanyaan kimia.
+polar-01	Dalam ikatan antara dua atom yang berbeda, elektron lebih tertarik ke atom yang lebih elektronegatif. Atom itu mendapat muatan parsial negatif, pasangannya muatan parsial positif.
+polar-02	Momen dipolnya delta kali e kali panjang ikatan. Jadi dari momen dipol yang terukur, kita bisa menghitung seberapa besar muatan yang benar-benar bergeser.
+polar-03	Hidrogen klorida bermomen dipol satu koma nol delapan debye, dengan panjang ikatan seratus dua puluh tujuh pikometer. Hasilnya delta sekitar nol koma satu delapan.
+polar-04	Artinya ikatan ha se el hanya delapan belas persen ionik. Ia kovalen polar. Untuk natrium klorida dalam fase gas, hitungan yang sama memberi sekitar delapan puluh persen.
+polar-05	Momen dipol adalah vektor. Pada air, dua dipol o ha masing-masing satu koma lima satu debye membentuk sudut seratus empat koma lima derajat.
+polar-06	Komponen mendatarnya saling meniadakan, komponen sepanjang sumbu menjumlah. Hasilnya satu koma delapan lima debye, persis nilai terukur.
+polar-07	Seandainya air lurus, kedua dipol saling hapus dan air tidak polar. Air akan menjadi gas pada suhu kamar dan tidak bisa melarutkan garam. Bentuk bengkok itulah rahasia air.
+polar-08	Karbon dioksida yang lurus dan karbon tetraklorida yang tetrahedral juga bermomen dipol nol, walaupun ikatannya polar.
+lattice-00	Dalam kristal garam, tiap ion tidak hanya merasakan satu tetangga. Ia ditarik enam tetangga terdekat yang berlawanan tanda, ditolak dua belas tetangga berikutnya yang sejenis, dan seterusnya.
+lattice-01	Deret tarik dan tolak itu dirangkum dalam satu bilangan, tetapan Madelung. Untuk susunan natrium klorida nilainya satu koma tujuh empat delapan.
+lattice-02	Jarak tetangga terdekat nol koma dua delapan dua nanometer. Energi Kulom tiap pasangan ion sekitar minus delapan koma sembilan elektronvolt, atau minus delapan ratus enam puluh satu kilojul per mol.
+lattice-03	Ion yang terlalu dekat juga saling menolak karena awan elektronnya bertumpang tindih. Tolakan ini mengurangi energi ikat sekitar seperdelapan, sehingga taksiran kita sekitar tujuh ratus lima puluh empat kilojul per mol.
+lattice-04	Nilai terukur tujuh ratus delapan puluh tujuh. Model muatan titik yang sederhana meleset hanya empat persen.
+lattice-05	Rumus ini juga menjelaskan mengapa magnesium oksida, dengan muatan dua kali lipat dan jarak lebih pendek, punya energi kisi sekitar lima kali natrium klorida dan baru meleleh di atas dua ribu delapan ratus derajat.
+intermol-00	Molekul netral pun saling tarik, dan semua tarikan itu berasal dari muatan dan dipol. Makin netral pasangannya, makin cepat tarikannya melemah dengan jarak.
+intermol-01	Ion natrium dalam air dikelilingi molekul air yang menghadapkan ujung oksigennya ke ion, pada jarak sekitar nol koma dua empat nanometer.
+intermol-02	Energi ion dan satu dipol air adalah minus ka kali e kali pe per er kuadrat, sekitar minus sembilan puluh tiga kilojul per mol, tiga puluh tujuh kali energi termal.
+intermol-03	Energi hidrasi inilah yang membayar energi kisi ketika garam larut: ion meninggalkan kristal, tetapi langsung dipeluk molekul air.
+intermol-04	Dua molekul air segaris, kepala bertemu ekor, berjarak nol koma dua delapan nanometer. Energi dua dipolnya minus dua ka pe kuadrat per er pangkat tiga, sekitar minus sembilan belas kilojul per mol.
+intermol-05	Nilai terukur ikatan hidrogen dalam air sekitar dua puluh kilojul per mol. Jadi ikatan hidrogen sebagian besar adalah tarikan listrik biasa.
+intermol-06	Besarnya sekitar delapan kali energi termal: cukup kuat untuk membuat air cair, tetapi cukup lemah untuk terus putus dan tersambung kembali.
+debye-00	Di dalam larutan elektrolit, ada pengaruh kedua selain pelarut: ion-ion lain.
+debye-01	Di sekitar ion positif, ion negatif sedikit lebih sering dijumpai. Rata-rata waktu, tiap ion dikelilingi awan ion bermuatan lawan yang sama besar.
+debye-02	Dari jauh, ion dan awannya tampak netral. Potensialnya tidak lagi turun sebagai satu per er, tetapi terpotong cepat di luar jarak yang disebut panjang Debye.
+debye-03	Panjang Debye ditentukan oleh kekuatan ion, setengah jumlah konsentrasi kali kuadrat muatan tiap ion. Ion bermuatan dua menyumbang empat kali lebih banyak.
+debye-04	Untuk natrium klorida nol koma nol satu molar, kekuatan ionnya nol koma nol satu dan panjang Debye-nya tiga nanometer. Magnesium sulfat pada konsentrasi sama memperisai dua kali lebih rapat, satu koma lima nanometer.
+debye-05	Di cairan tubuh, sekitar nol koma satu lima molar, panjang Debye hanya nol koma tujuh sembilan nanometer. Muatan pada protein hanya saling merasakan bila hampir bersentuhan.
+activity-00	Karena dipeluk awan bermuatan lawan, ion dalam larutan berperilaku seakan-akan konsentrasinya lebih kecil. Konsentrasi efektif ini disebut aktivitas, gama kali c.
+activity-01	Untuk larutan encer, hukum pembatas Debye Hukel memberi: log gamma sama dengan minus nol koma lima nol sembilan kali hasil kali muatan kali akar kekuatan ion.
+activity-02	Untuk natrium klorida nol koma nol satu molar, gama sekitar nol koma delapan sembilan. Nilai terukurnya nol koma sembilan nol. Bahkan di larutan seencer ini, ion sebelas persen kurang aktif.
+activity-03	Akibatnya mengejutkan. Kelarutan perak klorida naik sekitar dua belas persen bila air mengandung kalium nitrat nol koma nol satu molar, garam yang sama sekali tidak bereaksi dengannya.
+activity-04	Inilah efek garam. Awan ion dari garam asing memperisai ion perak dan klorida satu sama lain, sehingga keduanya lebih betah di larutan.
+activity-05	Jadi hampir seluruh kimia larutan, dari kelarutan sampai kesetimbangan, adalah hukum Kulom yang dilemahkan pelarut dan diperisai ion-ion tetangga.
+current-00	Sejauh ini muatan kita diam. Begitu muatan dibiarkan mengalir, lahirlah arus listrik, dan dari sanalah lampu, baterai, dan elektrolisis bekerja.
+current-01	Arus adalah banyaknya muatan yang melewati suatu penampang tiap detik. Satuannya ampere: satu coulomb per detik.
+current-02	Arus satu ampere berarti sekitar enam miliar miliar elektron melewati penampang setiap detik. Tetapi itu baru sepersepuluh ribu mol: perlu dua puluh tujuh jam untuk mengalirkan satu mol elektron.
+current-03	Menurut perjanjian, arah arus adalah arah gerak muatan positif. Di dalam logam, pembawanya elektron yang negatif, jadi elektron bergerak berlawanan dengan arah arus.
+current-04	Di dalam larutan, ion positif bergerak searah arus dan ion negatif berlawanan. Karena tanda muatannya juga berlawanan, keduanya menyumbang arus ke arah yang sama.
+current-05	Kapasitas baterai ponsel tiga ribu miliampere jam adalah muatan sepuluh ribu delapan puluh coulomb, sekitar nol koma satu satu mol elektron. Baterai adalah reaktor kimia yang hasilnya dihitung dalam coulomb.
+drift-00	Seberapa cepat elektron bergerak di dalam kawat? Arus sama dengan n kali q kali kelajuan hanyut kali luas penampang.
+drift-01	Untuk kawat tembaga satu milimeter persegi berarus satu ampere, kelajuan hanyutnya hanya sekitar tujuh kali sepuluh pangkat minus lima meter per detik, kurang dari sepersepuluh milimeter per detik.
+drift-02	Untuk menempuh satu meter kawat, elektron perlu hampir empat jam. Lebih lambat daripada siput.
+drift-03	Lalu mengapa lampu menyala seketika saat saklar ditekan? Karena kawat sudah penuh elektron. Begitu medan terpasang, semua elektron di sepanjang kawat mulai hanyut bersamaan, seperti air di pipa yang sudah penuh.
+drift-04	Sebenarnya elektron bergerak acak dengan sangat cepat, sekitar sejuta meter per detik. Medan hanya menambahkan hanyutan kecil di atas gerak acak itu.
+ohm-00	Arus mengalir karena ada beda potensial. Perbandingan tegangan terhadap arus disebut hambatan, R sama dengan fe per I, dalam ohm.
+ohm-01	Om menemukan bahwa pada logam bersuhu tetap, hambatan tidak bergantung pada tegangan. Arus berbanding lurus dengan tegangan. Itulah hukum Om.
+ohm-02	Contohnya, tegangan dua belas volt pada hambatan empat ohm menghasilkan arus tiga ampere.
+ohm-03	Hukum Om bukan hukum alam yang mendasar, melainkan sifat bahan tertentu. Lampu pijar, dioda, dan larutan elektrolit pada tegangan rendah tidak mematuhinya.
+resistivity-00	Hambatan kawat bergantung pada bahan dan bentuknya: R sama dengan ro kali panjang dibagi luas penampang. Rho adalah hambat jenis, sidik jari bahan.
+resistivity-01	Kawat tembaga sepuluh meter dengan penampang satu milimeter persegi berhambatan sekitar nol koma satu tujuh ohm. Pada arus sepuluh ampere, tegangannya turun satu koma tujuh volt.
+resistivity-02	Bila kawat ditarik sehingga panjangnya dua kali, penampangnya menjadi setengah karena volumenya tetap. Hambatannya menjadi empat kali.
+resistivity-03	Hambatan logam naik bila suhu naik. Termometer platina memanfaatkannya: seratus ohm pada nol derajat, seratus tiga puluh delapan koma lima ohm dalam penangas, berarti suhunya sekitar sembilan puluh delapan derajat Selsius.
+microR-00	Mengapa ada hambatan? Di antara dua tumbukan, elektron dipercepat medan. Tumbukan mengacak arahnya kembali, sehingga ia tidak pernah melaju terlalu jauh.
+microR-01	Dari hambat jenis tembaga, waktu rata-rata antartumbukan sekitar dua koma lima kali sepuluh pangkat minus empat belas detik.
+microR-02	Dalam waktu itu elektron menempuh tiga puluh sembilan nanometer, melewati sekitar seratus lima puluh atom tanpa menabrak.
+microR-03	Menurut fisika klasik itu mustahil. Jawabannya kuantum: elektron adalah gelombang, dan gelombang merambat tanpa terhambur melalui kisi yang teratur sempurna. Yang menghamburkannya hanya ketidakteraturan, seperti getaran kisi dan pengotor.
+power-00	Muatan ki yang turun melalui beda potensial fe melepaskan energi ki kali fe. Tiap detik, energinya I kali fe. Itulah daya listrik, dalam wat.
+power-01	Untuk hambatan, daya juga bisa ditulis I kuadrat R atau fe kuadrat per R. Energinya berubah menjadi kalor di dalam hambatan.
+power-02	Lampu enam puluh wat pada dua ratus dua puluh volt dialiri arus nol koma dua tujuh ampere, dengan hambatan sekitar delapan ratus tujuh ohm saat menyala.
+power-03	Mengapa listrik dikirim dengan tegangan tinggi? Daya seratus kilowatt melalui kabel dua ohm pada dua ratus dua puluh volt membutuhkan arus empat ratus lima puluh lima ampere. Kalor yang hilang di kabel empat ratus tiga belas kilowatt, lebih besar daripada daya yang dikirim.
+power-04	Pada dua puluh kilovolt, arusnya hanya lima ampere dan kalor yang hilang tinggal lima puluh wat. Rugi sebanding dengan kuadrat arus, maka tegangan dinaikkan agar arus kecil.
+body-00	Yang berbahaya bagi tubuh adalah arusnya, bukan tegangannya. Arus puluhan miliampere yang melintasi dada sudah dapat mengacaukan irama jantung.
+body-01	Hambatan tubuh antara kedua tangan sekitar seratus kiloohm bila kulit kering. Menyentuh dua ratus dua puluh volt menghasilkan sekitar dua miliampere, terasa menyengat.
+body-02	Bila kulit basah, hambatannya turun menjadi sekitar seribu lima ratus ohm, dan arusnya melonjak menjadi seratus lima puluh miliampere. Itulah sebabnya alat listrik tidak boleh disentuh dengan tangan basah.
+emf-00	Arus tidak bisa terus mengalir sendiri. Muatan yang sudah turun potensial harus diangkat kembali, seperti pompa yang menaikkan air ke menara. Pompa listrik itu disebut sumber ggl.
+emf-01	Ggl, epsilon, adalah energi yang diberikan sumber untuk setiap coulomb muatan yang melewatinya. Pada baterai, energinya berasal dari reaksi kimia.
+emf-02	Baterai nyata punya hambatan dalam er. Saat arus mengalir, sebagian tegangan hilang di dalam baterai sendiri. Tegangan jepitnya epsilon dikurangi I kali er.
+emf-03	Baterai satu setengah volt berhambatan dalam setengah ohm menyalakan lampu dua setengah ohm. Arusnya nol koma lima ampere, dan lampu hanya mendapat satu koma dua lima volt.
+emf-04	Seperenam ggl hilang menjadi kalor di dalam baterai. Baterai tua terasa lemah terutama karena hambatan dalamnya membesar, bukan karena ggl-nya turun.
+series-00	Hambatan bisa disusun dengan dua cara dasar. Pada susunan seri, arus melewati semua hambatan satu per satu, sehingga arusnya sama di mana-mana.
+series-01	Tegangannya terbagi, dan hambatan pengganti adalah jumlah semuanya. Dua, tiga, dan lima ohm pada dua puluh volt memberi arus dua ampere, dengan tegangan empat, enam, dan sepuluh volt.
+series-02	Pada susunan paralel, setiap cabang mendapat tegangan yang sama, dan arusnya terbagi. Kebalikan hambatan pengganti adalah jumlah kebalikan tiap cabang.
+series-03	Enam dan dua belas ohm paralel pada dua belas volt memberi hambatan pengganti empat ohm. Cabang enam ohm dialiri dua ampere, cabang dua belas ohm satu ampere.
+series-04	Arus lebih banyak memilih jalan yang mudah, tetapi tidak seluruhnya. Hambatan pengganti paralel selalu lebih kecil daripada cabang terkecilnya.
+series-05	Itulah sebabnya lampu rumah dipasang paralel. Dua lampu enam puluh wat yang diseri pada dua ratus dua puluh volt hanya menyala lima belas wat masing-masing, redup sekali.
+kirchhoff-00	Tidak semua rangkaian bisa disederhanakan menjadi seri dan paralel. Untuk itu ada dua hukum Kirchhoff, dan keduanya hanyalah hukum kekekalan.
+kirchhoff-01	Hukum pertama, hukum titik cabang: arus yang masuk sama dengan arus yang keluar. Muatan tidak menumpuk dan tidak hilang.
+kirchhoff-02	Hukum kedua, hukum simpal: mengelilingi satu simpal tertutup, jumlah perubahan potensial nol. Energi per muatan kembali ke nilai semula, seperti berjalan memutar kembali ke titik awal.
+kirchhoff-03	Contoh: baterai dua belas volt dan enam volt, dengan hambatan dua, tiga, dan empat ohm, kedua kutub positif di atas.
+kirchhoff-04	Tebak arah tiap arus, tulis satu persamaan titik cabang dan dua persamaan simpal. Simpal kiri: dua belas dikurangi dua I satu dikurangi empat I tiga sama dengan nol.
+kirchhoff-05	Hasilnya: arus tengah satu koma delapan lima ampere, arus kiri dua koma tiga satu ampere, dan arus kanan minus nol koma empat enam ampere.
+kirchhoff-06	Tanda minus bukan kesalahan. Artinya arus kanan mengalir berlawanan dengan tebakan kita, masuk ke kutub positif baterai enam volt. Baterai kecil itu sedang diisi oleh baterai besar.
+meters-00	Untuk mengukur arus, amperemeter dipasang seri, sehingga hambatannya harus sangat kecil. Untuk mengukur tegangan, voltmeter dipasang paralel, sehingga hambatannya harus sangat besar.
+meters-01	Alat ukur selalu sedikit mengganggu. Dua hambatan seratus kiloohm pada sepuluh volt masing-masing mendapat lima volt. Voltmeter seratus kiloohm yang dipasang malah membaca tiga koma tiga tiga volt.
+meters-02	Jembatan Wheatstone mengukur hambatan dengan membandingkan. Saat jembatan seimbang dan galvanometer menunjuk nol, hambatan yang dicari sama dengan R dua kali R tiga dibagi R satu.
+meters-03	Potensiometer membandingkan ggl dua sel tanpa menarik arus sama sekali. Ini penting di elektrokimia, karena begitu arus mengalir, tegangan sel menyimpang dari nilai kesetimbangannya.
+rc-00	Pasang kapasitor kosong seri dengan hambatan pada baterai. Mula-mula kapasitor belum bertegangan, jadi seluruh tegangan baterai jatuh pada hambatan dan arus paling besar.
+rc-01	Makin banyak muatan terkumpul, makin besar tegangan kapasitor yang melawan baterai, dan arus makin kecil. Kapasitor terisi cepat di awal, lalu makin lambat.
+rc-02	Kecepatannya diatur tetapan waktu, tau, sama dengan R kali C. Setelah satu tau, kapasitor sudah terisi enam puluh tiga persen. Setelah lima tau, praktis penuh.
+rc-03	Kapasitor seratus mikrofarad melalui sepuluh kiloohm memberi tau satu detik. Setelah dua detik, tegangannya sepuluh koma empat volt dari dua belas volt, dan arusnya turun dari satu koma dua menjadi nol koma satu enam miliampere.
+rc-04	Saat dikosongkan, tegangannya meluruh dengan tetapan waktu yang sama. Membran sel saraf juga rangkaian RC, dengan tau sekitar sepuluh milidetik, yang menentukan seberapa cepat sinyal saraf bisa naik turun.
+conductivity-00	Bagian terakhir membawa kita kembali ke laboratorium kimia. Larutan elektrolit menghantar listrik karena ion-ionnya hanyut dalam medan, kation ke satu arah, anion ke arah lain.
+conductivity-01	Ukurannya konduktivitas, kebalikan dari hambat jenis. Sel konduktivitas berisi kalium klorida nol koma nol satu molar, dengan elektrode satu sentimeter persegi berjarak satu sentimeter, berhambatan sekitar tujuh ratus delapan ohm.
+conductivity-02	Supaya adil antarkonsentrasi, konduktivitas dibagi konsentrasi menjadi konduktivitas molar. Untuk asam asetat nol koma nol satu molar, nilainya hanya enam belas koma dua, padahal bila terurai sempurna seharusnya tiga ratus sembilan puluh koma tujuh.
+conductivity-03	Hanya molekul yang terion yang menghantar. Jadi derajat ionisasinya enam belas koma dua dibagi tiga ratus sembilan puluh koma tujuh, sekitar empat persen, dan tetapan asamnya sekitar satu koma delapan kali sepuluh pangkat minus lima.
+conductivity-04	Dengan cara inilah Arrhenius dan Ostwald membuktikan bahwa elektrolit terurai menjadi ion, hanya dengan mengukur hambatan.
+electrolysis-00	Dalam elektrolisis, sumber ggl luar memaksa reaksi yang tidak spontan. Karena muatan terkuantisasi, banyaknya zat yang bereaksi sebanding dengan muatan yang dialirkan.
+electrolysis-01	Jumlah mol zat sama dengan muatan dibagi z kali tetapan Faradei, sembilan puluh enam ribu empat ratus delapan puluh lima coulomb per mol elektron.
+electrolysis-02	Arus dua ampere selama tiga puluh menit membawa tiga ribu enam ratus coulomb. Untuk tembaga yang menerima dua elektron, itu nol koma nol satu delapan tujuh mol, satu koma satu sembilan gram tembaga.
+electrolysis-03	Amperemeter dan stopwatch menggantikan neraca. Cara analisis ini, kulometri, termasuk yang paling teliti dalam kimia.
+electrolysis-04	Pada elektrolisis air, setiap molekul hidrogen butuh dua elektron dan setiap molekul oksigen empat. Maka volume hidrogen selalu dua kali volume oksigen, sesuai rumus ha dua o.
+galvanic-00	Sel Galvani membalik elektrolisis: reaksi spontan menghasilkan arus. Pada sel Daniel, seng teroksidasi di anode, ion tembaga tereduksi di katode, dan elektron mengalir lewat kawat luar.
+galvanic-01	Energi listrik yang dihasilkan sama dengan energi bebas reaksi: delta G sama dengan minus z ef E.
+galvanic-02	Untuk sel Daniel, E standarnya satu koma satu nol volt, jadi delta G sekitar minus dua ratus dua belas kilojul per mol. Satu volt per elektron setara sembilan puluh enam koma lima kilojul per mol, empat puluh kali RT.
+galvanic-03	Itulah sebabnya tegangan sel kimia selalu sekitar satu sampai beberapa volt: besarnya ditentukan oleh energi reaksi kimia.
+galvanic-04	Tegangan juga bergantung pada konsentrasi, menurut persamaan Nernst. Setiap perubahan sepuluh kali pada hasil bagi reaksi menggeser tegangan lima puluh sembilan milivolt dibagi z. pH meter bekerja dengan prinsip ini.
+semicond-00	Mengapa tembaga menghantar sepuluh pangkat dua puluh kali lebih baik daripada kaca? Jawabannya kuantum. Ketika banyak atom bergabung, tingkat energinya melebar menjadi pita.
+semicond-01	Pada logam, pita teratasnya terisi sebagian, jadi elektron mudah bergerak. Pada isolator, ada celah lebar yang tidak bisa dilompati. Semikonduktor berada di antaranya, dengan celah sekitar satu elektronvolt.
+semicond-02	Silikon murni hanya punya sedikit elektron bebas. Tambahkan satu atom fosfor tiap sejuta atom silikon, dan elektron bebasnya bertambah lima juta kali. Ini semikonduktor tipe n. Boron menghasilkan lubang, tipe pe.
+semicond-03	Sambungan tipe pe dan tipe n membentuk dioda, yang hanya mengalirkan arus ke satu arah.
+semicond-04	Dalam LED, elektron yang menyeberang sambungan jatuh ke lubang dan memancarkan foton berenergi sebesar celah pita. Galium arsenida memancarkan inframerah delapan ratus tujuh puluh tiga nanometer, galium fosfida hijau lima ratus empat puluh sembilan nanometer.
+semicond-05	Jadi warna LED ditentukan oleh kimia bahannya. Sel surya bekerja sebaliknya: foton menciptakan pasangan elektron dan lubang, dan medan di sambungan memisahkan keduanya menjadi arus.
+cell-00	Persamaan Nernst memberi tegangan sel ketika tidak ada arus. Begitu arus mengalir, baterai memberi tegangan lebih kecil, dan sel elektrolisis butuh tegangan lebih besar.
+cell-01	Selisihnya disebut tegangan lebih. Penyebabnya penurunan I R di larutan, energi aktivasi reaksi di permukaan elektrode, dan pereaksi yang habis di dekat elektrode.
+cell-02	Tegangan lebih aktivasi naik secara logaritmis dengan rapat arus. Ini persamaan Tafel: eta sama dengan b kali log i per i nol.
+cell-03	Elektrode dengan i nol satu mikroampere per sentimeter persegi dan kemiringan nol koma satu dua volt, pada rapat arus nol koma satu ampere per sentimeter persegi, membutuhkan tegangan lebih sekitar nol koma enam volt.
+cell-04	Itu sebabnya elektrolisis air yang secara teori butuh satu koma dua tiga volt, dalam praktik dijalankan sekitar dua volt. Efisiensi tegangannya hanya enam puluh dua persen, sisanya menjadi kalor.
+cell-05	Untuk pelepasan hidrogen, i nol pada platina sekitar sepuluh pangkat minus tiga, pada raksa sepuluh pangkat minus dua belas ampere per sentimeter persegi. Katalis elektrokimia bekerja dengan menurunkan tegangan lebih.
+recap-00	Mari kita rangkum perjalanan panjang ini.
+recap-01	Muatan ada dua jenis, terkuantisasi, dan kekal. Gayanya mengikuti hukum Kulom, sebanding hasil kali muatan dan berbanding terbalik dengan kuadrat jarak.
+recap-02	Muatan mengubah ruang menjadi medan. Hukum Gauss menghubungkan fluks dengan muatan di dalam, dan di dalam konduktor medannya nol.
+recap-03	Energi menyederhanakan semuanya: potensial, elektronvolt, kapasitor yang menyimpan energi di medan, dan dielektrik yang melemahkan gaya. Di air, gaya Kulom dibagi tujuh puluh delapan koma lima, dan itulah sebabnya garam larut.
+recap-04	Momen dipol, energi kisi, ikatan hidrogen, dan awan ion semuanya hukum Kulom dalam wujud kimia.
+recap-05	Muatan yang mengalir menjadi arus. Hukum Om, daya I kuadrat R, hukum Kirchhoff, dan rangkaian RC mengatur ke mana dan seberapa cepat ia mengalir.
+recap-06	Dan di elektrode, listrik bertemu kimia: muatan menjadi mol lewat tetapan Faradei, tegangan menjadi energi bebas, dan celah pita menjadi warna.
+recap-07	Berikutnya, muatan yang bergerak melahirkan gaya baru: kemagnetan.

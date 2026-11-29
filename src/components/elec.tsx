@@ -1,0 +1,336 @@
+import React from 'react';
+import {EASE_IN_OUT, ramp, smoothPath} from '../anim';
+import {C, FONT} from '../theme';
+import {Card, Glow, pointAlong} from './primitives';
+
+// Komponen bersama video Listrik: muatan, garis medan (dihitung dari Coulomb), rangkaian, langkah hitung.
+
+export type P = [number, number];
+
+/** Kartu/elemen yang muncul di a dan sudah hilang sebelum b (tanpa tumpang tindih dengan penggantinya). */
+export const slot = (t: number, a: number, b: number, fi = 0.5, fo = 0.45) =>
+  Math.min(ramp(t, a, a + fi), 1 - ramp(t, b - fo, b, EASE_IN_OUT));
+
+export const Head: React.FC<{x: number; y: number; ang: number; color: string; s?: number; op?: number}> = ({x, y, ang, color, s = 11, op = 1}) => (
+  <path d={`M${s},0 L${-s * 0.8},${-s * 0.75} L${-s * 0.35},0 L${-s * 0.8},${s * 0.75} Z`} fill={color} opacity={op} transform={`translate(${x},${y}) rotate(${ang})`} />
+);
+
+/** Muatan titik: merah (+) atau biru (−), berdenyut halus, dengan cahaya. */
+export const Charge: React.FC<{x: number; y: number; r?: number; sign: 1 | -1 | 0; op?: number; t: number; glow?: boolean}> = ({x, y, r = 30, sign, op = 1, t, glow = true}) => {
+  if (op <= 0.001) return null;
+  const col = sign > 0 ? C.heat : sign < 0 ? C.pot : '#8a94b8';
+  const b = 1 + 0.04 * Math.sin(t * 2.2 + x * 0.01 + y * 0.007);
+  return (
+    <g opacity={op}>
+      {glow && sign !== 0 ? <Glow x={x} y={y} r={r * 3.4} color={sign > 0 ? 'heat' : 'pot'} /> : null}
+      <circle cx={x} cy={y} r={r * b} fill={col} stroke="#fff" strokeOpacity={0.55} strokeWidth={Math.max(1.5, r * 0.08)} />
+      <circle cx={x - r * 0.32} cy={y - r * 0.36} r={r * 0.34} fill="#fff" opacity={0.28} />
+      {sign !== 0 ? <line x1={x - r * 0.45} y1={y} x2={x + r * 0.45} y2={y} stroke="#fff" strokeWidth={r * 0.17} strokeLinecap="round" /> : null}
+      {sign > 0 ? <line x1={x} y1={y - r * 0.45} x2={x} y2={y + r * 0.45} stroke="#fff" strokeWidth={r * 0.17} strokeLinecap="round" /> : null}
+    </g>
+  );
+};
+
+/** Ion berlabel (Na⁺ hijau, Cl⁻ ungu, dsb.). */
+export const Ion: React.FC<{x: number; y: number; r?: number; label: string; color: string; op?: number; t: number}> = ({x, y, r = 30, label, color, op = 1, t}) =>
+  op <= 0.001 ? null : (
+    <g opacity={op}>
+      <circle cx={x} cy={y} r={r * 2.2} fill={color} opacity={0.08 + 0.03 * Math.sin(t * 2 + x)} />
+      <circle cx={x} cy={y} r={r} fill={color} stroke="#fff" strokeOpacity={0.5} strokeWidth={2} />
+      <circle cx={x - r * 0.3} cy={y - r * 0.35} r={r * 0.3} fill="#fff" opacity={0.3} />
+      <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.head} fontWeight={700} fontSize={r * 0.78} fill="#0b1022">
+        {label}
+      </text>
+    </g>
+  );
+
+export type Q = {p: P; q: number};
+
+/** Medan listrik (satuan bebas) dari kumpulan muatan titik. */
+export const efield = (qs: Q[], x: number, y: number): P => {
+  let ex = 0;
+  let ey = 0;
+  for (const c of qs) {
+    const dx = x - c.p[0];
+    const dy = y - c.p[1];
+    const r2 = dx * dx + dy * dy + 1;
+    const r3 = r2 * Math.sqrt(r2);
+    ex += (c.q * dx) / r3;
+    ey += (c.q * dy) / r3;
+  }
+  return [ex, ey];
+};
+
+/** Lintasan garis medan dari muatan positif (integrasi RK2), berhenti di muatan negatif atau di luar kotak. */
+export const traceLine = (qs: Q[], from: P, ang: number, r0 = 30, box = [60, 1860, 120, 960], dir = 1): P[] => {
+  let x = from[0] + r0 * Math.cos(ang);
+  let y = from[1] + r0 * Math.sin(ang);
+  const pts: P[] = [[x, y]];
+  const h = 4;
+  for (let i = 0; i < 1500; i++) {
+    const [e1x, e1y] = efield(qs, x, y);
+    const m1 = Math.hypot(e1x, e1y) || 1;
+    const [e2x, e2y] = efield(qs, x + (0.5 * h * dir * e1x) / m1, y + (0.5 * h * dir * e1y) / m1);
+    const m2 = Math.hypot(e2x, e2y) || 1;
+    x += (h * dir * e2x) / m2;
+    y += (h * dir * e2y) / m2;
+    if (qs.some((c) => c.q * dir < 0 && Math.hypot(x - c.p[0], y - c.p[1]) < r0)) {
+      pts.push([x, y]);
+      break;
+    }
+    if (i % 4 === 3) pts.push([x, y]);
+    if (x < box[0] || x > box[1] || y < box[2] || y > box[3]) break;
+  }
+  return pts;
+};
+
+/** Garis medan siap gambar: path halus + posisi kepala panah. */
+export const fieldLines = (qs: Q[], src: number, n: number, opts: {r0?: number; box?: number[]; off?: number; dir?: number} = {}) => {
+  const c = qs[src];
+  return Array.from({length: n}, (_, i) => {
+    const pts = traceLine(qs, c.p, (2 * Math.PI * (i + (opts.off ?? 0.5))) / n, opts.r0 ?? 30, opts.box, opts.dir ?? 1);
+    return {pts, d: smoothPath(pts)};
+  });
+};
+
+/** Gambar garis medan: tumbuh (p), dengan kepala panah dan butir cahaya yang mengalir searah medan. */
+export const FieldLines: React.FC<{lines: {pts: P[]; d: string}[]; p: number; t: number; color?: string; op?: number; width?: number; flow?: boolean; rev?: boolean}> = ({
+  lines,
+  p,
+  t,
+  color = C.force,
+  op = 1,
+  width = 2.6,
+  flow = true,
+  rev = false,
+}) =>
+  op <= 0.001 ? null : (
+    <g opacity={op}>
+      {lines.map((l, i) => {
+        if (l.pts.length < 3) return null;
+        const a = pointAlong(l.pts, rev ? 0.56 : 0.44);
+        const b = pointAlong(l.pts, rev ? 0.54 : 0.46);
+        const ang = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI;
+        const ph = (((t * 0.22 + i * 0.137) % 1) + 1) % 1;
+        const u = rev ? 1 - ph : ph;
+        const m = pointAlong(l.pts, u);
+        const fade = Math.min(1, ph * 6) * (1 - ph);
+        return (
+          <g key={i}>
+            <path d={l.d} fill="none" stroke={color} strokeWidth={width} strokeOpacity={0.55} pathLength={100} strokeDasharray="100 100" strokeDashoffset={100 * (1 - p)} strokeLinecap="round" />
+            {p > 0.5 ? <Head x={a[0]} y={a[1]} ang={ang} color={color} s={9} op={Math.min(1, (p - 0.5) * 3)} /> : null}
+            {flow && p > 0.9 ? <circle cx={m[0]} cy={m[1]} r={4} fill="#fff" opacity={0.75 * fade} /> : null}
+          </g>
+        );
+      })}
+    </g>
+  );
+
+const lenOf = (pts: P[]) => pts.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1]), 0);
+export const dOf = (pts: P[]) => pts.map((q, i) => `${i ? 'L' : 'M'}${q[0]},${q[1]}`).join(' ');
+
+/** Butir pembawa muatan sepanjang ruas. `dist` = jarak tempuh (px); memudar di ujung ruas agar tidak meloncat. */
+export const Flow: React.FC<{pts: P[]; dist: number; op?: number; seed?: number; color?: string; gap?: number; r?: number}> = ({pts, dist, op = 1, seed = 0, color = C.cyan, gap = 38, r = 4.4}) => {
+  const L = lenOf(pts);
+  const n = Math.max(1, Math.floor(L / gap));
+  const g = L / n;
+  if (op <= 0.001) return null;
+  return (
+    <g opacity={op}>
+      {Array.from({length: n}, (_, k) => {
+        const s = (((k * g + dist + seed * 13) % L) + L) % L;
+        const [x, y] = pointAlong(pts, s / L);
+        const f = Math.min(1, s / 14, (L - s) / 14);
+        return (
+          <g key={k} opacity={f}>
+            <circle cx={x} cy={y} r={r * 2.4} fill={color} opacity={0.18} />
+            <circle cx={x} cy={y} r={r} fill={color} />
+            <circle cx={x} cy={y} r={r * 0.4} fill="#fff" />
+          </g>
+        );
+      })}
+    </g>
+  );
+};
+
+/** Kawat (garis tebal berpendar halus). */
+export const Wire: React.FC<{pts: P[]; op?: number; color?: string}> = ({pts, op = 1, color = '#7f8bb8'}) => (
+  <g opacity={op}>
+    <path d={dOf(pts)} fill="none" stroke={color} strokeOpacity={0.25} strokeWidth={12} strokeLinejoin="round" strokeLinecap="round" />
+    <path d={dOf(pts)} fill="none" stroke={color} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
+  </g>
+);
+
+export const Bulb: React.FC<{x: number; y: number; b: number; r?: number}> = ({x, y, b, r = 34}) => (
+  <g>
+    <Glow x={x} y={y} r={r * (2.4 + 3.2 * b)} color="gold" opacity={Math.min(1, b * 1.4)} />
+    <circle cx={x} cy={y} r={r} fill="#1b2550" stroke="#c8cfe6" strokeWidth={3} />
+    <circle cx={x} cy={y} r={r} fill={C.gold} opacity={0.85 * b} />
+    <path
+      d={`M${x - r * 0.42},${y + r * 0.5} L${x - r * 0.42},${y} Q${x - r * 0.21},${y - r * 0.55} ${x},${y} Q${x + r * 0.21},${y - r * 0.55} ${x + r * 0.42},${y} L${x + r * 0.42},${y + r * 0.5}`}
+      fill="none"
+      stroke="#fff"
+      strokeWidth={2.6}
+      opacity={0.45 + 0.55 * b}
+    />
+  </g>
+);
+
+/** Simbol baterai (dua garis, panjang = +) dengan label opsional; vertikal bila rot = 90. */
+export const BatterySym: React.FC<{x: number; y: number; rot?: number; label?: string; op?: number}> = ({x, y, rot = 0, label, op = 1}) => (
+  <g opacity={op} transform={`translate(${x},${y}) rotate(${rot})`}>
+    <rect x={-24} y={-40} width={48} height={80} fill={C.bg} />
+    <line x1={-10} y1={-38} x2={-10} y2={38} stroke={C.heat} strokeWidth={6} strokeLinecap="round" />
+    <line x1={10} y1={-20} x2={10} y2={20} stroke={C.pot} strokeWidth={9} strokeLinecap="round" />
+    <text x={-26} y={-44} textAnchor="middle" fontFamily={FONT.head} fontWeight={700} fontSize={24} fill={C.heat} transform={`rotate(${-rot},-26,-44)`}>
+      +
+    </text>
+    {label ? (
+      <text x={0} y={66} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontWeight={600} fontSize={24} fill={C.ink} transform={`rotate(${-rot},0,66)`}>
+        {label}
+      </text>
+    ) : null}
+  </g>
+);
+
+/** Simbol resistor zig-zag; panjang 120 px berpusat di (x, y); berpendar bila panas (h 0..1). */
+export const Resistor: React.FC<{x: number; y: number; rot?: number; label?: string; h?: number; op?: number; len?: number}> = ({x, y, rot = 0, label, h = 0, op = 1, len = 120}) => {
+  const n = 6;
+  const zig = Array.from({length: n + 1}, (_, k) => `${k ? 'L' : 'M'}${-len / 2 + (len * k) / n},${k === 0 || k === n ? 0 : k % 2 ? -16 : 16}`).join(' ');
+  return (
+    <g opacity={op} transform={`translate(${x},${y}) rotate(${rot})`}>
+      <rect x={-len / 2 - 4} y={-24} width={len + 8} height={48} fill={C.bg} />
+      {h > 0.01 ? <path d={zig} fill="none" stroke={C.press} strokeOpacity={0.3 * h} strokeWidth={18} strokeLinejoin="round" /> : null}
+      <path d={zig} fill="none" stroke={h > 0.01 ? C.press : '#c8cfe6'} strokeWidth={4.5} strokeLinejoin="round" strokeLinecap="round" />
+      {label ? (
+        <text x={0} y={-42} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontWeight={600} fontSize={24} fill={C.ink} transform={`rotate(${-rot},0,-42)`}>
+          {label}
+        </text>
+      ) : null}
+    </g>
+  );
+};
+
+/** Simbol kapasitor (dua pelat) berpusat di (x, y). */
+export const CapSym: React.FC<{x: number; y: number; rot?: number; label?: string; op?: number; q?: number}> = ({x, y, rot = 0, label, op = 1, q = 0}) => (
+  <g opacity={op} transform={`translate(${x},${y}) rotate(${rot})`}>
+    <rect x={-18} y={-40} width={36} height={80} fill={C.bg} />
+    <line x1={-10} y1={-34} x2={-10} y2={34} stroke={C.gold} strokeWidth={6} strokeLinecap="round" />
+    <line x1={10} y1={-34} x2={10} y2={34} stroke={C.gold} strokeWidth={6} strokeLinecap="round" />
+    {q > 0.01 ? <rect x={-6} y={-30} width={12} height={60} fill={C.force} opacity={0.25 * q} /> : null}
+    {label ? (
+      <text x={0} y={-58} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontWeight={600} fontSize={24} fill={C.ink} transform={`rotate(${-rot},0,-58)`}>
+        {label}
+      </text>
+    ) : null}
+  </g>
+);
+
+/** Pelat sejajar mendatar (atas +, bawah −) dengan garis medan seragam yang mengalir ke bawah. */
+export const Plates: React.FC<{x: number; y1: number; y2: number; w: number; t: number; op?: number; field?: number; n?: number; signs?: boolean}> = ({x, y1, y2, w, t, op = 1, field = 1, n = 9, signs = true}) =>
+  op <= 0.001 ? null : (
+    <g opacity={op}>
+      <rect x={x - w / 2} y={y1 - 14} width={w} height={14} rx={4} fill={C.heat} opacity={0.85} />
+      <rect x={x - w / 2} y={y2} width={w} height={14} rx={4} fill={C.pot} opacity={0.85} />
+      {signs
+        ? Array.from({length: n}, (_, k) => {
+            const xx = x - w / 2 + (w * (k + 0.5)) / n;
+            return (
+              <g key={k}>
+                <text x={xx} y={y1 - 30} textAnchor="middle" fontFamily={FONT.head} fontWeight={700} fontSize={24} fill={C.heat}>
+                  +
+                </text>
+                <text x={xx} y={y2 + 42} textAnchor="middle" fontFamily={FONT.head} fontWeight={700} fontSize={26} fill={C.pot}>
+                  −
+                </text>
+              </g>
+            );
+          })
+        : null}
+      {field > 0.01
+        ? Array.from({length: n}, (_, k) => {
+            const xx = x - w / 2 + (w * (k + 0.5)) / n;
+            const ph = (((t * 0.35 + k * 0.17) % 1) + 1) % 1;
+            const yy = y1 + 8 + (y2 - y1 - 16) * ph;
+            return (
+              <g key={`f${k}`} opacity={field}>
+                <line x1={xx} y1={y1 + 6} x2={xx} y2={y2 - 6} stroke={C.force} strokeOpacity={0.4} strokeWidth={2.4} />
+                <Head x={xx} y={(y1 + y2) / 2} ang={90} color={C.force} s={9} />
+                <circle cx={xx} cy={yy} r={3.5} fill="#fff" opacity={0.7 * Math.min(1, ph * 6) * (1 - ph)} />
+              </g>
+            );
+          })
+        : null}
+    </g>
+  );
+
+/** Pil teks kecil di SVG. */
+export const Tag: React.FC<{x: number; y: number; text: string; color: string; op?: number; size?: number}> = ({x, y, text, color, op = 1, size = 24}) =>
+  op <= 0.001 ? null : (
+    <g opacity={op}>
+      <rect x={x - (text.length * size * 0.31 + 14)} y={y - size * 0.7} width={text.length * size * 0.62 + 28} height={size * 1.4} rx={size * 0.7} fill="#0a1022" stroke={color} strokeWidth={2} />
+      <text x={x} y={y + 1} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.mono} fontSize={size} fontWeight={600} fill={color}>
+        {text}
+      </text>
+    </g>
+  );
+
+/**
+ * Kartu langkah hitung (HTML, di luar Stage): baris-baris muncul berurutan pada waktu masing-masing,
+ * baris terakhir yang muncul disorot. `op` = opasitas keseluruhan kartu.
+ */
+export const Steps: React.FC<{
+  x: number;
+  y: number;
+  t: number;
+  op: number;
+  rows: {at: number; node: React.ReactNode; hl?: boolean}[];
+  accent?: string;
+  title?: React.ReactNode;
+  size?: number;
+  width?: number;
+  anchor?: 'center' | 'left' | 'right';
+}> = ({x, y, t, op, rows, accent = C.cyan, title, size = 34, width, anchor = 'center'}) => {
+  if (op <= 0.001) return null;
+  return (
+    <Card x={x} y={y} opacity={op} accent={accent} anchor={anchor} style={{padding: '20px 34px', minWidth: width}}>
+      {title ? <div style={{fontFamily: FONT.mono, fontSize: 22, color: accent, letterSpacing: 2, marginBottom: 10, textTransform: 'uppercase'}}>{title}</div> : null}
+      {rows.map((r, i) => {
+        const p = ramp(t, r.at - 0.15, r.at + 0.45);
+        const next = rows[i + 1];
+        const live = next ? 1 - ramp(t, next.at - 0.1, next.at + 0.4) : 1;
+        return (
+          <div
+            key={i}
+            style={{
+              fontFamily: FONT.serif,
+              fontSize: size,
+              lineHeight: 1.45,
+              whiteSpace: 'nowrap',
+              opacity: p,
+              transform: `translateY(${(1 - p) * 10}px)`,
+              color: r.hl ? accent : C.ink,
+              textShadow: r.hl ? `0 0 ${12 * live * p}px ${accent}` : undefined,
+            }}
+          >
+            {r.node}
+          </div>
+        );
+      })}
+    </Card>
+  );
+};
+
+/** Format angka ilmiah dengan koma desimal: sci(8.99e9) → "8,99 × 10⁹". */
+const SUP: Record<string, string> = {'-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'};
+export const sci = (v: number, d = 2) => {
+  if (v === 0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(v)));
+  const m = v / 10 ** e;
+  const ms = m.toFixed(d).replace('.', ',');
+  return `${ms} × 10${String(e)
+    .split('')
+    .map((c) => SUP[c])
+    .join('')}`;
+};
+export const dec = (v: number, d = 2) => v.toFixed(d).replace('.', ',');

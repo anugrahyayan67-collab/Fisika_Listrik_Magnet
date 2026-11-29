@@ -3,9 +3,9 @@ export const BRAND = {
   channel: 'SCIENTIAN',
   tagline: 'Explore Science with Yayan',
   author: 'Septian Anugrah Dwi Putra',
-  title: 'Listrik yang Bergerak',
-  subtitle: 'Medan Magnet & Induksi',
+  title: 'Listrik',
+  subtitle: 'Listrik Statis & Dinamis · versi lengkap',
   course: 'Fisika Umum · S1 Kimia',
-  series: 'Seri Fisika Umum · 9',
-  next: 'Berikutnya: Fisika Atom',
+  series: 'Fisika Umum · Bab 12–13',
+  next: 'Berikutnya: Magnet & Induksi',
 };

@@ -30,6 +30,16 @@ const MAJOR = (() => {
   return d.join(' ');
 })();
 
+// Bintang: titik kecil berkelip yang hanyut sangat pelan (lapisan terjauh).
+const STARS = Array.from({length: 140}, (_, i) => ({
+  x: rand(i * 2.37 + 11) * W,
+  y: rand(i * 6.13 + 4) * H,
+  r: 0.7 + rand(i * 3.3 + 7) * 1.5,
+  ph: rand(i * 4.9 + 2) * Math.PI * 2,
+  sp: 0.6 + rand(i * 1.1 + 5) * 1.6,
+  c: rand(i * 7.3 + 1) > 0.8 ? C.gold : rand(i * 5.1) > 0.5 ? C.cyan : '#cfe0ff',
+}));
+
 const DUST = Array.from({length: 46}, (_, i) => ({
   x: rand(i * 3.1) * W,
   y: rand(i * 5.7) * H,
@@ -48,7 +58,7 @@ const BUBBLES = Array.from({length: 22}, (_, i) => ({
 }));
 
 // Rumus "hantu" yang melayang pelan di latar (sangat samar, hanya tekstur hidup).
-const GHOSTS = ['B = μ₀I/2πr', 'F = q v B', 'r = m v / q B', 'F = B I L', 'ε = −N ΔΦ/Δt', 'Φ = B A', 'μ_B = eħ/2m', 'f = γB/2π'];
+const GHOSTS = ['F = k q₁q₂/r²', 'E = F/q', 'Φ = Q/ε₀', 'V = kQ/r', 'C = ε₀A/d', 'U = ½CV²', 'V = IR', 'P = I²R', 'τ = RC', 'n = Q/zF', 'ΔG = −zFE', 'ΣI = 0']
 const GHOST = GHOSTS.map((txt, i) => ({
   txt,
   y: 120 + ((i * 131) % 840),
@@ -69,6 +79,11 @@ export const Background: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: C.bg, overflow: 'hidden'}}>
       <AbsoluteFill style={{background: `radial-gradient(ellipse 85% 75% at 50% 42%, ${tint} 0%, ${C.bg} 75%)`}} />
       <svg width={W} height={H} style={{position: 'absolute', inset: 0}}>
+        {STARS.map((st, i) => {
+          const x = (((st.x - t * 1.5) % W) + W) % W;
+          const tw = 0.5 + 0.5 * Math.sin(t * st.sp + st.ph);
+          return <circle key={`s${i}`} cx={x} cy={st.y} r={st.r} fill={st.c} opacity={(0.1 + 0.42 * tw * tw) * Math.min(1, x / 60, (W - x) / 60)} />;
+        })}
         <g transform={`translate(${-shift} ${-shift * 0.5})`}>
           <path d={MINOR} stroke={C.grid} strokeOpacity={0.45} strokeWidth={1} fill="none" />
           <path d={MAJOR} stroke={C.grid} strokeOpacity={0.95} strokeWidth={1.5} fill="none" />
@@ -98,7 +113,7 @@ export const Background: React.FC = () => {
           const x = ((((g.off + t * g.speed) % span) + span) % span) - 350;
           const edge = Math.min(1, (x + 350) / 300, (W + 350 - x) / 300);
           return (
-            <text key={i} x={x} y={g.y + 10 * Math.sin(t * 0.3 + i)} fontFamily={FONT.serif} fontStyle="italic" fontSize={g.size} fill={g.c} opacity={0.033 * Math.max(0, edge)}>
+            <text key={i} x={x} y={g.y + 10 * Math.sin(t * 0.3 + i)} fontFamily={FONT.serif} fontStyle="italic" fontSize={g.size} fill={g.c} opacity={0.05 * Math.max(0, edge)}>
               {g.txt}
             </text>
           );
