@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {EASE_IN_OUT, mix, ramp} from '../anim';
 import {Charge as Pt, Steps, Tag, slot} from '../components/elec';
-import {Formula, Glow, Label, Stage, Sub, Sup} from '../components/primitives';
+import {Formula, Frac, Glow, Label, Stage, Sub, Sup} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C, FONT} from '../theme';
 
@@ -173,10 +173,11 @@ export const Quantize: React.FC = () => {
         title="Contoh: menghitung elektron"
         rows={[
           {at: cue(2) + 0.3, node: <>q = −1,0 μC</>},
-          {at: wordOf(2, 'bagi'), node: <>N = |q| / e = (1,0 × {ten('−6')}) / (1,602 × {ten('−19')})</>},
+          {at: wordOf(2, 'bagi'), node: <>N = <Frac n={<>|q|</>} d="e" /> = <Frac n={<>1,0 × {ten('−6')} C</>} d={<>1,602 × {ten('−19')} C</>} /></>},
           {at: wordOf(2, 'enam'), node: <>N ≈ 6,2 × {ten(12)} elektron berlebih</>, hl: true},
           {at: cue(3) + 0.2, node: <>balon: q = −50 nC</>},
-          {at: wordOf(3, 'tiga'), node: <>N = (50 × {ten('−9')}) / e ≈ 3,1 × {ten(11)} elektron</>, hl: true},
+          {at: wordOf(3, 'pembagian'), node: <>N = <Frac n={<>50 × {ten('−9')} C</>} d="e" /></>},
+          {at: wordOf(3, 'tiga'), node: <>N ≈ 3,1 × {ten(11)} elektron</>, hl: true},
         ]}
       />
       <Steps
@@ -188,12 +189,12 @@ export const Quantize: React.FC = () => {
         title="Betapa netralnya benda"
         size={32}
         rows={[
-          {at: cue(4) + 0.2, node: <>atom = (3,0 / 63,55) × 6,022 × {ten(23)}</>},
+          {at: cue(4) + 0.2, node: <>atom = <Frac n="3,0 g" d="63,55 g/mol" /> × 6,022 × {ten(23)}/mol</>},
           {at: wordOf(4, 'Avogadro'), node: <>≈ 2,84 × {ten(22)} atom</>},
           {at: cue(5) + 0.2, node: <>elektron = 29 × atom ≈ 8,2 × {ten(23)}</>},
           {at: wordOf(5, 'minus'), node: <>Q<Sub>e</Sub> = −N<Sub>e</Sub> e ≈ −1,3 × {ten(5)} C</>, hl: true},
           {at: cue(6) + 0.3, node: <>+50 nC: hilang 3,1 × {ten(11)} elektron</>},
-          {at: wordOf(6, 'empat'), node: <>3,1 × {ten(11)} / 8,2 × {ten(23)} ≈ 4 × {ten('−13')}</>, hl: true},
+          {at: wordOf(6, 'empat'), node: <>fraksi = <Frac n={<>3,1 × {ten(11)}</>} d={<>8,2 × {ten(23)}</>} /> ≈ 4 × {ten('−13')}</>, hl: true},
         ]}
       />
       <Steps
@@ -204,7 +205,7 @@ export const Quantize: React.FC = () => {
         accent={C.work}
         title="Muatan dalam elektrolisis"
         rows={[
-          {at: cue(7) + 0.3, node: <>n = 1,00 g / 63,55 g/mol</>},
+          {at: cue(7) + 0.3, node: <>n = <Frac n="1,00 g" d="63,55 g/mol" /></>},
           {at: wordOf(7, 'nol'), node: <>n ≈ 0,01574 mol Cu</>},
           {at: wordOf(8, 'Faraday'), node: <>Q = 2 n F = 2 × 0,01574 × 96 485</>},
           {at: cue(9) + 0.2, node: <>Q ≈ 3,04 × {ten(3)} C</>, hl: true},

@@ -1,8 +1,8 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {BACK, EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, Head, Tag, slot} from '../components/elec';
-import {Formula, Glow, Label, Stage, Sub} from '../components/primitives';
+import {Board, Charge as Pt, Head, Tag, slot} from '../components/elec';
+import {Glow, Label, Stage} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C, FONT} from '../theme';
 
@@ -56,7 +56,7 @@ export const Charge: React.FC = () => {
     <AbsoluteFill style={{opacity: out}}>
       <Stage>
         {/* A */}
-        <g opacity={sA} transform="translate(1060 470) scale(1.3) translate(-1060 -520)">
+        <g opacity={sA} transform="translate(600 470) scale(1.3) translate(-1060 -520)">
           <Glow x={rx} y={420} r={260} color="pot" opacity={0.4} />
           <Ruler x={rx} y={220} rot={0} col={C.pot} label="−" />
           {Array.from({length: 9}, (_, k) => {
@@ -73,7 +73,7 @@ export const Charge: React.FC = () => {
         </g>
 
         {/* B */}
-        <g opacity={sB} transform="translate(960 250) scale(1.4) translate(-960 -190)">
+        <g opacity={sB} transform="translate(620 250) scale(1.4) translate(-960 -190)">
           <line x1={760} y1={190} x2={1160} y2={190} stroke={C.faint} strokeWidth={6} strokeLinecap="round" />
           <line x1={900} y1={190} x2={900 + 300 * Math.sin((-angL * Math.PI) / 180)} y2={190 + 300 * Math.cos((angL * Math.PI) / 180)} stroke={C.muted} strokeWidth={2} />
           <line x1={1020} y1={190} x2={1020 + 300 * Math.sin((-angR * Math.PI) / 180)} y2={190 + 300 * Math.cos((angR * Math.PI) / 180)} stroke={C.muted} strokeWidth={2} />
@@ -117,7 +117,7 @@ export const Charge: React.FC = () => {
 
         {/* C: atom */}
         <g opacity={sC}>
-          <g transform="translate(640 500) scale(1.35) translate(-700 -480)">
+          <g transform="translate(600 500) scale(1.7) translate(-700 -480)">
           <Glow x={700} y={480} r={300} color="heat" opacity={0.3} />
           {[0, 1, 2].map((k) => (
             <ellipse key={k} cx={700} cy={480} rx={260} ry={95} fill="none" stroke={C.pot} strokeOpacity={0.3} strokeWidth={2} transform={`rotate(${k * 60 + t * 6} 700 480)`} />
@@ -135,17 +135,15 @@ export const Charge: React.FC = () => {
             return <Pt key={`e${k}`} x={700 + x * Math.cos(th) - y * Math.sin(th)} y={480 + x * Math.sin(th) + y * Math.cos(th)} r={14} sign={-1} t={t} op={nuc} />;
           })}
           </g>
-          <Tag x={1300} y={330} text="proton  +e" color={C.heat} op={ramp(t, wordOf(3, 'proton') - 0.2, wordOf(3, 'proton') + 0.4)} size={28} />
-          <Tag x={1300} y={410} text="neutron  0" color={C.muted} op={ramp(t, wordOf(3, 'neutron') - 0.2, wordOf(3, 'neutron') + 0.4)} size={28} />
-          <Tag x={1300} y={490} text="elektron  −e" color={C.pot} op={ramp(t, wordOf(3, 'elektron') - 0.2, wordOf(3, 'elektron') + 0.4)} size={28} />
           <g opacity={ramp(t, cue(4), cue(4) + 0.5)}>
-            <Label x={1300} y={570} size={36} color={C.ink} font="mono">
-              Cu: {cnt29} p⁺ · {cnt29} e⁻
+            <rect x={380} y={790} width={440} height={64} rx={32} fill="rgba(10,16,36,0.85)" stroke={zero > 0.5 ? C.gold : C.faint} strokeWidth={2.5} />
+            <Label x={600} y={822} size={32} color={C.ink} font="mono">
+              {`${cnt29} p⁺ · ${cnt29} e⁻ → ${zero > 0.5 ? '0 C' : '…'}`}
             </Label>
           </g>
         </g>
         {/* D: gesekan */}
-        <g opacity={sD} transform="translate(960 470) scale(1.4) translate(-930 -450)">
+        <g opacity={sD} transform="translate(690 470) scale(1.35) translate(-930 -450)">
           {Array.from({length: 14}, (_, k) => (
             <path key={k} d={`M${560 + k * 18},560 C${550 + k * 18},${470} ${580 + k * 18 + 10 * Math.sin(t * 3 + k)},${400} ${565 + k * 18},${330}`} fill="none" stroke="#d9a35b" strokeWidth={4} opacity={0.8} />
           ))}
@@ -166,7 +164,7 @@ export const Charge: React.FC = () => {
           })}
         </g>
         {/* E: aturan */}
-        <g opacity={sE} transform="translate(960 480) scale(1.3) translate(-960 -480)">
+        <g opacity={sE} transform="translate(620 480) scale(1.1) translate(-960 -480)">
           {[0, 1].map((k) => {
             const cx = k ? 1240 : 680;
             const d = k ? 70 - 8 * Math.sin(t * 2) : 80 + 10 * Math.sin(t * 2);
@@ -194,12 +192,22 @@ export const Charge: React.FC = () => {
           })}
         </g>
       </Stage>
-      <Formula x={1300} y={720} p={zero * sC} accent={C.heat} size={58} caption="coulomb (C): satuan muatan">
-        (+29e) + (−29e) = 0 C
-      </Formula>
-      <Formula x={1300} y={170} p={slot(t, cue(3) + 0.4, cue(6)) * 0.999} accent={C.pot} size={52}>
-        q<Sub>p</Sub> = +e,&nbsp;&nbsp; q<Sub>e</Sub> = −e
-      </Formula>
+      <Board
+        t={t}
+        op={ramp(t, 0.2, 0.9)}
+        title="Catatan: muatan listrik"
+        accent={C.heat}
+        items={[
+          {at: wordOf(0, 'gosok'), node: <>digosok → benda bermuatan</>, color: C.heat},
+          {at: wordOf(1, 'menolak'), node: <>sejenis: tolak-menolak</>, color: C.force},
+          {at: wordOf(2, 'menarik'), node: <>berlainan: tarik-menarik</>, color: C.force},
+          {at: wordOf(3, 'proton'), node: <>proton +e · neutron 0 · elektron −e</>, color: C.pot},
+          {at: cue(4) + 0.3, node: <>Cu netral: 29 p⁺ dan 29 e⁻</>, color: C.kin},
+          {at: cue(5), node: <>(+29e) + (−29e) = 0 C</>, color: C.ink},
+          {at: wordOf(6, 'menerima'), node: <>gesekan: elektron pindah, inti tetap</>, color: C.pot},
+          {at: cue(7) + 0.3, node: <>hanya ada dua jenis muatan</>, color: C.gold},
+        ]}
+      />
     </AbsoluteFill>
   );
 };

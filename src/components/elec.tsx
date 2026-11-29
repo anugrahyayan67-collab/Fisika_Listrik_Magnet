@@ -293,24 +293,28 @@ export const Steps: React.FC<{
 }> = ({x, y, t, op, rows, accent = C.cyan, title, size = 34, width, anchor = 'center'}) => {
   if (op <= 0.001) return null;
   return (
-    <Card x={x} y={y} opacity={op} accent={accent} anchor={anchor} style={{padding: '20px 34px', minWidth: width}}>
-      {title ? <div style={{fontFamily: FONT.mono, fontSize: 22, color: accent, letterSpacing: 2, marginBottom: 10, textTransform: 'uppercase'}}>{title}</div> : null}
+    <Card x={x} y={y} opacity={op} accent={accent} anchor={anchor} style={{padding: '24px 40px 26px', minWidth: width}}>
+      {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 14, textTransform: 'uppercase'}}>{title}</div> : null}
       {rows.map((r, i) => {
         const p = ramp(t, r.at - 0.15, r.at + 0.45);
         const next = rows[i + 1];
         const live = next ? 1 - ramp(t, next.at - 0.1, next.at + 0.4) : 1;
+        // baris lama diredupkan agar mata fokus ke langkah terbaru (tetap terbaca)
+        const dim = r.hl ? 0.85 + 0.15 * live : 0.55 + 0.45 * live;
         return (
           <div
             key={i}
             style={{
               fontFamily: FONT.serif,
               fontSize: size,
-              lineHeight: 1.45,
+              lineHeight: 1.25,
+              padding: '9px 0',
               whiteSpace: 'nowrap',
-              opacity: p,
+              opacity: p * dim,
               transform: `translateY(${(1 - p) * 10}px)`,
               color: r.hl ? accent : C.ink,
               textShadow: r.hl ? `0 0 ${12 * live * p}px ${accent}` : undefined,
+              borderTop: i > 0 ? '1px solid rgba(255,255,255,0.06)' : undefined,
             }}
           >
             {r.node}
@@ -334,3 +338,51 @@ export const sci = (v: number, d = 2) => {
     .join('')}`;
 };
 export const dec = (v: number, d = 2) => v.toFixed(d).replace('.', ',');
+
+/**
+ * Papan catatan (HTML, di luar Stage) di sisi kanan: butir-butir muncul berurutan dan TETAP tampil
+ * (butir lama diredupkan sedikit), sehingga layar terus terisi sepanjang adegan.
+ */
+export const Board: React.FC<{
+  t: number;
+  op: number;
+  items: {at: number; node: React.ReactNode; color?: string}[];
+  title?: React.ReactNode;
+  accent?: string;
+  x?: number;
+  y?: number;
+  width?: number;
+  size?: number;
+}> = ({t, op, items, title, accent = C.cyan, x = 1490, y = 500, width = 640, size = 28}) => {
+  if (op <= 0.001) return null;
+  return (
+    <Card x={x} y={y} opacity={op} accent={accent} style={{padding: '22px 30px', width}}>
+      {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 12, textTransform: 'uppercase'}}>{title}</div> : null}
+      {items.map((it, i) => {
+        const p = ramp(t, it.at - 0.15, it.at + 0.45);
+        const next = items[i + 1];
+        const old = next ? ramp(t, next.at, next.at + 0.6) : 0;
+        const col = it.color ?? C.ink;
+        return (
+          <div
+            key={i}
+            style={{
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: 14,
+              fontFamily: FONT.sans,
+              fontSize: size,
+              lineHeight: 1.35,
+              margin: '7px 0',
+              opacity: p * (1 - 0.35 * old),
+              transform: `translateX(${(1 - p) * 18}px)`,
+            }}
+          >
+            <span style={{width: 12, height: 12, borderRadius: 6, background: col, flex: 'none', transform: 'translateY(-3px)', boxShadow: `0 0 ${10 * (1 - old)}px ${col}`}} />
+            <span style={{color: C.ink}}>{it.node}</span>
+          </div>
+        );
+      })}
+    </Card>
+  );
+};

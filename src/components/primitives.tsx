@@ -334,7 +334,7 @@ export const Spark: React.FC<{x: number; y: number; r?: number; color?: Hue; opa
 /* Isi rumus berupa baris inline (bukan flex) agar <sub> tidak naik.    */
 /* ------------------------------------------------------------------ */
 
-export const Frac: React.FC<{n: React.ReactNode; d: React.ReactNode; size?: number}> = ({n, d, size = 0.84}) => (
+export const Frac: React.FC<{n: React.ReactNode; d: React.ReactNode; size?: number}> = ({n, d, size = 0.95}) => (
   <span
     style={{
       display: 'inline-flex',

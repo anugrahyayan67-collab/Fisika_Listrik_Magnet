@@ -3,6 +3,9 @@ import {Title} from './Title';
 import {Charge} from './Charge';
 import {Quantize} from './Quantize';
 import {Conductor} from './Conductor';
+import {Coulomb} from './Coulomb';
+import {Superpose} from './Superpose';
+import {Ionforce} from './Ionforce';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -14,9 +17,9 @@ export const SCENES: Record<string, React.FC> = {
   charge: Charge,
   quantize: Quantize,
   conductor: Conductor,
-  coulomb: Stub,
-  superpose: Stub,
-  ionforce: Stub,
+  coulomb: Coulomb,
+  superpose: Superpose,
+  ionforce: Ionforce,
   field: Stub,
   fieldlines: Stub,
   dipole: Stub,

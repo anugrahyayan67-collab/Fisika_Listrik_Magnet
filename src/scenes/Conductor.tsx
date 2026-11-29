@@ -1,15 +1,15 @@
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {EASE_IN_OUT, mix, ramp} from '../anim';
-import {Charge as Pt, Head, Tag, slot} from '../components/elec';
-import {Formula, Glow, Label, Stage} from '../components/primitives';
+import {Board, Charge as Pt, Head, Tag, slot} from '../components/elec';
+import {Glow, Label, Stage} from '../components/primitives';
 import {useScene} from '../SceneContext';
 import {C} from '../theme';
 
 // 12.1 Konduktor & isolator: polarisasi bola logam oleh batang (+), total tetap 0; memuati dengan induksi
 // (bumi → elektron masuk, putus dulu baru batang dijauhkan); isolator: elektron terikat hanya bergeser → kertas tertarik.
 
-const BX = 980;
+const BX = 700;
 const BY = 470;
 const BR = 150;
 
@@ -104,7 +104,7 @@ export const Conductor: React.FC = () => {
         </g>
 
         {/* B: elektrolit vs isolator, lalu sisir & kertas */}
-        <g opacity={sB}>
+        <g opacity={sB} transform="translate(620 500) scale(0.8) translate(-960 -500)">
           <g opacity={1 - comb}>
             <rect x={260} y={300} width={560} height={360} rx={24} fill="rgba(58,168,255,0.1)" stroke={C.water} strokeOpacity={0.5} strokeWidth={2} />
             <Label x={540} y={270} size={28} color={C.work}>
@@ -180,9 +180,23 @@ export const Conductor: React.FC = () => {
           </g>
         </g>
       </Stage>
-      <Formula x={460} y={240} p={slot(t, cue(2) - 0.1, cue(3) + 0.1)} accent={C.ink} size={48} caption="muatan hanya berpindah tempat">
-        Q = (−Δq) + (+Δq) = 0
-      </Formula>
+      <Board
+        t={t}
+        op={ramp(t, 0.2, 0.9)}
+        title="Catatan: konduktor & isolator"
+        accent={C.cyan}
+        items={[
+          {at: cue(0) + 0.5, node: <>batang (+) mendekati bola logam netral</>, color: C.heat},
+          {at: wordOf(1, 'bebas'), node: <>logam: elektron bebas bergeser</>, color: C.pot},
+          {at: cue(2) + 0.4, node: <>total tetap: (−Δq) + (+Δq) = 0</>, color: C.ink},
+          {at: wordOf(3, 'bumi'), node: <>induksi: elektron masuk dari bumi</>, color: C.pot},
+          {at: wordOf(4, 'negatif'), node: <>putus bumi dulu → bola (−)</>, color: C.pot},
+          {at: cue(5) + 0.3, node: <>elektrolit: ion bebas berpindah</>, color: C.work},
+          {at: wordOf(5, 'terikat'), node: <>isolator: elektron terikat</>, color: C.muted},
+          {at: cue(6) + 0.4, node: <>polarisasi: δ+ dekat, δ− jauh</>, color: C.press},
+          {at: cue(7) + 0.4, node: <>tarik dekat lebih kuat → tertarik</>, color: C.force},
+        ]}
+      />
     </AbsoluteFill>
   );
 };
