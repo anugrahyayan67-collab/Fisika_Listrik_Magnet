@@ -1,6 +1,7 @@
 import type React from 'react';
 import {Hook} from './Hook';
 import {Title} from './Title';
+import {Roadmap} from './Roadmap';
 import {Charge} from './Charge';
 import {Quantize} from './Quantize';
 import {Conductor} from './Conductor';
@@ -52,7 +53,7 @@ import {Stub} from './Stub';
 export const SCENES: Record<string, React.FC> = {
   hook: Hook,
   title: Title,
-  roadmap: Stub,
+  roadmap: Roadmap,
   charge: Charge,
   quantize: Quantize,
   conductor: Conductor,
