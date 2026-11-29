@@ -16,23 +16,40 @@ const DQ: Q[] = [
 ];
 
 /** Telusuri kurva ekuipotensial: bergerak tegak lurus E sampai kembali dekat titik awal atau keluar kotak. */
-const traceEq = (qs: Q[], start: P): P[] => {
+const traceEq1 = (qs: Q[], start: P, dir = 1): {pts: P[]; closed: boolean} => {
+  // berhenti tepat setelah satu putaran penuh mengelilingi muatan terdekat (tanpa melingkar berulang)
+  const c = qs.reduce((m, q) => (Math.hypot(q.p[0] - start[0], q.p[1] - start[1]) < Math.hypot(m.p[0] - start[0], m.p[1] - start[1]) ? q : m)).p;
   let [x, y] = start;
   const pts: P[] = [[x, y]];
-  const h = 5;
-  for (let i = 0; i < 900; i++) {
+  const h = 3;
+  let turned = 0;
+  let prev = Math.atan2(y - c[1], x - c[0]);
+  for (let i = 0; i < 4000; i++) {
     const [ex, ey] = efield(qs, x, y);
     const m = Math.hypot(ex, ey) || 1;
-    x += (h * -ey) / m;
-    y += (h * ex) / m;
-    if (i % 3 === 2) pts.push([x, y]);
-    if (i > 30 && Math.hypot(x - start[0], y - start[1]) < 8) {
+    x += (dir * h * -ey) / m;
+    y += (dir * h * ex) / m;
+    const a = Math.atan2(y - c[1], x - c[0]);
+    let d = a - prev;
+    if (d > Math.PI) d -= 2 * Math.PI;
+    if (d < -Math.PI) d += 2 * Math.PI;
+    turned += d;
+    prev = a;
+    if (Math.abs(turned) >= 2 * Math.PI) {
       pts.push(start);
-      break;
+      return {pts, closed: true};
     }
+    if (i % 3 === 2) pts.push([x, y]);
     if (x < 40 || x > 1180 || y < 130 || y > 880) break;
   }
-  return pts;
+  return {pts, closed: false};
+};
+/** Kontur tertutup (satu putaran) atau terbuka (ditelusuri ke dua arah sampai tepi kotak). */
+const traceEq = (qs: Q[], start: P): P[] => {
+  const f = traceEq1(qs, start, 1);
+  if (f.closed) return f.pts;
+  const b = traceEq1(qs, start, -1);
+  return [...b.pts.slice(1).reverse(), ...f.pts];
 };
 const EQS = [467, 500, 540, 600].flatMap((x) => [traceEq(DQ, [x, 480]), traceEq(DQ, [1220 - x, 480])]);
 const EQD = EQS.map((p) => smoothPath(p));

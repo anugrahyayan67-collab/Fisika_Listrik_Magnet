@@ -54,8 +54,8 @@ export const Stage: React.FC<{children: React.ReactNode; style?: React.CSSProper
       width={W}
       height={H}
       viewBox={`0 0 ${W} ${H}`}
-      // "bloom": pendar cahaya berwarna pada semua bentuk (drop-shadow CSS, murah; bukan blur lapisan)
-      style={{position: 'absolute', inset: 0, overflow: 'visible', filter: 'drop-shadow(0 0 4px rgba(255,236,190,0.35)) drop-shadow(0 0 16px rgba(120,170,255,0.22))'}}
+      // tanpa bloom global: pendar membuat teks tipis kabur. Cahaya hanya pada garis medan & bola muatan (komponennya sendiri).
+      style={{position: 'absolute', inset: 0, overflow: 'visible'}}
     >
       <Defs />
       {children}
@@ -131,8 +131,11 @@ export const Label: React.FC<{
   font?: 'head' | 'sans' | 'mono' | 'serif';
   italic?: boolean;
   spacing?: number;
-}> = ({x, y, children, size = 30, color = C.ink, anchor = 'middle', weight = 500, opacity = 1, font = 'head', italic, spacing}) =>
-  opacity <= 0.001 ? null : (
+}> = ({x, y, children, size: size0 = 30, color = C.ink, anchor = 'middle', weight: weight0, opacity = 1, font = 'head', italic, spacing}) => {
+  // keterbacaan: label minimal 25 px dan tidak tipis (mono/serif/sans 600, judul 500)
+  const size = Math.max(size0, 25);
+  const weight = weight0 ?? (font === 'head' ? 600 : 600);
+  return opacity <= 0.001 ? null : (
     <text
       x={x}
       y={y}
@@ -150,6 +153,7 @@ export const Label: React.FC<{
       {children}
     </text>
   );
+};
 
 /** Subskrip / superskrip di label SVG. */
 export const TSub: React.FC<{children: React.ReactNode}> = ({children}) => (

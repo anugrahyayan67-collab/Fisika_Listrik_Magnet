@@ -329,13 +329,6 @@ export const Tag: React.FC<{x: number; y: number; text: string; color: string; o
  * Kartu langkah hitung (HTML, di luar Stage): baris-baris muncul berurutan pada waktu masing-masing,
  * baris terakhir yang muncul disorot. `op` = opasitas keseluruhan kartu.
  */
-/** Warna hex → rgba dengan alfa. */
-const alpha = (c: string, a: number) => {
-  const h = c.replace('#', '');
-  if (h.length !== 6) return c;
-  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
-};
-
 /** Pisahkan awalan teks "label: …" dari isi rumus, agar label tampil di kolom kiri dan rumus sejajar. */
 const splitLabel = (node: React.ReactNode, label?: React.ReactNode): {label: React.ReactNode; body: React.ReactNode} => {
   if (label !== undefined) return {label, body: node};
@@ -400,7 +393,6 @@ export const Steps: React.FC<{
                   whiteSpace: 'nowrap',
                   fontWeight: r.hl ? 600 : 400,
                   color: interpolateColors(live, [0, 1], [C.ink, accent]),
-                  textShadow: `0 0 ${10 * live}px ${alpha(accent, 0.55)}`,
                 }}
               >
                 {body}
