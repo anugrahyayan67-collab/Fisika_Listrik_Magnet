@@ -464,3 +464,6 @@ export const Plan: React.FC<{t: number; op: number; nodes: PlanNode[]; edges: [s
   );
 };
 const mixN = (a: number, b: number, p: number) => a + (b - a) * p;
+
+/** pointAlong yang aman untuk garis kosong dan u di luar 0..1. */
+export const pointAlongSafe = (pts: P[], u: number): P => (pts.length < 2 ? [0, 0] : pointAlong(pts, Math.min(1, Math.max(0, u))));

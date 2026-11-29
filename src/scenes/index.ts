@@ -7,6 +7,7 @@ import {Coulomb} from './Coulomb';
 import {Superpose} from './Superpose';
 import {Ionforce} from './Ionforce';
 import {Field} from './Field';
+import {Fieldlines} from './Fieldlines';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -22,7 +23,7 @@ export const SCENES: Record<string, React.FC> = {
   superpose: Superpose,
   ionforce: Ionforce,
   field: Field,
-  fieldlines: Stub,
+  fieldlines: Fieldlines,
   dipole: Stub,
   motion: Stub,
   flux: Stub,
