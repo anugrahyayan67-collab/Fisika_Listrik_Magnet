@@ -35,6 +35,7 @@ import {MicroR} from './MicroR';
 import {Power} from './Power';
 import {Body} from './Body';
 import {Emf} from './Emf';
+import {Series} from './Series';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -78,7 +79,7 @@ export const SCENES: Record<string, React.FC> = {
   power: Power,
   body: Body,
   emf: Emf,
-  series: Stub,
+  series: Series,
   kirchhoff: Stub,
   meters: Stub,
   rc: Stub,
