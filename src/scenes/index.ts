@@ -28,6 +28,7 @@ import {Intermol} from './Intermol';
 import {Debye} from './Debye';
 import {Activity} from './Activity';
 import {Current} from './Current';
+import {Drift} from './Drift';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -64,7 +65,7 @@ export const SCENES: Record<string, React.FC> = {
   debye: Debye,
   activity: Activity,
   current: Current,
-  drift: Stub,
+  drift: Drift,
   ohm: Stub,
   resistivity: Stub,
   microR: Stub,
