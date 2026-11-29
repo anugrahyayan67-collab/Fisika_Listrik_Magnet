@@ -143,10 +143,24 @@ export const Field: React.FC = () => {
           <Pt x={880} y={SY} r={36} sign={-1} t={t} />
           <Tag x={380} y={SY - 84} text="+6 nC" color={C.heat} />
           <Tag x={880} y={SY - 84} text="−6 nC" color={C.pot} />
-          <circle cx={630} cy={SY} r={9} fill={C.gold} />
-          <ArrowV x={630} y={SY - 24} dx={90} dy={0} color={C.heat} w={6} op={ramp(t, cue(8) + 1.2, cue(8) + 1.8)} />
-          <ArrowV x={720} y={SY - 24} dx={90} dy={0} color={C.pot} w={6} op={ramp(t, cue(8) + 1.8, cue(8) + 2.4)} />
-          <ArrowV x={630} y={SY + 30} dx={180} dy={0} color={C.gold} w={8} op={ramp(t, wordOf(8, 'searah') - 0.2, wordOf(8, 'searah') + 0.5)} />
+          {(() => {
+            // titik uji menjelajah di antara kedua muatan (panah E₁, E₂ dihitung ∝ 1/r²), lalu berhenti di tengah
+            const roam = ramp(t, cue(8) + 1.0, cue(8) + 2.0) * (1 - ramp(t, wordOf(8, 'searah') - 0.8, wordOf(8, 'searah') + 0.4, EASE_IN_OUT));
+            const px = 630 + 150 * Math.sin((t - cue(8)) * 0.9) * roam;
+            const k = 90 * 250 * 250;
+            const e1 = Math.min(200, k / (px - 380) ** 2);
+            const e2 = Math.min(200, k / (880 - px) ** 2);
+            const on1 = ramp(t, cue(8) + 1.2, cue(8) + 1.8);
+            const on2 = ramp(t, cue(8) + 1.8, cue(8) + 2.4);
+            return (
+              <g>
+                <circle cx={px} cy={SY} r={9} fill={C.gold} />
+                <ArrowV x={px} y={SY - 24} dx={e1} dy={0} color={C.heat} w={6} op={on1} />
+                <ArrowV x={px + e1} y={SY - 24} dx={e2} dy={0} color={C.pot} w={6} op={on2} />
+                <ArrowV x={px} y={SY + 30} dx={e1 + e2} dy={0} color={C.gold} w={8} op={ramp(t, wordOf(8, 'searah') - 0.2, wordOf(8, 'searah') + 0.5)} />
+              </g>
+            );
+          })()}
           <Label x={630} y={SY + 160} size={26} color={C.muted} font="mono">
             r = 5,0 cm ke tiap muatan
           </Label>
@@ -205,7 +219,8 @@ export const Field: React.FC = () => {
         title="Superposisi medan"
         size={30}
         rows={[
-          {at: cue(8) + 0.4, node: <>E₁ = E₂ = <Frac n={<>k (6 × {ten('−9')})</>} d="(0,050)²" /></>},
+          {at: wordOf(8, 'vektor'), label: 'superposisi', node: <>E = E₁ + E₂ (vektor)</>},
+          {at: wordOf(8, 'sepuluh'), label: 'di tengah', node: <>E₁ = E₂ = <Frac n={<>k (6 × {ten('−9')})</>} d="(0,050)²" /></>},
           {at: wordOf(8, 'searah'), node: <>keduanya searah (→)</>},
           {at: wordOf(8, 'totalnya'), node: <>E = 2E₁ ≈ 4,3 × {ten(4)} N/C</>, hl: true},
         ]}
