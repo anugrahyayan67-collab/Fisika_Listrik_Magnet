@@ -10,6 +10,7 @@ import {Field} from './Field';
 import {Fieldlines} from './Fieldlines';
 import {Dipole} from './Dipole';
 import {Motion} from './Motion';
+import {Flux} from './Flux';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -28,7 +29,7 @@ export const SCENES: Record<string, React.FC> = {
   fieldlines: Fieldlines,
   dipole: Dipole,
   motion: Motion,
-  flux: Stub,
+  flux: Flux,
   gauss: Stub,
   conductorE: Stub,
   spread: Stub,
