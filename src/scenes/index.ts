@@ -38,6 +38,7 @@ import {Emf} from './Emf';
 import {Series} from './Series';
 import {Kirchhoff} from './Kirchhoff';
 import {Meters} from './Meters';
+import {Rc} from './Rc';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -84,7 +85,7 @@ export const SCENES: Record<string, React.FC> = {
   series: Series,
   kirchhoff: Kirchhoff,
   meters: Meters,
-  rc: Stub,
+  rc: Rc,
   conductivity: Stub,
   electrolysis: Stub,
   galvanic: Stub,
