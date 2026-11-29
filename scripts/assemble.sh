@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Gabungkan semua chunk video + render audio penuh → out/magnet-2k.mp4
+# Gabungkan semua chunk video + render audio penuh → out/listrik-2k.mp4
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PROPS="${PROPS:-{\}}"
-OUT="${OUT:-out/magnet-2k.mp4}"
+OUT="${OUT:-out/listrik-2k.mp4}"
 
 ls out/chunks/chunk-*.mp4 | sort > /tmp/chunks.txt
 sed "s|^|file '$PWD/|; s|$|'|" /tmp/chunks.txt > out/chunks/list.txt
