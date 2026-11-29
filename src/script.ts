@@ -609,11 +609,12 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Contoh: tiga puluh sentimeter dari muatan positif lima nanocoulomb. Medannya sekitar lima ratus newton per coulomb, mengarah keluar.",
+        "text": "Contoh: berapa medan tiga puluh sentimeter dari muatan positif lima nanocoulomb? Rumusnya butuh Q dan r, keduanya ada, tinggal diubah ke satuan SI: lima kali sepuluh pangkat minus sembilan coulomb dan nol koma tiga meter. Hasilnya sekitar lima ratus newton per coulomb, mengarah keluar.",
         "hl": [
           "lima ratus newton per coulomb"
         ],
-        "pause": 0.7
+        "pause": 0.7,
+        "tts": "Contoh: berapa medan tiga puluh sentimeter dari muatan positif lima nanocoulomb? Rumusnya butuh Q dan r, keduanya ada, tinggal diubah ke satuan es i: lima kali sepuluh pangkat minus sembilan coulomb dan nol koma tiga meter. Hasilnya sekitar lima ratus newton per coulomb, mengarah keluar."
       },
       {
         "text": "Elektron yang diletakkan di sana merasakan gaya e kali E, sekitar delapan kali sepuluh pangkat minus tujuh belas newton, menuju sumber.",
@@ -750,20 +751,6 @@ export const SCRIPT: SceneScript[] = [
         "pause": 1.0
       },
       {
-        "text": "Bandingkan dengan medan di dalam atom. Pada jarak lima koma dua sembilan kali sepuluh pangkat minus sebelas meter, proton memberi medan sekitar lima kali sepuluh pangkat sebelas newton per coulomb.",
-        "hl": [
-          "di dalam atom"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Molekul air berjarak tiga persepuluh nanometer dari tetangganya merasakan medan sekitar empat miliar newton per coulomb dari dipol air itu.",
-        "hl": [
-          "empat miliar"
-        ],
-        "pause": 0.7
-      },
-      {
         "text": "Dapatkah medan luar menjajarkan molekul air? Medan sejuta newton per coulomb memberi energi penjajaran hanya sekitar satu setengah perseribu energi termal pada suhu kamar.",
         "hl": [
           "satu setengah perseribu"
@@ -803,20 +790,6 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Lepaskan elektron dari diam dalam medan dua puluh ribu newton per coulomb. Percepatannya sekitar tiga koma lima kali sepuluh pangkat lima belas meter per sekon kuadrat, melawan arah medan.",
-        "hl": [
-          "melawan arah medan"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Setelah menempuh satu sentimeter, lajunya sekitar delapan koma empat juta meter per sekon, dicapai hanya dalam dua koma empat nanosekon.",
-        "hl": [
-          "dua koma empat nanosekon"
-        ],
-        "pause": 0.7
-      },
-      {
         "text": "Sekarang elektron masuk mendatar dengan laju dua kali sepuluh pangkat tujuh meter per sekon, ke pelat sepanjang empat sentimeter bermedan sepuluh ribu newton per coulomb.",
         "hl": [
           "masuk mendatar"
@@ -831,9 +804,16 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Waktu di antara pelat dua nanosekon. Di ujung pelat elektron sudah turun sekitar tiga koma lima milimeter, dan arahnya membelok sekitar sepuluh derajat.",
+        "text": "Ditanya: seberapa jauh elektron turun di ujung pelat? Simpangan tegak butuh percepatan tegak dan waktu di antara pelat. Percepatan dari e E per m. Waktu dari panjang pelat dibagi laju mendatar, karena gerak mendatarnya tidak berubah.",
         "hl": [
-          "sepuluh derajat"
+          "seberapa jauh elektron turun"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Jalan maju: waktunya dua nanosekon, percepatannya sekitar satu koma delapan kali sepuluh pangkat lima belas meter per sekon kuadrat. Setengah a t kuadrat memberi sekitar tiga koma lima milimeter, dan arahnya membelok sekitar sepuluh derajat.",
+        "hl": [
+          "tiga koma lima milimeter"
         ],
         "pause": 1.0
       },
@@ -848,20 +828,6 @@ export const SCRIPT: SceneScript[] = [
         "text": "Dari ribuan tetes, muatannya selalu kelipatan bilangan bulat dari satu nilai: muatan elementer e.",
         "hl": [
           "kelipatan bilangan bulat"
-        ],
-        "pause": 1.0
-      },
-      {
-        "text": "Di dalam larutan, ion natrium dalam medan seribu newton per coulomb merasakan gaya sekitar satu koma enam kali sepuluh pangkat minus enam belas newton.",
-        "hl": [
-          "Di dalam larutan"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Tetapi air menghambatnya, sehingga ion tidak terus dipercepat. Ia hanyut dengan laju tetap, hanya sekitar lima perseratus milimeter per sekon.",
-        "hl": [
-          "hanyut dengan laju tetap"
         ],
         "pause": 1.0
       }
@@ -979,7 +945,7 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Untuk kawat panjang, pilih tabung seporos. Medannya sebanding satu per r: pada lima sentimeter dari kawat bermuatan dua nanocoulomb per meter, sekitar tujuh ratus dua puluh newton per coulomb.",
+        "text": "Untuk kawat panjang, pilih tabung seporos. Hasilnya, medan kawat sebanding dengan satu per r, lebih lambat melemah daripada muatan titik.",
         "hl": [
           "tabung seporos"
         ],
@@ -1053,9 +1019,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Untuk bola berjari-jari sepuluh sentimeter, muatan maksimumnya E kali R kuadrat dibagi k, sekitar tiga koma tiga mikrocoulomb. Lebih dari itu, muatan bocor ke udara sebagai percikan.",
+        "text": "Ditanya muatan maksimum bola berjari-jari sepuluh sentimeter. Yang membatasi adalah medan di permukaannya, k Q per R kuadrat. Balik rumusnya: Q sama dengan E R kuadrat per k, sekitar tiga koma tiga mikrocoulomb. Lebih dari itu, muatan bocor sebagai percikan.",
         "hl": [
-          "tiga koma tiga mikrocoulomb"
+          "Balik rumusnya"
         ],
         "pause": 1.0
       }
@@ -1088,13 +1054,6 @@ export const SCRIPT: SceneScript[] = [
         "text": "Pada sumbu cincin, setiap bagian punya pasangan di seberangnya. Komponen tegak lurus sumbu saling meniadakan, sehingga yang tersisa hanya komponen sepanjang sumbu.",
         "hl": [
           "saling meniadakan"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Cincin berjari-jari lima sentimeter bermuatan sepuluh nanocoulomb. Lima sentimeter dari pusatnya, medannya sekitar dua belas ribu tujuh ratus newton per coulomb.",
-        "hl": [
-          "dua belas ribu tujuh ratus"
         ],
         "pause": 0.7
       },
