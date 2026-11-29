@@ -20,6 +20,7 @@ import {EV} from './EV';
 import {Gradient} from './Gradient';
 import {Capacitor} from './Capacitor';
 import {Capenergy} from './Capenergy';
+import {Dielectric} from './Dielectric';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -48,7 +49,7 @@ export const SCENES: Record<string, React.FC> = {
   gradient: Gradient,
   capacitor: Capacitor,
   capenergy: Capenergy,
-  dielectric: Stub,
+  dielectric: Dielectric,
   solvent: Stub,
   polar: Stub,
   lattice: Stub,
