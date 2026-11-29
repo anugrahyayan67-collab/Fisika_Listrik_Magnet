@@ -1178,13 +1178,6 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Usaha untuk membawa muatan tadi perlahan dari jauh adalah dua mikrocoulomb kali seratus lima puluh volt, sekitar tiga persepuluh milijoule.",
-        "hl": [
-          "membawa muatan"
-        ],
-        "pause": 0.7
-      },
-      {
         "text": "Kini ada sumber positif dua nanocoulomb pada jarak tiga puluh sentimeter dan negatif tiga nanocoulomb pada jarak empat puluh sentimeter.",
         "hl": [
           "negatif tiga nanocoulomb"
@@ -1238,23 +1231,16 @@ export const SCRIPT: SceneScript[] = [
         "pause": 1.0
       },
       {
-        "text": "Dari diam, elektron dan proton yang masing-masing dipercepat lewat seribu volt memperoleh seribu elektronvolt. Proton lebih lambat karena massanya lebih besar.",
+        "text": "Contoh: partikel alfa lima megaelektronvolt ditembakkan lurus ke inti emas. Ditanya: seberapa dekat ia bisa sampai? Gayanya berubah terus, jadi rumus gerak tidak praktis. Pakai energi: di titik terdekat ia berhenti sesaat, seluruh energi kinetik menjadi energi potensial.",
         "hl": [
-          "seribu elektronvolt"
+          "Pakai energi"
         ],
         "pause": 0.7
       },
       {
-        "text": "Partikel alfa berenergi lima megaelektronvolt mendekati inti emas tepat dari depan. Di titik balik, energi kinetik awal seluruhnya menjadi energi potensial.",
+        "text": "Jadi lima megaelektronvolt sama dengan k kali dua e kali tujuh puluh sembilan e dibagi r. Balik untuk r: sekitar empat puluh enam femtometer, masih lebih jauh dari tepi inti emas, jadi alfa tidak menyentuhnya.",
         "hl": [
-          "titik balik"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Dari kekekalan energi, jarak terdekatnya sekitar empat puluh enam femtometer dari pusat inti.",
-        "hl": [
-          "empat puluh enam femtometer"
+          "Balik untuk r"
         ],
         "pause": 1.0
       }
@@ -1301,13 +1287,6 @@ export const SCRIPT: SceneScript[] = [
         "text": "Antarpelat, dua belas volt dibagi tiga milimeter memberi sekitar empat ribu volt per meter.",
         "hl": [
           "empat ribu volt per meter"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Pada membran, tujuh puluh milivolt dalam tujuh nanometer memberi sekitar sepuluh juta volt per meter.",
-        "hl": [
-          "sepuluh juta volt per meter"
         ],
         "pause": 0.7
       },
@@ -1365,9 +1344,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Luas seratus sentimeter persegi dan celah satu milimeter memberi sekitar delapan puluh sembilan pikofarad. Pada dua belas volt muatannya sekitar satu koma satu nanocoulomb.",
+        "text": "Contoh: pelat seratus sentimeter persegi berjarak satu milimeter. Ubah dulu ke meter persegi dan meter: nol koma nol satu dan sepuluh pangkat minus tiga. Kapasitansinya sekitar delapan puluh sembilan pikofarad, dan pada dua belas volt muatannya sekitar satu koma satu nanocoulomb.",
         "hl": [
-          "delapan puluh sembilan pikofarad"
+          "Ubah dulu"
         ],
         "pause": 0.7
       },
@@ -1411,37 +1390,37 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Pada lima ribu volt, kapasitor defibrilator tujuh puluh mikrofarad menyimpan delapan ratus tujuh puluh lima joule.",
+        "text": "Contoh: defibrilator tujuh puluh mikrofarad diisi lima ribu volt dan dilepas dalam lima milidetik. Ditanya daya rata-ratanya. Daya adalah energi per waktu. Waktunya ada, energinya belum, dan energi kapasitor adalah setengah C V kuadrat.",
         "hl": [
-          "delapan ratus tujuh puluh lima joule"
+          "energi per waktu"
         ],
         "pause": 0.7
       },
       {
-        "text": "Bagi dengan waktu pelepasan lima milidetik. Daya rata-ratanya sekitar seratus delapan puluh kilowatt.",
+        "text": "Energinya delapan ratus tujuh puluh lima joule. Dibagi lima milidetik, dayanya sekitar seratus delapan puluh kilowatt, sebesar daya puluhan rumah, tetapi hanya sekejap.",
         "hl": [
-          "waktu pelepasan"
+          "seratus delapan puluh kilowatt"
         ],
         "pause": 1.0
       },
       {
-        "text": "Pada tegangan sama, muatan cabang paralel dijumlahkan. Dua dan empat mikrofarad memberi kapasitansi total enam mikrofarad.",
+        "text": "Contoh kedua: dua dan empat mikrofarad paralel, diseri dengan tiga mikrofarad, pada dua belas volt. Ditanya tegangan tiap kapasitor. Tegangan butuh muatan, dan muatan butuh kapasitansi total. Jadi sederhanakan rangkaiannya dulu.",
         "hl": [
-          "tegangan sama"
+          "sederhanakan rangkaiannya dulu"
         ],
         "pause": 0.7
       },
       {
-        "text": "Pasang gabungan itu seri dengan tiga mikrofarad. Jumlahkan kebalikan kapasitansi lalu balik hasilnya, yakni dua mikrofarad.",
+        "text": "Yang paralel dijumlahkan: enam mikrofarad. Seri dengan tiga mikrofarad: kebalikannya dijumlahkan, hasilnya dua mikrofarad. Muatannya dua mikrofarad kali dua belas volt, dua puluh empat mikrocoulomb.",
         "hl": [
-          "kebalikan kapasitansi"
+          "dua puluh empat mikrocoulomb"
         ],
         "pause": 0.7
       },
       {
-        "text": "Dalam seri, besar muatan sama, sehingga tiga mikrofarad mendapat delapan volt dan enam mikrofarad mendapat empat volt.",
+        "text": "Dalam rangkaian seri muatannya sama, jadi tiga mikrofarad mendapat delapan volt dan gabungan enam mikrofarad mendapat empat volt. Cek: delapan tambah empat sama dengan dua belas.",
         "hl": [
-          "besar muatan sama"
+          "Cek"
         ],
         "pause": 1.0
       }
@@ -1492,25 +1471,11 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Pada tegangan tetap dua belas volt, baterai memasok muatan tambahan. Muatan dan energi menjadi lima koma empat kali semula.",
-        "hl": [
-          "muatan tambahan"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Pada superkapasitor, lapisan ion berjarak sekitar setengah nanometer dari elektrode. Dengan kapa sekitar sepuluh, tiap meter persegi memberi sekitar nol koma satu delapan farad.",
+        "text": "Superkapasitor memakai ide ini secara ekstrem: lapisan ion setebal setengah nanometer di permukaan karbon berpori yang luasnya seribu meter persegi per gram.",
         "hl": [
           "lapisan ion"
         ],
         "pause": 0.7
-      },
-      {
-        "text": "Dengan luas seribu meter persegi per gram karbon aktif, kapasitansinya sekitar seratus delapan puluh farad per gram.",
-        "hl": [
-          "seratus delapan puluh farad per gram"
-        ],
-        "pause": 1.0
       }
     ]
   },
@@ -1538,30 +1503,23 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Untuk ion natrium dan klorida berjarak nol koma dua delapan dua nanometer, pemisahan di ruang hampa perlu sekitar lima koma satu elektronvolt.",
+        "text": "Contoh: seberapa sulit memisahkan natrium dan klorida yang berjarak nol koma dua delapan dua nanometer? Ukurannya adalah energi dibanding energi termal. Di ruang hampa, k e kuadrat per r memberi sekitar lima koma satu elektronvolt, dua ratus kali energi termal.",
         "hl": [
-          "pemisahan di ruang hampa"
+          "dibanding energi termal"
         ],
         "pause": 0.7
       },
       {
-        "text": "Dalam air, energinya sekitar nol koma nol enam lima elektronvolt. Biayanya turun dari sekitar dua ratus menjadi dua setengah kali energi termal.",
+        "text": "Di air, bagi dengan tujuh puluh delapan koma lima: nol koma nol enam lima elektronvolt, hanya dua setengah kali energi termal. Gerak termal kini cukup kuat untuk memisahkan keduanya.",
         "hl": [
           "dua setengah kali"
         ],
         "pause": 0.7
       },
       {
-        "text": "Pada jarak Bjerrum, besar energi Coulomb dua ion bermuatan tunggal sama dengan energi termal.",
+        "text": "Jarak tempat tarikan dua ion sama dengan energi termal disebut jarak Bjerrum: sekitar lima puluh enam nanometer di ruang hampa, tetapi hanya nol koma tujuh satu nanometer di air.",
         "hl": [
           "jarak Bjerrum"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Hasilnya sekitar lima puluh enam nanometer di ruang hampa, nol koma tujuh satu nanometer di air, dan dua koma tiga nanometer di etanol.",
-        "hl": [
-          "nol koma tujuh satu nanometer"
         ],
         "pause": 0.7
       },
