@@ -1549,7 +1549,7 @@ export const SCRIPT: SceneScript[] = [
     "tail": 1.6,
     "lines": [
       {
-        "text": "Semua alat sudah terkumpul: Coulomb, medan, potensial, dan energi. Sekarang kita pakai untuk menjawab pertanyaan kimia.",
+        "text": "Semua alat sudah terkumpul. Sekarang kita pakai untuk menjawab pertanyaan kimia.",
         "hl": [
           "pertanyaan kimia"
         ],
@@ -1570,9 +1570,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Hidrogen klorida bermomen dipol satu koma nol delapan debye, dengan panjang ikatan seratus dua puluh tujuh pikometer. Hasilnya delta sekitar nol koma satu delapan.",
+        "text": "Contoh: hidrogen klorida bermomen dipol satu koma nol delapan debye dengan panjang ikatan seratus dua puluh tujuh pikometer. Ditanya delta. Balik rumusnya: delta sama dengan p per e d. Satuan dulu: debye ke coulomb meter, pikometer ke meter. Hasilnya sekitar nol koma satu delapan.",
         "hl": [
-          "nol koma satu delapan"
+          "Balik rumusnya"
         ],
         "pause": 0.7
       },
@@ -1603,13 +1603,6 @@ export const SCRIPT: SceneScript[] = [
         "text": "Seandainya air lurus, kedua dipol saling hapus dan air tidak polar. Air akan menjadi gas pada suhu kamar dan tidak bisa melarutkan garam. Bentuk bengkok itulah rahasia air.",
         "hl": [
           "Bentuk bengkok"
-        ],
-        "pause": 1.0
-      },
-      {
-        "text": "Karbon dioksida yang lurus dan karbon tetraklorida yang tetrahedral juga bermomen dipol nol, walaupun ikatannya polar.",
-        "hl": [
-          "bermomen dipol nol"
         ],
         "pause": 1.0
       }
@@ -1660,7 +1653,7 @@ export const SCRIPT: SceneScript[] = [
         "pause": 1.0
       },
       {
-        "text": "Rumus ini juga menjelaskan mengapa magnesium oksida, dengan muatan dua kali lipat dan jarak lebih pendek, punya energi kisi sekitar lima kali natrium klorida dan baru meleleh di atas dua ribu delapan ratus derajat.",
+        "text": "Rumus yang sama menjelaskan magnesium oksida: muatan dua kali lipat dan jarak lebih pendek memberi energi kisi sekitar lima kali natrium klorida.",
         "hl": [
           "lima kali"
         ],
@@ -1813,14 +1806,14 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Akibatnya mengejutkan. Kelarutan perak klorida naik sekitar dua belas persen bila air mengandung kalium nitrat nol koma nol satu molar, garam yang sama sekali tidak bereaksi dengannya.",
+        "text": "Contoh: kelarutan perak klorida di air murni satu koma tiga kali sepuluh pangkat minus lima molar. Bagaimana bila air mengandung kalium nitrat nol koma nol satu molar? Yang tetap adalah K s p, gamma kuadrat kali s kuadrat. Jadi kita butuh gamma, dan gamma butuh kekuatan ion.",
         "hl": [
-          "dua belas persen"
+          "Yang tetap adalah K s p"
         ],
         "pause": 0.7
       },
       {
-        "text": "Inilah efek garam. Awan ion dari garam asing memperisai ion perak dan klorida satu sama lain, sehingga keduanya lebih betah di larutan.",
+        "text": "Kekuatan ionnya nol koma nol satu, gamma nol koma delapan sembilan, jadi s sama dengan satu koma tiga kali sepuluh pangkat minus lima dibagi nol koma delapan sembilan: naik dua belas persen, padahal kalium nitrat tidak bereaksi. Inilah efek garam: awan ion memperisai perak dan klorida.",
         "hl": [
           "efek garam"
         ],
