@@ -33,6 +33,7 @@ import {Ohm} from './Ohm';
 import {Resistivity} from './Resistivity';
 import {MicroR} from './MicroR';
 import {Power} from './Power';
+import {Body} from './Body';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -74,7 +75,7 @@ export const SCENES: Record<string, React.FC> = {
   resistivity: Resistivity,
   microR: MicroR,
   power: Power,
-  body: Stub,
+  body: Body,
   emf: Stub,
   series: Stub,
   kirchhoff: Stub,
