@@ -2549,6 +2549,13 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
+        "text": "Tidak semua ion sama lincah. Dalam natrium klorida, ion natrium membawa sekitar empat puluh persen arus. Dalam asam klorida, proton membawa delapan puluh dua persen, karena ia melompat dari molekul air ke molekul air berikutnya.",
+        "hl": [
+          "melompat dari molekul air"
+        ],
+        "pause": 0.7
+      },
+      {
         "text": "Dengan cara inilah Arrhenius dan Ostwald membuktikan bahwa elektrolit terurai menjadi ion, hanya dengan mengukur hambatan.",
         "hl": [
           "Arrhenius dan Ostwald"
@@ -2591,6 +2598,13 @@ export const SCRIPT: SceneScript[] = [
         "text": "Amperemeter dan stopwatch menggantikan neraca. Cara analisis ini, kulometri, termasuk yang paling teliti dalam kimia.",
         "hl": [
           "kulometri"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Hukum yang sama menentukan harga aluminium. Satu ton aluminium membutuhkan sepuluh miliar coulomb pada sekitar empat setengah volt, kira-kira tiga belas ribu kilowatt jam. Itu sebabnya mendaur ulang kaleng menghemat hampir seluruh energinya.",
+        "hl": [
+          "harga aluminium"
         ],
         "pause": 0.7
       },
@@ -2647,6 +2661,13 @@ export const SCRIPT: SceneScript[] = [
           "persamaan Nernst"
         ],
         "pause": 1.0
+      },
+      {
+        "text": "Sel hidup pun sel konsentrasi. Ion kalium di dalam sel saraf seratus empat puluh milimolar, di luar lima milimolar. Persamaan Nernst memberi sekitar minus delapan puluh sembilan milivolt, dekat dengan potensial istirahat yang terukur, sekitar minus tujuh puluh.",
+        "hl": [
+          "sel konsentrasi"
+        ],
+        "pause": 1.0
       }
     ]
   },
@@ -2684,6 +2705,13 @@ export const SCRIPT: SceneScript[] = [
         "text": "Sambungan tipe p dan tipe n membentuk dioda, yang hanya mengalirkan arus ke satu arah.",
         "hl": [
           "dioda"
+        ],
+        "pause": 0.7
+      },
+      {
+        "text": "Arus dioda naik secara eksponen dengan tegangan. Dioda silikon dialiri empat belas miliampere pada nol koma enam volt, dan hampir tujuh ratus miliampere pada nol koma tujuh volt. Setiap kenaikan lima puluh sembilan milivolt melipatsepuluhkan arus, angka yang sama dengan persamaan Nernst, karena keduanya berasal dari faktor Boltzmann.",
+        "hl": [
+          "faktor Boltzmann"
         ],
         "pause": 0.7
       },
