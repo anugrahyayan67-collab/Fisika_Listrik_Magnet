@@ -1,0 +1,88 @@
+```python
+S("charge", "Dua jenis muatan", "wonder", [
+    L("Sekarang kita gosok penggaris plastik pada rambut kering. Mengapa sobekan kertas terangkat sebelum penggaris menyentuhnya?", ["sebelum penggaris menyentuhnya"]),  # visual: Penggaris bergerak mendekati kertas, lalu berhenti. Kertas terangkat melintasi celah.
+    L("Gantung dua penggaris plastik yang sudah digosok dengan cara yang sama. Keduanya saling menolak.", ["saling menolak"]),  # visual: Dekatkan dua penggaris yang tergantung pada benang terpisah. Keduanya menyimpang menjauhi satu sama lain.
+    L("Dekatkan batang kaca positif ke penggaris negatif. Keduanya saling menarik.", ["saling menarik"]),  # visual: Ganti satu penggaris dengan kaca bertanda positif. Kedua panah gaya kini menghadap ke dalam.
+    L("Di dalam inti, proton bermuatan positif dan neutron netral. Muatan elektron sama besar dengan muatan proton, tetapi negatif.", ["sama besar"]),  # visual: Perbesar satu atom. Pasangkan kartu +e pada proton dengan −e pada elektron, lalu beri label 0 pada neutron.
+    L("Pada atom tembaga netral, muatan dua puluh sembilan proton mengimbangi muatan dua puluh sembilan elektron.", ["mengimbangi"]),  # visual: Penghitung memasangkan 29 proton dengan 29 elektron. Kartu (+29e) + (−29e) = 0 C terisi bertahap.
+    L("Jumlahnya nol coulomb. Coulomb adalah satuan muatan.", ["nol coulomb"], 1.0),  # visual: Sorot 0 C sambil mempertahankan kedua deret partikel agar asal nilai nol tetap terlihat.
+    L("Saat bergesekan, rambut kehilangan elektron dan menjadi positif. Penggaris menerima elektron itu dan menjadi negatif.", ["menerima elektron"]),  # visual: Beberapa elektron menyeberang dari rambut ke plastik. Inti atom tetap di tempat pada kedua bahan.
+    L("Dua benda yang bermuatan sejenis saling menolak, sedangkan yang berlainan tanda saling menarik.", ["berlainan tanda"], 1.0),  # visual: Dua kartu merangkum hasil percobaan dengan panah menjauh untuk tanda sejenis dan mendekat untuk tanda berbeda.
+], part=1),
+
+S("quantize", "Terkuantisasi dan kekal", "build", [
+    L("Sekarang kita hitung elektron yang berpindah. Besar muatan elektron, e, sekitar satu koma enam nol dua kali sepuluh pangkat minus sembilan belas coulomb.", ["muatan elektron"]),  # visual: Satu elektron melintas. Penghitung berubah satu langkah, dengan label e = 1,602 × 10⁻¹⁹ C.
+    L("Muatan bersih q sama dengan n kali e. Bilangan bulat n negatif jika elektron berlebih, positif jika elektron berkurang.", ["Bilangan bulat"]),  # visual: Penanda q melompat dari 0 ke −e lalu −2e saat elektron datang. Balik animasi untuk kekurangan elektron.
+    L("Untuk muatan minus satu mikrocoulomb, bagi besar muatan dengan e. Ada sekitar enam koma dua kali sepuluh pangkat dua belas elektron berlebih.", ["bagi besar muatan"]),  # visual: 12.1a · N = (1,0 × 10⁻⁶ C)/(1,602 × 10⁻¹⁹ C) ≈ 6,2 × 10¹². Coret C pada pembilang dan penyebut.
+    L("Pada balon bermuatan minus lima puluh nanocoulomb, pembagian yang sama memberi sekitar tiga koma satu kali sepuluh pangkat sebelas elektron tambahan.", ["elektron tambahan"], 1.0),  # visual: 12.1b · N = (50 × 10⁻⁹ C)/e ≈ 3,1 × 10¹¹. Jumlah elektron yang meninggalkan kain sama dengan yang tiba di balon.
+    L("Bagi massa tiga gram tembaga dengan massa molarnya, lalu kalikan dengan tetapan Avogadro untuk menghitung atomnya.", ["massa molarnya"]),  # visual: 12.2 · (3,0 g)/(63,55 g/mol) × (6,022 × 10²³ atom/mol) ≈ 2,84 × 10²² atom. Satuan gram lalu mol saling habis.
+    L("Tiap atom memiliki dua puluh sembilan elektron. Kalikan jumlah elektron dengan muatan satu elektron, hasilnya sekitar minus satu koma tiga kali sepuluh pangkat lima coulomb.", ["jumlah elektron"]),  # visual: Sorot Nₑ ≈ 8,2 × 10²³ lalu Qₑ = −Nₑe ≈ −1,3 × 10⁵ C. Tampilkan sumbangan positif inti di sampingnya.
+    L("Pada keping bermuatan positif lima puluh nanocoulomb, hanya sekitar empat dari sepuluh triliun elektronnya yang hilang.", ["empat dari sepuluh triliun"], 1.0),  # visual: Bagi 3,1 × 10¹¹ elektron yang hilang dengan 8,2 × 10²³ elektron semula. Sorot 4 × 10⁻¹³ dan label «hampir netral».
+    L("Untuk mengendapkan satu gram tembaga, kita perlu sekitar nol koma nol satu lima tujuh empat mol ion tembaga bermuatan positif dua.", ["satu gram tembaga"]),  # visual: 12.3 · Tampilkan n = (1,00 g)/(63,55 g/mol) ≈ 0,01574 mol Cu. Pasangkan satu Cu²⁺ dengan satu atom Cu pada endapan.
+    L("Tiap ion menerima dua elektron. Kalikan mol ion dengan dua, lalu dengan tetapan Faraday, besar muatan per mol elektron.", ["dua elektron"], 1.0),  # visual: Animasikan Cu²⁺ + 2e⁻ → Cu pada katode. Isi Q = 2nF dengan n = 0,01574 mol dan F = 96 485 C/mol.
+    L("Jadi, sekitar tiga ribu empat puluh coulomb berpindah selama pengendapan. Muatan berpindah dalam kelipatan e dan jumlahnya dalam sistem terisolasi tetap.", ["sistem terisolasi"], 1.0),  # visual: Kartu Q ≈ 3,04 × 10³ C terisi saat elektron tiba. Bingkai seluruh sistem dan sorot jumlah muatan yang tetap.
+], part=1),
+
+S("conductor", "Konduktor dan isolator", "build", [
+    L("Sekarang kita dekatkan batang kaca positif ke bola logam netral. Mengapa bola tertarik sebelum menyentuh kaca?", ["sebelum menyentuh kaca"]),  # visual: Batang bergerak dari kiri. Bekukan gambar saat bola mulai berayun dan tandai celah udara.
+    L("Elektron bebas dalam logam bergerak mendekati batang. Sisi yang jauh pun kekurangan elektron.", ["Elektron bebas"]),  # visual: Elektron bergeser ke kiri di antara inti logam yang tetap di tempat. Tanda positif muncul di sisi kanan bola.
+    L("Jumlahkan muatan kedua sisi bola. Kelebihan dan kekurangan elektron saling mengimbangi, jadi hasilnya nol coulomb.", ["nol coulomb"], 1.0),  # visual: Kuis 12.1 · Mulai dari Q = 0 C. Tampilkan −Δq dan +Δq pada kedua sisi, lalu jumlahkan pada kartu Q akhir = 0 C.
+    L("Untuk memuati bola melalui induksi, tahan batang di tempat. Hubungkan bola ke bumi agar elektron mengalir dari bumi ke bola.", ["dari bumi ke bola"]),  # visual: Tambahkan kawat ke bumi pada bola. Animasikan elektron memasuki bola melalui kawat saat batang positif tetap di kiri.
+    L("Putuskan sambungan ke bumi dahulu, baru jauhkan batang. Bola kini kelebihan elektron dan bermuatan negatif.", ["kelebihan elektron"]),  # visual: Kawat terputus sebelum batang mundur. Tanda negatif menyebar di permukaan, lalu bola bebas dari pengaruh batang.
+    L("Dalam elektrolit, ion bebas berpindah. Pada isolator seperti kertas, elektron terikat tetapi bisa bergeser sedikit dalam molekul.", ["elektron terikat"]),  # visual: Bandingkan ion yang bermigrasi dalam larutan dengan awan elektron yang hanya bergeser relatif terhadap inti di dalam kertas.
+    L("Sisir negatif mendorong elektron menjauh. Sisi dekat tiap molekul menjadi sedikit positif dan sisi jauh sedikit negatif.", ["sedikit positif"]),  # visual: Perbesar serat kertas. Awan elektron bergeser menjauhi sisir dan pasangan tanda pada tiap molekul menunjukkan polarisasi.
+    L("Kertas netral tertarik karena polarisasi membuat tarikan pada sisi dekat lebih kuat daripada tolakan pada sisi jauh.", ["tarikan pada sisi dekat"], 1.0),  # visual: Gambar dua panah berlawanan pada kertas. Selisih panjangnya menghasilkan panah gaya menuju sisir.
+], part=1),
+
+S("coulomb", "Hukum Coulomb", "build", [
+    L("Sekarang kita ukur gaya dua bola bermuatan dengan neraca puntir. Makin kuat gayanya, makin jauh benang terpuntir.", ["neraca puntir"]),  # visual: Bola kedua mendekat. Lengan neraca berputar sampai torsi benang mengimbangi torsi gaya listrik.
+    L("Untuk dua muatan titik yang diam di ruang hampa, besar gaya sama dengan k kali nilai mutlak hasil kali kedua muatan, dibagi kuadrat jaraknya.", ["nilai mutlak"]),  # visual: Bangun kartu F = k∣q₁q₂∣/r². Pasang label q₁ dan q₂ pada pusat bola serta r pada jarak antarpusat.
+    L("Tetapan k bergantung pada permitivitas ruang hampa, epsilon nol. Jika jarak menjadi dua kali semula, gaya tinggal seperempat.", ["gaya tinggal seperempat"]),  # visual: Tampilkan k = 1/(4πε₀) ≈ 8,988 × 10⁹ N·m²/C² dan ε₀ ≈ 8,854 × 10⁻¹² C²/(N·m²). Geser r ke 2r, pendekkan panah.
+    L("Muatan positif tiga dan negatif lima mikrocoulomb terpisah dua puluh sentimeter. Ubah ke coulomb dan meter sebelum menguadratkan jarak.", ["sebelum menguadratkan jarak"]),  # visual: 12.4 · Tampilkan +3,0 × 10⁻⁶ C, −5,0 × 10⁻⁶ C dan r = 0,20 m. Sorot tanda kurung pada (0,20 m)².
+    L("Tiap muatan menarik pasangannya dengan gaya sekitar tiga koma empat newton. Kedua gaya segaris dan berlawanan arah.", ["berlawanan arah"], 1.0),  # visual: Substitusikan F = 8,988 × 10⁹ × 3,0 × 10⁻⁶ × 5,0 × 10⁻⁶ / 0,20² ≈ 3,4 N. Dua panah sama panjang saling menghadap.
+    L("Untuk proton dan elektron dalam hidrogen, ambil jarak lima koma dua sembilan kali sepuluh pangkat minus sebelas meter.", ["proton dan elektron"]),  # visual: 12.5 · Tandai r = 5,29 × 10⁻¹¹ m. Masukkan +e dan −e ke rumus besar gaya hingga menjadi Fₑ = ke²/r².
+    L("Tarikannya sekitar delapan koma dua kali sepuluh pangkat minus delapan newton. Untuk gravitasi, pembilangnya menjadi tetapan gravitasi kali hasil kali kedua massa.", ["kedua massa"]),  # visual: Hitung Fₑ ≈ (2,307 × 10⁻²⁸)/(5,29 × 10⁻¹¹)² N. Di sebelahnya, isi Fg = Gmₑmₚ/r² dengan G = 6,674 × 10⁻¹¹ N·m²/kg², mₑ = 9,109 × 10⁻³¹ kg dan mₚ = 1,673 × 10⁻²⁷ kg.
+    L("Gaya gravitasi sekitar tiga koma enam kali sepuluh pangkat minus empat puluh tujuh newton, sehingga gaya listrik sekitar dua koma tiga kali sepuluh pangkat tiga puluh sembilan kali lebih kuat.", ["gaya listrik"], 1.0),  # visual: Sorot Fg ≈ 3,6 × 10⁻⁴⁷ N. Bagi Fₑ dengan Fg, coret r² pada rumus dan satuan newton pada hasil hingga tersisa 2,3 × 10³⁹.
+], part=1),
+
+S("superpose", "Asas superposisi", "tension", [
+    L("Sekarang kita hitung dua gaya pada satu muatan. Tentukan besar dan arah tiap gaya, lalu jumlahkan panahnya.", ["jumlahkan panahnya"]),  # visual: Lingkari muatan sasaran. Nyalakan satu sumber lalu sumber lainnya, dan pertahankan kedua panah pada sasaran.
+    L("Letakkan muatan positif empat, negatif dua, dan positif tiga mikrocoulomb segaris di posisi nol, tiga puluh, dan lima puluh sentimeter.", ["segaris"]),  # visual: 12.6 · Tandai q₁, q₂, q₃ pada x = 0, 0,30 dan 0,50 m. Lingkari q₃, lalu ukur kedua jarak dari q₃.
+    L("Pada muatan ketiga, yang pertama menolak ke kanan sekitar nol koma empat tiga newton. Yang kedua menarik ke kiri sekitar satu koma tiga lima newton.", ["menarik ke kiri"]),  # visual: Isi F₃₁ = k∣q₃q₁∣/0,50² ≈ 0,43 N dan F₃₂ = k∣q₃q₂∣/0,20² ≈ 1,35 N. Arahkan panah yang lebih panjang ke kiri.
+    L("Dengan arah kanan positif, hasilnya sekitar nol koma sembilan dua newton ke kiri. Muatan yang lebih dekat menarik lebih kuat.", ["ke kiri"], 1.0),  # visual: Tulis Fₓ ≈ 0,43 − 1,35 = −0,92 N. Sorot tanda minus sambil menggeser panah resultan ke kiri.
+    L("Dua muatan positif, empat dan satu mikrocoulomb, terpisah tiga puluh sentimeter. Di mana gaya pada muatan uji saling meniadakan?", ["saling meniadakan"]),  # visual: 12.7 · Geser muatan uji positif dari luar ke dalam celah. Hanya di antara kedua sumber panah gaya berlawanan.
+    L("Di antara keduanya, gaya berlawanan arah. Agar besarnya sama, jarak ke muatan besar harus dua kali jarak ke muatan kecil, jadi titiknya dua puluh sentimeter dari muatan besar.", ["dua kali"], 1.0),  # visual: Tandai x dari muatan besar. Pecahkan 4/x² = 1/(0,30 − x)² → x/(0,30 − x) = 2 → x = 0,20 m. Kedua panah sama panjang.
+    L("Kini semua muatan dalam mikrocoulomb. Taruh positif dua di titik asal, positif tiga di kanannya sejauh tiga puluh sentimeter, dan negatif empat di atasnya sejauh empat puluh sentimeter.", ["di titik asal"]),  # visual: 12.8 · Bentuk segitiga pada sumbu x dan y, lalu lingkari q₁ di titik asal. Tandai jarak 0,30 m dan 0,40 m.
+    L("Di titik asal, tolakan ke kiri sekitar nol koma enam nol newton dan tarikan ke atas sekitar nol koma empat lima newton.", ["tarikan ke atas"]),  # visual: Tulis Fₓ = −k∣q₁q₂∣/0,30² ≈ −0,60 N dan Fᵧ = +k∣q₁q₃∣/0,40² ≈ +0,45 N. Susun panah ujung ke pangkal.
+    L("Dari segitiga siku-siku, resultannya sekitar nol koma tujuh lima newton dengan arah sekitar tiga puluh tujuh derajat ke atas dari arah kiri.", ["ke atas dari arah kiri"], 1.0),  # visual: Gambar diagonal F = √(0,60² + 0,45²) ≈ 0,75 N dan busur θ = arctan(0,45/0,60) ≈ 37° dari sumbu −x ke atas.
+    L("Superposisi menjumlahkan gaya sebagai vektor, lengkap dengan arahnya.", ["sebagai vektor"], 1.0),  # visual: Tampilkan kembali dua panah segaris yang berlawanan dan dua panah tegak lurus, masing-masing beserta resultannya.
+], part=1),
+
+S("ionforce", "Gaya antara dua ion", "resolve", [
+    L("Sekarang kita cari muatan dua bola yang saling menolak dari sudut tali saat keduanya diam.", ["sudut tali"]),  # visual: Tampilkan dua bola diam pada tali yang menyimpang simetris dari satu titik gantung. Tandai sudut antara tali dan garis tegak.
+    L("Massa tiap bola dua gram dan panjang tiap tali lima puluh sentimeter. Keduanya bermuatan sama dan tiap tali menyimpang sepuluh derajat dari garis tegak.", ["dari garis tegak"]),  # visual: 12.9 · Gambar kedua bola simetris. Tandai L = 0,50 m pada tiap benang dan θ = 10° terhadap garis vertikal.
+    L("Komponen vertikal tegangan mengimbangi berat, komponen mendatarnya mengimbangi gaya listrik. Bagi kedua persamaan untuk menghilangkan tegangan.", ["menghilangkan tegangan"]),  # visual: Pada bola kanan, gambar mg ke bawah, F ke kanan dan T sepanjang tali. Bagi T sin θ = F dengan T cos θ = mg.
+    L("Gaya listrik sama dengan berat kali tangen sudut, sekitar tiga koma empat enam milinewton. Jarak antarbola dua kali simpangan mendatar, sekitar nol koma satu tujuh empat meter.", ["dua kali simpangan mendatar"]),  # visual: Tampilkan F = 0,0020 × 9,8 × tan 10° N ≈ 3,46 mN. Satukan dua ruas L sin θ menjadi r = 2 × 0,50 × sin 10° m ≈ 0,174 m.
+    L("Ambil akar dari gaya kali kuadrat jarak dibagi k. Besar muatan tiap bola sekitar nol koma satu satu mikrocoulomb.", ["tiap bola"], 1.0),  # visual: Isi ∣q∣ = √(Fr²/k) ≈ 1,1 × 10⁻⁷ C = 0,11 μC. Ganti pasangan tanda positif dengan pasangan negatif, sudut tetap.
+    L("Dalam natrium klorida fase gas, jarak antarion nol koma dua tiga enam nanometer. Muatan keduanya sama besar dengan e dan berlawanan tanda.", ["berlawanan tanda"]),  # visual: 12.10 · Labeli Na⁺ dan Cl⁻ dengan +e dan −e. Ukur jarak pusat ion, lalu ubah 0,236 nm menjadi 2,36 × 10⁻¹⁰ m.
+    L("Bagi k kali e kuadrat dengan kuadrat jarak itu. Gaya tariknya sekitar empat koma satu nanonewton.", ["empat koma satu nanonewton"], 1.0),  # visual: Gambar panah tarik pada Na⁺ dan Cl⁻. Isi F = (2,307 × 10⁻²⁸)/(2,36 × 10⁻¹⁰)² N ≈ 4,1 × 10⁻⁹ N.
+    L("Pada jarak antarion yang begitu pendek, tarikan dua muatan elementer ini sekitar sepuluh pangkat enam belas kali berat ion natrium.", ["berat ion natrium"], 1.0),  # visual: Animasikan perbandingan F/(mₙₐ g) ≈ (4,1 × 10⁻⁹)/[(3,8 × 10⁻²⁶) × 9,8] ≈ 10¹⁶. Sorot massa ion natrium pada penyebut.
+], part=1),
+```
+
+## Cek angka
+
+- **Atom tembaga netral.** (+29e) + (−29e) = 0 C.
+- **12.1a · Elektron berlebih.** N = |q|/e = (1,0 × 10⁻⁶)/(1,602 × 10⁻¹⁹) ≈ 6,2 × 10¹² elektron.
+- **12.1b · Elektron yang diterima balon.** N = (50 × 10⁻⁹)/(1,602 × 10⁻¹⁹) ≈ 3,1 × 10¹¹ elektron. Muatan positif sebesar itu berarti jumlah elektron yang sama hilang.
+- **12.2 · Tiga gram tembaga.** Jumlah atom = (3,0/63,55) × 6,022 × 10²³ ≈ 2,84 × 10²². Jumlah elektron = 29 × jumlah atom ≈ 8,2 × 10²³. Muatan semua elektron = −Nₑe ≈ −1,3 × 10⁵ C. Fraksi yang hilang untuk +50 nC ≈ (3,1 × 10¹¹)/(8,2 × 10²³) ≈ 4 × 10⁻¹³, sekitar 4 dari 10 triliun.
+- **12.3 · Elektrolisis.** n = (1,00 g)/(63,55 g/mol) ≈ 0,01574 mol Cu. Besar muatan yang berpindah = 2nF ≈ 2 × 0,01574 × 96 485 C ≈ 3,04 × 10³ C.
+- **Kuis 12.1 · Bola logam tanpa kontak.** Q akhir = Q awal + (−Δq) + (+Δq) = 0 C. Kedua perubahan berasal dari perpindahan elektron di dalam bola.
+- **Kuadrat jarak.** F(2r)/F(r) = r²/(2r)² = 1/4.
+- **12.4 · Dua muatan.** 20 cm = 0,20 m. F = 8,988 × 10⁹ × (3,0 × 10⁻⁶) × (5,0 × 10⁻⁶)/0,20² ≈ 3,4 N, tarik-menarik. Satuan (N·m²/C²) × C²/m² menjadi N.
+- **12.5 · Proton dan elektron.** ke² ≈ 8,988 × 10⁹ × (1,602 × 10⁻¹⁹)² ≈ 2,307 × 10⁻²⁸ N·m². Pada r = 5,29 × 10⁻¹¹ m, Fₑ = ke²/r² ≈ 8,2 × 10⁻⁸ N. Fg = (6,674 × 10⁻¹¹) × (9,109 × 10⁻³¹) × (1,673 × 10⁻²⁷)/r² ≈ 3,6 × 10⁻⁴⁷ N. Rasio Fₑ/Fg = ke²/(Gmₑmₚ) ≈ 2,3 × 10³⁹.
+- **12.6 · Tiga muatan segaris.** Dari muatan ketiga, r₃₁ = 0,50 m dan r₃₂ = 0,50 − 0,30 = 0,20 m. Komponen ke kanan positif. F₃₁,ₓ = 8,988 × 10⁹ × (4 × 10⁻⁶) × (3 × 10⁻⁶)/0,50² ≈ +0,43 N. F₃₂,ₓ = −8,988 × 10⁹ × (2 × 10⁻⁶) × (3 × 10⁻⁶)/0,20² ≈ −1,35 N. Jumlah sebelum pembulatan = −0,916776 N, sekitar 0,92 N ke kiri.
+- **12.7 · Titik tanpa gaya.** Untuk 0 < x < 0,30 m, dengan x diukur dari muatan +4,0 μC, berlaku 4/x² = 1/(0,30 − x)². Maka x/(0,30 − x) = 2, sehingga x = 0,20 m = 20 cm dari muatan besar.
+- **12.8 · Dua dimensi.** Fₓ = −8,988 × 10⁹ × (2 × 10⁻⁶) × (3 × 10⁻⁶)/0,30² ≈ −0,60 N. Fᵧ = +8,988 × 10⁹ × (2 × 10⁻⁶) × (4 × 10⁻⁶)/0,40² ≈ +0,45 N. F ≈ √(0,60² + 0,45²) = 0,75 N. Sudut dari sumbu −x ke atas = arctan(0,45/0,60) ≈ 37°.
+- **12.9 · Dua bola.** F = mg tan θ = 0,0020 × 9,8 × tan 10° N ≈ 3,46 × 10⁻³ N = 3,46 mN. Jarak pusat bola r = 2L sin θ = 2 × 0,50 × sin 10° m ≈ 0,174 m. Besar muatan tiap bola = √(Fr²/k) ≈ √[(3,46 × 10⁻³) × 0,174²/(8,988 × 10⁹)] C ≈ 1,1 × 10⁻⁷ C = 0,11 μC.
+- **12.10 · Pasangan ion.** 0,236 nm = 2,36 × 10⁻¹⁰ m. F = ke²/r² ≈ (2,307 × 10⁻²⁸)/(2,36 × 10⁻¹⁰)² N ≈ 4,1 × 10⁻⁹ N = 4,1 nN. Berat ion natrium ≈ (3,8 × 10⁻²⁶) × 9,8 N ≈ 3,7 × 10⁻²⁵ N. Rasio gaya tarik terhadap beratnya ≈ (4,1 × 10⁻⁹)/(3,7 × 10⁻²⁵) ≈ 1,1 × 10¹⁶, berorde 10¹⁶.

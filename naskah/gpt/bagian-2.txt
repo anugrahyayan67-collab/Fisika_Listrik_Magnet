@@ -1,0 +1,86 @@
+```python
+S("field", "Dari gaya ke medan", "wonder", [
+    L("Sekarang kita ukur gaya pada muatan uji positif yang cukup kecil agar sumber tetap di tempat.", ["muatan uji positif"]),  # visual: Muatan +q mendekati +Q yang tetap, lalu panah gaya muncul pada +q.
+    L("Gandakan muatan uji, gaya pun berlipat dua. Gaya per satuan muatan inilah medan, dalam newton per coulomb.", ["Gaya per satuan muatan"]),  # visual: Dua pengukuran di titik yang sama, F/q = 2F/(2q). Kartu E = F/q muncul dengan kedua vektor searah.
+    L("Untuk muatan titik, bagi konstanta Coulomb kali besar muatan dengan kuadrat jarak. Pada tiga puluh sentimeter dari positif lima nanocoulomb, hasilnya sekitar lima ratus newton per coulomb.", ["kuadrat jarak"]),  # visual: E = k|Q|/r² = (8,988 × 10⁹)(5,0 × 10⁻⁹)/0,30² ≈ 500 N/C. Panah keluar dari +Q.
+    L("Kalikan medan dengan muatan elektron. Gayanya sekitar delapan kali sepuluh pangkat minus tujuh belas newton menuju sumber.", ["menuju sumber"]),  # visual: Panah F berbalik terhadap E. Kartu |F| = eE = (1,602 × 10⁻¹⁹)(500) ≈ 8,0 × 10⁻¹⁷ N.
+    L("Di tengah dua muatan berlawanan, masing-masing enam nanocoulomb dan terpisah sepuluh sentimeter, kedua medan searah dan menjumlah menjadi sekitar empat puluh tiga ribu newton per coulomb.", ["kedua medan searah"], 1.0),  # visual: Taruh titik uji di tengah. Ukur r = 0,050 m ke tiap muatan, lalu gambar dua panah searah. Susun panah pangkal ke ujung. E = 2k(6,0 × 10⁻⁹)/0,050² ≈ 4,3 × 10⁴ N/C.
+], part=2),
+S("fieldlines", "Garis medan", "build", [
+    L("Sekarang kita gambar garis dari muatan positif menuju muatan negatif. Arah garis singgung menunjukkan arah medan.", ["garis singgung"]),  # visual: Garis melengkung tumbuh dari + ke −. Geser panah singgung sepanjang garis.
+    L("Garis makin rapat di medan kuat dan tidak berpotongan, sebab medan di satu titik tak mungkin punya dua arah.", ["makin rapat"]),  # visual: Perbesar dua petak sama luas, lalu bandingkan kerapatan garis dan panjang panah medan.
+    L("Taruh positif sembilan nanocoulomb di titik nol dan negatif empat nanocoulomb di sepuluh sentimeter. Di antaranya kedua medan searah.", ["kedua medan searah"]),  # visual: Geser penanda di antara muatan, lalu ke kanan muatan negatif. Hanya di luar pasangan panah saling melawan.
+    L("Cari di kanan muatan negatif agar muatan kecil lebih dekat. Samakan besar medan dan ambil akar kedua ruas.", ["Samakan besar medan"]),  # visual: Tandai jarak s dan 0,10 + s. Dari 9/(0,10+s)² = 4/s² diperoleh (0,10+s)/s = 1,5.
+    L("Jarak ke muatan positif harus satu setengah kali jarak ke muatan negatif. Maka pada koordinat tiga puluh sentimeter, kedua medan saling meniadakan.", ["saling meniadakan"], 1.0),  # visual: Tiga ruas sama panjang ke muatan positif, dua ke muatan negatif. Selisih satu ruas = 10 cm. Kunci penanda di x = 0,30 m. Susun panah berlawanan pangkal ke ujung hingga resultan nol.
+], part=2),
+S("dipole", "Dipol listrik", "wonder", [
+    L("Sekarang kita amati dipol, dua muatan berlawanan yang sama besar. Momen dipol adalah besar muatan kali jarak pisah, arahnya dari negatif ke positif.", ["Momen dipol"]),  # visual: Geser −q dan +q menjauh. Panjangkan panah p saat d membesar, dengan p = qd dalam C·m.
+    L("Dalam medan seragam, kedua gaya dapat memutar dipol meski gaya total nol. Energinya terendah saat dipol searah medan.", ["memutar dipol"]),  # visual: Dua gaya pada ujung dipol membentuk torsi. Putar dipol, tampilkan τ = pE sin θ dan U = −pE cos θ.
+    L("Pada jarak lima koma dua sembilan kali sepuluh pangkat minus sebelas meter, proton hidrogen memberi medan sekitar lima ratus sepuluh miliar newton per coulomb.", ["proton hidrogen"]),  # visual: Tampilkan proton hidrogen dan titik ukur pada r = 5,29 × 10⁻¹¹ m. E = ke/r² ≈ 5,1 × 10¹¹ N/C. Sorot r² yang sangat kecil.
+    L("Jauh dari dipol, kedua medan hampir saling hapus. Medan sumbu turun mengikuti kebalikan pangkat tiga jarak.", ["pangkat tiga jarak"]),  # visual: Jauhkan titik ukur hingga r ≫ d. Dua panah hampir sama panjang menyisakan E ≈ 2kp/r³.
+    L("Ubah momen dipol air satu koma delapan lima debye ke coulomb meter. Pada jarak nol koma tiga nanometer di sumbunya, rumus tadi hanya menaksir medan, sekitar empat koma satu miliar newton per coulomb.", ["hanya menaksir"]),  # visual: p = 1,85 × 3,336 × 10⁻³⁰ ≈ 6,17 × 10⁻³⁰ C·m. Substitusikan p dan r = 0,30 nm ke rumus sumbu. Panah pada molekul tetangga menunjukkan E ≈ 2kp/r³ ≈ 4,1 × 10⁹ N/C, dengan jarak antarmolekul ditandai.
+    L("Pada dua ratus sembilan puluh delapan kelvin, medan sejuta newton per coulomb memberi energi penjajaran sekitar satu setengah perseribu energi termal.", ["energi penjajaran"]),  # visual: Bandingkan pE ≈ 6,2 × 10⁻²⁴ J dan kBT ≈ 4,11 × 10⁻²¹ J pada skala logaritmik, lalu bagi untuk mendapat 0,0015.
+    L("Akibatnya, dipol air dalam medan ini tetap hampir acak.", ["hampir acak"], 1.0),  # visual: Sekumpulan molekul air terus berputar, dengan sedikit kecenderungan searah medan.
+], part=2),
+S("motion", "Gerak muatan dalam medan", "build", [
+    L("Sekarang kita ikuti elektron di antara pelat sejajar. Jauh dari tepi, medan seragam memberi percepatan tetap, yaitu muatan kali medan dibagi massa.", ["percepatan tetap"]),  # visual: Gambar pelat bermuatan sama besar dan berlawanan tanda. Panah E sejajar, a = qE/m dan N/kg = m/s².
+    L("Lepas elektron dari diam dalam medan dua puluh ribu newton per coulomb. Percepatannya melawan medan, sekitar tiga koma lima kali sepuluh pangkat lima belas meter per sekon kuadrat.", ["melawan medan"]),  # visual: Sorot q = −e, m = 9,109 × 10⁻³¹ kg dan |a| = eE/m ≈ 3,5 × 10¹⁵ m/s².
+    L("Setelah satu sentimeter, lajunya sekitar delapan koma empat juta meter per sekon, dicapai dalam sekitar dua koma empat nanosekon.", ["dua koma empat nanosekon"]),  # visual: Dari v² = 2ad ambil akar, lalu t = v/|a| ≈ 2,4 ns. Penggaris dan jam berhenti bersamaan.
+    L("Kini elektron masuk mendatar. Selama dua nanosekon di antara pelat, medan tegak membelokkan lintasannya menjadi parabola.", ["menjadi parabola"]),  # visual: Ukur waktu lintas: vx = 2,0 × 10⁷ m/s, L = 0,040 m, t = L/vx = 2,0 ns. Panah E = 1,0 × 10⁴ N/C tegak lurus vx.
+    L("Di ujung pelat, simpangannya sekitar tiga koma lima milimeter. Perbandingan kecepatan tegak dan mendatar memberi sudut sekitar sepuluh derajat.", ["kecepatan tegak dan mendatar"]),  # visual: Pisahkan gerak mendatar dan tegak. |aᵧ| = eE/m ≈ 1,76 × 10¹⁵ m/s², |y| = |aᵧ|t²/2 ≈ 3,5 mm, |vᵧ| = |aᵧ|t ≈ 3,5 × 10⁶ m/s, θ = arctan(|vᵧ|/vx) ≈ 10°.
+    L("Tetes minyak Millikan berjari-jari satu mikrometer membawa tiga elektron berlebih. Agar gaya listrik mengimbangi beratnya, medan sekitar tujuh puluh tujuh ribu newton per coulomb harus mengarah ke bawah.", ["mengimbangi beratnya"]),  # visual: Gunakan ρ = 900 kg/m³, m = ρ(4πr³/3) ≈ 3,77 × 10⁻¹⁵ kg. Seimbangkan panah mg dan 3eE. E = mg/(3e) ≈ 7,7 × 10⁴ N/C. Balik hitungan seperti Millikan, |q| = mg/E.
+    L("Dalam air, medan seribu newton per coulomb memberi ion natrium positif gaya sekitar satu koma enam kali sepuluh pangkat minus enam belas newton.", ["ion natrium positif"]),  # visual: Hitung F = eE ≈ 1,6 × 10⁻¹⁶ N, lalu v = μE = (5,19 × 10⁻⁸)(1000) ≈ 5,2 × 10⁻⁵ m/s.
+    L("Hambatan air membatasi laju hanyut ion, yaitu mobilitas kali medan, hingga sekitar nol koma nol lima milimeter per sekon.", ["laju hanyut"], 1.0),  # visual: Gerak acak ion disertai perpindahan rata-rata searah E. Gaya hambat rata-rata mengimbangi gaya listrik.
+], part=2),
+S("flux", "Fluks listrik", "bright", [
+    L("Sekarang kita miringkan bingkai dalam medan seragam. Dari arah medan, bukaannya tampak menyempit.", ["tampak menyempit"]),  # visual: Putar bingkai dan gambarkan luas proyeksinya, A cos θ, pada layar tegak lurus medan.
+    L("Fluks sama dengan besar medan kali luas kali kosinus sudut terhadap garis normal, yaitu garis tegak lurus bidang.", ["garis normal"]),  # visual: Φ = EA cos θ. Tandai θ antara E dan normal, lalu ukur θ saat bingkai berputar.
+    L("Ambil medan lima ratus newton per coulomb dan luas nol koma dua meter persegi. Pada sudut enam puluh derajat, kosinusnya setengah.", ["kosinusnya setengah"]),  # visual: Masukkan E = 500 N/C, A = 0,20 m² dan cos 60° = 0,5.
+    L("Fluksnya lima puluh newton meter persegi per coulomb. Pada permukaan tertutup, pilih normal ke luar.", ["normal ke luar"]),  # visual: Kalikan 500 × 0,20 × 0,5 = 50 N·m²/C. Ganti bidang dengan permukaan tertutup yang terbagi petak.
+    L("Bila muatan bersih di dalam positif dua mikrocoulomb, bagi dengan permitivitas vakum. Fluksnya sekitar dua ratus tiga puluh ribu newton meter persegi per coulomb.", ["permitivitas vakum"]),  # visual: Φ = Q/ε₀ = (2,0 × 10⁻⁶)/(8,854 × 10⁻¹²) ≈ 2,3 × 10⁵ N·m²/C.
+    L("Fluks bersih menjumlahkan fluks keluar yang positif dan fluks masuk yang negatif.", ["Fluks bersih"], 1.0),  # visual: Ikuti garis dari muatan luar saat masuk dan keluar, lalu coret pasangan kontribusinya.
+], part=2),
+S("gauss", "Hukum Gauss", "build", [
+    L("Sekarang kita gunakan hukum Gauss. Fluks bersih permukaan tertutup sama dengan muatan terkurung dibagi permitivitas vakum.", ["muatan terkurung"]),  # visual: ∮E·dA = Qdalam/ε₀. Ubah bentuk permukaan sambil mempertahankan muatan di dalamnya.
+    L("Pilih bola sepusat dengan kulit bola seragam. Karena simetri, fluksnya tinggal medan radial kali luas bola.", ["bola sepusat"]),  # visual: Bola khayal mengembang. Tampilkan Eᵣ 4πr² = Qdalam/ε₀.
+    L("Kulit berjari-jari sepuluh sentimeter memuat positif lima puluh nanocoulomb. Lima sentimeter dari pusat, muatan terkurung nol dan medan nol.", ["medan nol"]),  # visual: Gambar bola Gauss r = 0,050 m di dalam kulit R = 0,10 m. Eᵣ 4πr² = 0 memberi E = 0.
+    L("Pada dua puluh sentimeter, medannya sekitar sebelas ribu newton per coulomb, seperti dari muatan titik di pusat.", ["muatan titik di pusat"]),  # visual: Perbesar bola melampaui kulit. E = kQ/r² = (8,988 × 10⁹)(50 × 10⁻⁹)/0,20² ≈ 1,1 × 10⁴ N/C.
+    L("Inti emas berjari-jari tujuh femtometer memuat tujuh puluh sembilan proton. Medan permukaannya sekitar dua koma tiga kali sepuluh pangkat dua puluh satu newton per coulomb.", ["Medan permukaannya"]),  # visual: Modelkan inti sebagai bola pejal bermuatan seragam. E(R) = k(79e)/R² ≈ 2,3 × 10²¹ N/C.
+    L("Di dalam inti seragam, muatan tumbuh sebanding dengan volume. Medan pun sebanding dengan jarak dari pusat.", ["sebanding dengan jarak"]),  # visual: Qdalam = Q(r/R)³, maka E(r) = kQr/R³. Pada R/2, E = E(R)/2 ≈ 1,2 × 10²¹ N/C.
+    L("Pada kawat panjang bermuatan dua nanocoulomb per meter, fluks menembus selimut tabung. Lima sentimeter dari kawat, medannya sekitar tujuh ratus dua puluh newton per coulomb.", ["selimut tabung"]),  # visual: Tabung seporos kawat. E(2πrℓ) = λℓ/ε₀ memberi E = 2kλ/r ≈ 720 N/C, jauh dari ujung.
+    L("Untuk bidang tak hingga, kedua tutup tabung berbagi fluks. Simetri menunjukkan di mana medan menembus permukaan.", ["berbagi fluks"], 1.0),  # visual: Tabung memotong bidang seragam. Di selimut E sejajar permukaan, di tutup E tegak lurus. 2EA = |σ|A/ε₀, E = |σ|/(2ε₀).
+], part=2),
+S("conductorE", "Konduktor dalam kesetimbangan", "resolve", [
+    L("Sekarang kita taruh logam dalam medan listrik. Elektron bebas bergeser hingga medan yang mereka hasilkan mengimbangi medan semula.", ["Elektron bebas bergeser"]),  # visual: Panah medan induksi tumbuh saat muatan terpisah di kedua sisi logam.
+    L("Saat setimbang, medan dalam logam nol. Muatan berlebih ada di permukaan, dan medan tepat di luarnya tegak lurus permukaan.", ["tegak lurus permukaan"]),  # visual: Hilangkan panah E dalam logam. Di permukaan, komponen sejajar lenyap setelah elektron berhenti mengalir.
+    L("Muatan pada sangkar Faraday tertutup melindungi rongga kosong dari medan statis luar.", ["sangkar Faraday"]),  # visual: Belah gambar selubung logam. Garis medan berhenti di permukaan dan rongga tetap bebas medan.
+    L("Ambil bola logam berjari-jari sepuluh sentimeter. Udara mulai menghantar pada medan sekitar tiga juta newton per coulomb.", ["Udara mulai menghantar"]),  # visual: Naikkan muatan bola halus hingga medan permukaannya mencapai 3,0 × 10⁶ N/C.
+    L("Kalikan medan ambang dengan kuadrat jari-jari, lalu bagi dengan konstanta Coulomb. Muatan sekitar tiga koma tiga mikrocoulomb dapat memicu percikan.", ["memicu percikan"], 1.0),  # visual: Balik E = k|Q|/R² menjadi |Q| = ER²/k ≈ 3,3 µC, lalu tampilkan percikan saat ambang dilampaui. Bandingkan panah nol di dalam dengan panah kuat di udara tepat di luar bola.
+], part=2),
+S("spread", "Medan dari muatan tersebar", "resolve", [
+    L("Sekarang kita bagi muatan tersebar menjadi bagian kecil. Hitung medan tiap bagian seperti muatan titik, lalu jumlahkan vektornya dengan integral.", ["jumlahkan vektornya"]),  # visual: Bagi permukaan menjadi petak dq = σ dA, kecilkan petak, lalu tampilkan E⃗ = ∫dE⃗.
+    L("Di sumbu cincin seragam, komponen melintang dari bagian berseberangan saling hapus. Yang tersisa hanya medan sepanjang sumbu.", ["sepanjang sumbu"]),  # visual: Pasangkan dua dq. Proyeksikan dE ke sumbu dengan cos θ = z/√(z²+R²), lalu jumlahkan.
+    L("Cincin berjari-jari lima sentimeter bermuatan positif sepuluh nanocoulomb. Lima sentimeter dari pusat di sumbunya, medannya sekitar dua belas ribu tujuh ratus newton per coulomb.", ["di sumbunya"]),  # visual: Ez = kQz/(z²+R²)^(3/2). Sorot z = R = 0,050 m dan Q = 10 nC, lalu Ez ≈ 1,27 × 10⁴ N/C.
+    L("Dari nol di pusat, medan naik hingga turunannya nol. Pada sekitar tiga setengah sentimeter, medan puncaknya sekitar tiga belas ribu delapan ratus newton per coulomb.", ["medan puncak"]),  # visual: Gambar kurva besar medan di sumbu positif. dEz/dz = kQ(R² − 2z²)/(z²+R²)^(5/2). Puncak di R/√2, E ≈ 1,38 × 10⁴ N/C.
+    L("Cakram tersusun dari cincin sepusat. Jika rapat muatan tetap dan cakram diperlebar, medannya mendekati medan bidang tak hingga yang tidak bergantung pada jarak.", ["cincin sepusat"], 1.0),  # visual: Tambah cincin dengan dq = σ 2πr dr pada z > 0 tetap. Ez = σ[1 − z/√(z²+R²)]/(2ε₀) mendekati σ/(2ε₀).
+], part=2),
+```
+
+## Cek angka
+
+- **12.11** — E = (8,988 × 10⁹)(5,0 × 10⁻⁹)/0,30² ≈ 500 N/C. |F| = (1,602 × 10⁻¹⁹)(500) ≈ 8,0 × 10⁻¹⁷ N, menuju muatan positif.
+- **12.12** — r = 0,10/2 = 0,050 m. E = 2(8,988 × 10⁹)(6,0 × 10⁻⁹)/0,050² ≈ 4,3 × 10⁴ N/C, menuju muatan negatif.
+- **12.13** — (0,10 + s)/s = √(9,0/4,0) = 1,5. Maka s = 0,10/0,5 = 0,20 m dan x = 0,10 + 0,20 = 0,30 m. Kedua medan sama besar dan berlawanan arah.
+- **12.14** — E = (8,988 × 10⁹)(1,602 × 10⁻¹⁹)/(5,29 × 10⁻¹¹)² ≈ 5,1 × 10¹¹ N/C.
+- **12.15** — p = (1,85)(3,336 × 10⁻³⁰) ≈ 6,17 × 10⁻³⁰ C·m. E ≈ 2(8,988 × 10⁹)(6,17 × 10⁻³⁰)/(0,30 × 10⁻⁹)³ ≈ 4,1 × 10⁹ N/C dalam pendekatan medan jauh.
+- **12.16** — pE = (6,17 × 10⁻³⁰)(1,0 × 10⁶) ≈ 6,2 × 10⁻²⁴ J. kBT = (1,380649 × 10⁻²³)(298) ≈ 4,11 × 10⁻²¹ J. pE/kBT ≈ 1,5 × 10⁻³, tanpa satuan.
+- **12.17** — a = (1,602 × 10⁻¹⁹)(2,0 × 10⁴)/(9,109 × 10⁻³¹) ≈ 3,5 × 10¹⁵ m/s². v = √(2a × 0,010 m) ≈ 8,4 × 10⁶ m/s. t = v/a ≈ 2,4 ns. v/c ≈ (8,4 × 10⁶)/(3,0 × 10⁸) ≈ 3%.
+- **12.18** — t = 0,040/(2,0 × 10⁷) = 2,0 ns. a = (1,602 × 10⁻¹⁹)(1,0 × 10⁴)/(9,109 × 10⁻³¹) ≈ 1,76 × 10¹⁵ m/s². |y| = at²/2 ≈ 3,5 mm. |vy| = at ≈ 3,5 × 10⁶ m/s. θ = arctan(|vy|/vx) ≈ 10°.
+- **12.19** — m = 900(4π/3)(1,0 × 10⁻⁶)³ ≈ 3,77 × 10⁻¹⁵ kg. E = (3,77 × 10⁻¹⁵)(9,8)/[3(1,602 × 10⁻¹⁹)] ≈ 7,7 × 10⁴ N/C, ke bawah.
+- **12.20** — F = (1,602 × 10⁻¹⁹)(1000) ≈ 1,6 × 10⁻¹⁶ N. v = (5,19 × 10⁻⁸)(1000) ≈ 5,2 × 10⁻⁵ m/s ≈ 0,05 mm/s.
+- **12.21** — Φ = (500)(0,20)(0,5) = 50 N·m²/C, dengan cos 60° = 0,5. Φ tertutup = (2,0 × 10⁻⁶)/(8,854 × 10⁻¹²) ≈ 2,3 × 10⁵ N·m²/C.
+- **12.22** — Pada r = 0,050 m, Q terkurung = 0 dan simetri bola memberi E = 0. Pada r = 0,20 m, E = (8,988 × 10⁹)(50 × 10⁻⁹)/(0,20)² ≈ 1,1 × 10⁴ N/C.
+- **12.23** — E(R) = (8,988 × 10⁹)(79)(1,602 × 10⁻¹⁹)/(7,0 × 10⁻¹⁵)² ≈ 2,3 × 10²¹ N/C. E(R/2) = E(R)/2 ≈ 1,2 × 10²¹ N/C.
+- **12.24** — E = 2(8,988 × 10⁹)(2,0 × 10⁻⁹)/0,050 ≈ 720 N/C.
+- **12.25** — |Q| = (3,0 × 10⁶)(0,10)²/(8,988 × 10⁹) ≈ 3,3 × 10⁻⁶ C = 3,3 µC.
+- **12.48** — E(0) = 0 karena pembilang memuat z. E(0,050 m) = (8,988 × 10⁹)(10 × 10⁻⁹)(0,050)/(0,050² + 0,050²)^(3/2) ≈ 1,27 × 10⁴ N/C. Turunan nol saat R² − 2z² = 0. Pada sisi sumbu positif, z = 0,050/√2 ≈ 3,5 cm. Dengan z sebelum pembulatan, E maksimum ≈ 1,38 × 10⁴ N/C.
