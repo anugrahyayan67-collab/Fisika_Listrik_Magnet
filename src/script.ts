@@ -2432,16 +2432,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Hanya molekul yang terion yang menghantar. Jadi derajat ionisasinya enam belas koma dua dibagi tiga ratus sembilan puluh koma tujuh, sekitar empat persen, dan tetapan asamnya sekitar satu koma delapan kali sepuluh pangkat minus lima.",
+        "text": "Ditanya tetapan asamnya. K a butuh derajat ionisasi alfa. Alfa bisa dibaca dari hantaran, karena hanya molekul yang terion yang menghantar: enam belas koma dua dibagi tiga ratus sembilan puluh koma tujuh, sekitar empat persen. Maka K a sekitar satu koma delapan kali sepuluh pangkat minus lima.",
         "hl": [
-          "empat persen"
-        ],
-        "pause": 0.7
-      },
-      {
-        "text": "Tidak semua ion sama lincah. Dalam natrium klorida, ion natrium membawa sekitar empat puluh persen arus. Dalam asam klorida, proton membawa delapan puluh dua persen, karena ia melompat dari molekul air ke molekul air berikutnya.",
-        "hl": [
-          "melompat dari molekul air"
+          "hanya molekul yang terion"
         ],
         "pause": 0.7
       },
@@ -2478,9 +2471,9 @@ export const SCRIPT: SceneScript[] = [
         "pause": 0.7
       },
       {
-        "text": "Arus dua ampere selama tiga puluh menit membawa tiga ribu enam ratus coulomb. Untuk tembaga yang menerima dua elektron, itu nol koma nol satu delapan tujuh mol, satu koma satu sembilan gram tembaga.",
+        "text": "Contoh: arus dua ampere selama tiga puluh menit melewati larutan tembaga sulfat. Ditanya massa tembaga. Massa butuh mol, mol butuh muatan, dan muatan adalah arus kali waktu, dalam detik. Jalan maju: tiga ribu enam ratus coulomb, nol koma nol satu delapan tujuh mol, satu koma satu sembilan gram.",
         "hl": [
-          "satu koma satu sembilan gram"
+          "Massa butuh mol"
         ],
         "pause": 0.7
       },
