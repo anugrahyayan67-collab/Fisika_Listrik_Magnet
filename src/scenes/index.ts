@@ -1,4 +1,5 @@
 import type React from 'react';
+import {Hook} from './Hook';
 import {Title} from './Title';
 import {Charge} from './Charge';
 import {Quantize} from './Quantize';
@@ -49,7 +50,7 @@ import {Stub} from './Stub';
 
 // Pemetaan id adegan di naskah → komponen visual (ditulis scripts/gen-index.py; Stub = belum dibuat).
 export const SCENES: Record<string, React.FC> = {
-  hook: Stub,
+  hook: Hook,
   title: Title,
   roadmap: Stub,
   charge: Charge,
