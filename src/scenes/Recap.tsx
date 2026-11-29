@@ -51,7 +51,7 @@ export const Recap: React.FC = () => {
         const row = i < 4 ? 0 : 1;
         const col4 = row ? i - 4 : i;
         const x = row ? 300 + col4 * 440 + 220 : 120 + col4 * 440;
-        const y = row ? 560 : 200;
+        const y = row ? 590 : 250;
         return (
           <div
             key={i}
@@ -81,7 +81,7 @@ export const Recap: React.FC = () => {
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: 0, right: 0, top: 120, textAlign: 'center', fontFamily: FONT.head, fontSize: 30, color: C.muted, opacity: ramp(t, 0.2, 1) * (1 - mag)}}>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 175, textAlign: 'center', fontFamily: FONT.head, fontSize: 30, color: C.muted, opacity: ramp(t, 0.2, 1) * (1 - mag)}}>
         tujuh bagian, satu hukum: Coulomb
       </div>
     </AbsoluteFill>
