@@ -138,9 +138,9 @@ export const Capenergy: React.FC = () => {
           op={sC}
           title="PETA BERPIKIR"
           nodes={[
-            {id: 'V', label: 'V tiap kapasitor', value: '8 V & 4 V', x: 1500, y: 220, ask: wordOf(4, 'Ditanya'), solve: cue(6) + 0.4, w: 240},
-            {id: 'Q', label: 'muatan Q', value: '24 μC', x: 1500, y: 350, ask: wordOf(4, 'butuh'), solve: wordOf(5, 'puluh')},
-            {id: 'C', label: 'C total', value: '2 μF', x: 1500, y: 480, ask: wordOf(4, 'total'), solve: wordOf(5, 'hasilnya')},
+            {id: 'V', label: 'V tiap kapasitor', value: '8 V & 4 V', x: 1500, y: 200, ask: wordOf(4, 'Ditanya'), solve: cue(6) + 0.4, w: 240},
+            {id: 'Q', label: 'muatan Q', value: '24 μC', x: 1500, y: 292, ask: wordOf(4, 'butuh'), solve: wordOf(5, 'puluh')},
+            {id: 'C', label: 'C total', value: '2 μF', x: 1500, y: 384, ask: wordOf(4, 'total'), solve: wordOf(5, 'hasilnya')},
           ]}
           edges={[
             ['Q', 'V'],
@@ -162,15 +162,17 @@ export const Capenergy: React.FC = () => {
       />
       <Steps
         x={1500}
-        y={720}
+        y={648}
         t={t}
         op={sC}
         accent={C.cyan}
-        size={29}
+        size={27}
         rows={[
-          {at: wordOf(5, 'enam'), node: <>paralel: 2 + 4 = 6 μF;&nbsp; seri: <Frac n="1" d="C" /> = <Frac n="1" d="6" /> + <Frac n="1" d="3" /></>},
-          {at: wordOf(5, 'puluh'), node: <>C = 2 μF,&nbsp; Q = (2 μF)(12 V) = 24 μC</>},
-          {at: cue(6) + 0.3, node: <>V₃ = 24/3 = 8 V,&nbsp; V₆ = 24/6 = 4 V &nbsp;✓ 12 V</>, hl: true},
+          {at: wordOf(5, 'enam'), label: 'paralel', node: <>2 + 4 = 6 μF</>},
+          {at: wordOf(5, 'enam') + 0.8, label: 'seri', node: <><Frac n="1" d="C" /> = <Frac n="1" d="6" /> + <Frac n="1" d="3" /> → C = 2 μF</>},
+          {at: wordOf(5, 'puluh'), label: 'muatan', node: <>Q = (2 μF)(12 V) = 24 μC</>},
+          {at: cue(6) + 0.3, label: '3 μF', node: <>V = <Frac n="24" d="3" /> = 8 V</>, hl: true},
+          {at: cue(6) + 1.2, label: '6 μF', node: <>V = <Frac n="24" d="6" /> = 4 V &nbsp;✓ 8 + 4 = 12 V</>, hl: true},
         ]}
       />
     </AbsoluteFill>

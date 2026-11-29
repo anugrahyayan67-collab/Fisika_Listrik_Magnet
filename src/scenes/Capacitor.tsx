@@ -132,7 +132,8 @@ export const Capacitor: React.FC = () => {
         title="Contoh: kapasitor pelat"
         size={31}
         rows={[
-          {at: wordOf(4, 'Ubah'), node: <>A = 100 cm² = 0,010 m²,&nbsp; d = 1 mm = {ten('−3')} m</>},
+          {at: wordOf(4, 'Ubah'), label: 'luas', node: <>A = 100 cm² = 0,010 m²</>},
+          {at: wordOf(4, 'Ubah') + 0.8, label: 'celah', node: <>d = 1 mm = {ten('−3')} m</>},
           {at: wordOf(4, 'Kapasitansinya'), node: <>C = <Frac n={<>(8,85 × {ten('−12')})(0,010)</>} d={<>{ten('−3')}</>} /> ≈ 89 pF</>, hl: true},
           {at: wordOf(4, 'muatannya'), node: <>Q = CV = (89 pF)(12 V) ≈ 1,1 nC</>, hl: true},
         ]}
@@ -146,7 +147,8 @@ export const Capacitor: React.FC = () => {
         title="Membran sel sebagai kapasitor"
         size={30}
         rows={[
-          {at: cue(5) + 0.4, node: <>C/A = <Frac n="ε" d="d" />,&nbsp; d ≈ 3 nm, ε ≈ 3ε₀</>},
+          {at: cue(5) + 0.4, label: 'per luas', node: <>C/A = <Frac n="ε" d="d" /></>},
+          {at: cue(5) + 1.2, label: 'lemak', node: <>d ≈ 3 nm,&nbsp; ε ≈ 3ε₀</>},
           {at: cue(6) + 0.2, node: <>Q = C · (70 mV)</>},
           {at: wordOf(6, 'empat'), node: <>≈ 4,9 × {ten(6)} ion tiap sisi</>, hl: true},
           {at: wordOf(6, 'kalium'), node: <>hanya sebagian kecil ion K⁺ sel</>},

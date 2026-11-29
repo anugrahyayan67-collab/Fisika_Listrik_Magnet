@@ -242,7 +242,8 @@ export const Gauss: React.FC = () => {
         title="Inti emas"
         size={32}
         rows={[
-          {at: cue(6) + 0.3, node: <>E = <Frac n="k (79e)" d="R²" />,&nbsp; R ≈ 7 fm</>},
+          {at: cue(6) + 0.3, label: 'jari-jari inti', node: <>R ≈ 7 fm</>},
+          {at: cue(6) + 0.9, label: 'medan di tepi', node: <>E = <Frac n="k (79e)" d="R²" /></>},
           {at: wordOf(6, 'dua'), node: <>E ≈ 2,3 × {ten(21)} N/C</>, hl: true},
         ]}
       />

@@ -213,7 +213,8 @@ export const Motion: React.FC = () => {
         rows={[
           {at: wordOf(5, 'waktunya'), node: <>t = <Frac n="0,040 m" d={<>2,0 × {ten(7)} m/s</>} /> = 2,0 ns</>},
           {at: wordOf(5, 'percepatannya'), node: <>a = <Frac n="eE" d="m" /> ≈ 1,76 × {ten(15)} m/s²</>},
-          {at: wordOf(5, 'Setengah'), node: <>y = ½ a t² ≈ 3,5 mm,&nbsp; θ ≈ 10°</>, hl: true},
+          {at: wordOf(5, 'Setengah'), label: 'simpangan', node: <>y = ½ a t² ≈ 3,5 mm</>, hl: true},
+          {at: wordOf(5, 'Setengah') + 0.9, label: 'sudut', node: <>θ ≈ 10°</>, hl: true},
         ]}
       />
       <Steps
@@ -225,7 +226,8 @@ export const Motion: React.FC = () => {
         title="Millikan: tetes melayang"
         size={30}
         rows={[
-          {at: wordOf(6, 'melayang'), node: <>qE = mg,&nbsp; q = 3e</>},
+          {at: wordOf(6, 'melayang'), label: 'melayang', node: <>qE = mg</>},
+          {at: wordOf(6, 'melayang') + 0.7, label: 'muatan', node: <>q = 3e</>},
           {at: wordOf(6, 'tujuh'), node: <>E = <Frac n="mg" d="3e" /> ≈ 7,7 × {ten(4)} N/C</>, hl: true},
           {at: cue(7) + 0.3, node: <>q selalu = n e</>, hl: true},
         ]}

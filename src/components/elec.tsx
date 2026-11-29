@@ -1,4 +1,5 @@
 import React from 'react';
+import {interpolateColors} from 'remotion';
 import {EASE_IN_OUT, ramp, smoothPath} from '../anim';
 import {C, FONT} from '../theme';
 import {Card, Glow, pointAlong} from './primitives';
@@ -328,12 +329,32 @@ export const Tag: React.FC<{x: number; y: number; text: string; color: string; o
  * Kartu langkah hitung (HTML, di luar Stage): baris-baris muncul berurutan pada waktu masing-masing,
  * baris terakhir yang muncul disorot. `op` = opasitas keseluruhan kartu.
  */
+/** Warna hex → rgba dengan alfa. */
+const alpha = (c: string, a: number) => {
+  const h = c.replace('#', '');
+  if (h.length !== 6) return c;
+  return `rgba(${parseInt(h.slice(0, 2), 16)},${parseInt(h.slice(2, 4), 16)},${parseInt(h.slice(4, 6), 16)},${a})`;
+};
+
+/** Pisahkan awalan teks "label: …" dari isi rumus, agar label tampil di kolom kiri dan rumus sejajar. */
+const splitLabel = (node: React.ReactNode, label?: React.ReactNode): {label: React.ReactNode; body: React.ReactNode} => {
+  if (label !== undefined) return {label, body: node};
+  if (React.isValidElement(node) && node.type === React.Fragment) {
+    const kids = React.Children.toArray((node.props as {children?: React.ReactNode}).children);
+    if (typeof kids[0] === 'string') {
+      const m = kids[0].match(/^([^=≈:<>]{2,26}):\s+([\s\S]*)$/);
+      if (m) return {label: m[1], body: <>{m[2]}{kids.slice(1)}</>};
+    }
+  }
+  return {label: null, body: node};
+};
+
 export const Steps: React.FC<{
   x: number;
   y: number;
   t: number;
   op: number;
-  rows: {at: number; node: React.ReactNode; hl?: boolean}[];
+  rows: {at: number; node: React.ReactNode; hl?: boolean; label?: React.ReactNode}[];
   accent?: string;
   title?: React.ReactNode;
   size?: number;
@@ -342,35 +363,52 @@ export const Steps: React.FC<{
 }> = ({x, y, t, op, rows, accent = C.cyan, title, size = 34, width, anchor = 'center'}) => {
   const first = rows.length ? ramp(t, rows[0].at - 0.4, rows[0].at + 0.2) : 1;
   if (op * first <= 0.001) return null;
+  const parts = rows.map((r) => splitLabel(r.node, r.label));
+  const hasLabel = parts.some((q) => q.label);
   return (
-    <Card x={x} y={y} opacity={op * first} accent={accent} anchor={anchor} style={{padding: '24px 40px 26px', minWidth: width}}>
-      {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 14, textTransform: 'uppercase'}}>{title}</div> : null}
-      {rows.map((r, i) => {
-        const p = ramp(t, r.at - 0.15, r.at + 0.45);
-        const next = rows[i + 1];
-        const live = next ? 1 - ramp(t, next.at - 0.1, next.at + 0.4) : 1;
-        // baris lama diredupkan agar mata fokus ke langkah terbaru (tetap terbaca)
-        const dim = r.hl ? 0.85 + 0.15 * live : 0.55 + 0.45 * live;
-        return (
-          <div
-            key={i}
-            style={{
-              fontFamily: FONT.serif,
-              fontSize: size,
-              lineHeight: 1.25,
-              padding: '9px 0',
-              whiteSpace: 'nowrap',
-              opacity: p * dim,
-              transform: `translateY(${(1 - p) * 10}px)`,
-              color: r.hl ? accent : C.ink,
-              textShadow: r.hl ? `0 0 ${12 * live * p}px ${accent}` : undefined,
-              borderTop: i > 0 ? '1px solid rgba(255,255,255,0.06)' : undefined,
-            }}
-          >
-            {r.node}
-          </div>
-        );
-      })}
+    <Card x={x} y={y} opacity={op * first} accent={accent} anchor={anchor} style={{padding: '24px 30px 24px', minWidth: width}}>
+      {title ? <div style={{fontFamily: FONT.mono, fontSize: 21, color: accent, letterSpacing: 2, marginBottom: 14, paddingLeft: 14, textTransform: 'uppercase'}}>{title}</div> : null}
+      <div style={{display: 'grid', gridTemplateColumns: hasLabel ? 'auto auto' : 'auto', rowGap: 8}}>
+        {rows.map((r, i) => {
+          const p = ramp(t, r.at - 0.15, r.at + 0.45);
+          const next = rows[i + 1];
+          // baris yang sedang dibahas berganti warna teks (aksen); baris lama tetap putih terang, tidak dipudarkan
+          const live = p * (next ? 1 - ramp(t, next.at - 0.1, next.at + 0.4) : 1);
+          const {label, body} = parts[i];
+          return (
+            <div
+              key={i}
+              style={{
+                display: 'grid',
+                gridColumn: '1 / -1',
+                gridTemplateColumns: 'subgrid',
+                alignItems: 'center',
+                columnGap: 18,
+                padding: '8px 14px',
+                opacity: p,
+                transform: `translateY(${(1 - p) * 10}px)`,
+              }}
+            >
+              {hasLabel ? (
+                <div style={{fontFamily: FONT.sans, fontSize: size * 0.74, color: '#9fb0d8', textAlign: 'right', whiteSpace: 'nowrap'}}>{label}</div>
+              ) : null}
+              <div
+                style={{
+                  fontFamily: FONT.serif,
+                  fontSize: size,
+                  lineHeight: 1.3,
+                  whiteSpace: 'nowrap',
+                  fontWeight: r.hl ? 600 : 400,
+                  color: interpolateColors(live, [0, 1], [C.ink, accent]),
+                  textShadow: `0 0 ${10 * live}px ${alpha(accent, 0.55)}`,
+                }}
+              >
+                {body}
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </Card>
   );
 };
@@ -412,7 +450,7 @@ export const Board: React.FC<{
       {items.map((it, i) => {
         const p = ramp(t, it.at - 0.15, it.at + 0.45);
         const next = items[i + 1];
-        const old = next ? ramp(t, next.at, next.at + 0.6) : 0;
+        const live = p * (next ? 1 - ramp(t, next.at - 0.1, next.at + 0.4) : 1);
         const col = it.color ?? C.ink;
         return (
           <div
@@ -424,13 +462,14 @@ export const Board: React.FC<{
               fontFamily: FONT.sans,
               fontSize: size,
               lineHeight: 1.35,
-              margin: '7px 0',
-              opacity: p * (1 - 0.35 * old),
+              margin: '4px 0',
+              padding: '5px 0',
+              opacity: p,
               transform: `translateX(${(1 - p) * 18}px)`,
             }}
           >
-            <span style={{width: 12, height: 12, borderRadius: 6, background: col, flex: 'none', transform: 'translateY(-3px)', boxShadow: `0 0 ${10 * (1 - old)}px ${col}`}} />
-            <span style={{color: C.ink}}>{it.node}</span>
+            <span style={{width: 12, height: 12, borderRadius: 6, background: col, flex: 'none', transform: 'translateY(-3px)', boxShadow: `0 0 ${4 + 8 * live}px ${col}`}} />
+            <span style={{color: interpolateColors(live, [0, 1], [C.ink, col === C.ink ? accent : col])}}>{it.node}</span>
           </div>
         );
       })}

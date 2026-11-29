@@ -188,13 +188,13 @@ export const Dipole: React.FC = () => {
           })}
           <g transform="translate(1250 650)" opacity={ramp(t, wordOf(5, 'energi') - 0.2, wordOf(5, 'energi') + 0.6)}>
             <rect x={0} y={0} width={480} height={34} rx={8} fill={C.heat} opacity={0.8} />
-            <Label x={0} y={-22} size={24} color={C.heat} anchor="start">
-              energi termal k_BT
-            </Label>
+            <text x={0} y={-14} fontFamily="Inter" fontSize={24} fill={C.heat}>
+              energi termal k<tspan baselineShift="sub" fontSize={16}>B</tspan>T
+            </text>
             <rect x={0} y={90} width={Math.max(3, 480 * 0.0015)} height={34} fill={C.gold} />
-            <Label x={0} y={68} size={24} color={C.gold} anchor="start">
-              energi penjajaran pE ≈ 0,0015 k_BT
-            </Label>
+            <text x={0} y={76} fontFamily="Inter" fontSize={24} fill={C.gold}>
+              energi penjajaran pE ≈ 0,0015 k<tspan baselineShift="sub" fontSize={16}>B</tspan>T
+            </text>
           </g>
         </g>
       </Stage>

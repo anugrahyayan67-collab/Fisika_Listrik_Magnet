@@ -164,7 +164,8 @@ export const Ionforce: React.FC = () => {
         size={30}
         rows={[
           {at: wordOf(2, 'tangen'), node: <>F = mg tan θ = (0,0020)(9,8) tan 10°</>},
-          {at: wordOf(3, 'tiga'), node: <>F ≈ 3,46 × {ten('−3')} N,&nbsp; r = 2L sin θ ≈ 0,174 m</>},
+          {at: wordOf(3, 'tiga'), node: <>F ≈ 3,46 × {ten('−3')} N</>},
+          {at: wordOf(3, 'tiga') + 0.8, label: 'jarak', node: <>r = 2L sin θ ≈ 0,174 m</>},
           {at: wordOf(4, 'akar'), node: <>|q| = <Sqrt><Frac n="F r²" d="k" /></Sqrt> ≈ 1,1 × {ten('−7')} C</>, hl: true},
         ]}
       />

@@ -71,20 +71,25 @@ export const Solvent: React.FC = () => {
             <line x1={ClX - 66} y1={470} x2={ClX - 66 - mix(110, 22, weaken)} y2={470} stroke={C.force} strokeWidth={7} />
             <Head x={ClX - 72 - mix(110, 22, weaken)} y={470} ang={180} color={C.force} s={14} />
           </g>
-          <Label x={600} y={720} size={30} color={C.cyan} font="mono" opacity={weaken}>
+          <Label x={600} y={690} size={30} color={C.cyan} font="mono" opacity={weaken}>
             di air: F dan U dibagi εᵣ ≈ 78,5
           </Label>
-          {/* batang energi vs k_BT */}
-          <g transform="translate(160 800)" opacity={ramp(t, cue(2), cue(2) + 0.6)}>
-            <rect x={0} y={-16} width={Math.min(860, 860 * mix(1, 2.5 / 200, ramp(t, cue(3) - 0.2, cue(3) + 1)))} height={22} rx={8} fill={C.kin} />
-            <rect x={0} y={14} width={860 / 200} height={14} fill={C.heat} />
-            <Label x={0} y={-36} size={22} color={C.kin} anchor="start" font="mono">
-              energi pemisahan
-            </Label>
-            <Label x={14} y={22} size={20} color={C.heat} anchor="start" font="mono">
-              ← k_BT (energi termal)
-            </Label>
-          </g>
+          {/* batang energi pemisahan vs k_BT (skala sama) */}
+          {(() => {
+            const shrink = ramp(t, cue(3) - 0.2, cue(3) + 1);
+            const w = 860 * mix(1, 2.5 / 200, shrink);
+            return (
+              <g transform="translate(160 790)" opacity={ramp(t, cue(2), cue(2) + 0.6)}>
+                <text x={0} y={-30} fontFamily="Inter" fontSize={26} fill={C.kin}>energi pemisahan Na⁺–Cl⁻</text>
+                <rect x={0} y={-14} width={Math.max(w, 6)} height={24} rx={8} fill={C.kin} />
+                <text x={Math.max(w, 6) + 14} y={6} fontFamily="JetBrains Mono" fontSize={22} fill={C.kin} opacity={shrink}>≈ 2,5 k<tspan baselineShift="sub" fontSize={15}>B</tspan>T</text>
+                <rect x={0} y={24} width={860 / 200} height={18} rx={2} fill={C.heat} />
+                <text x={16} y={42} fontFamily="Inter" fontSize={24} fill={C.heat}>
+                  k<tspan baselineShift="sub" fontSize={15}>B</tspan>T = energi termal (skala sama)
+                </text>
+              </g>
+            );
+          })()}
         </g>
 
         {/* B: jarak Bjerrum */}

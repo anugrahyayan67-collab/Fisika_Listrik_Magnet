@@ -136,7 +136,8 @@ export const Dielectric: React.FC = () => {
         title="Contoh: kapasitor bermika"
         size={32}
         rows={[
-          {at: cue(4) + 0.2, node: <>C₀ = 89 pF (udara),&nbsp; κ<sub>mika</sub> = 5,4</>},
+          {at: cue(4) + 0.2, label: 'udara', node: <>C₀ = 89 pF</>},
+          {at: cue(4) + 0.9, label: 'mika', node: <>κ = 5,4</>},
           {at: wordOf(4, 'Hasilnya'), node: <>C = κ C₀ = 5,4 × 89 ≈ 480 pF</>, hl: true},
         ]}
       />
