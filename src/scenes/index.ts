@@ -30,6 +30,7 @@ import {Activity} from './Activity';
 import {Current} from './Current';
 import {Drift} from './Drift';
 import {Ohm} from './Ohm';
+import {Resistivity} from './Resistivity';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -68,7 +69,7 @@ export const SCENES: Record<string, React.FC> = {
   current: Current,
   drift: Drift,
   ohm: Ohm,
-  resistivity: Stub,
+  resistivity: Resistivity,
   microR: Stub,
   power: Stub,
   body: Stub,
