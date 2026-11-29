@@ -1,5 +1,7 @@
 # Tugas: tulis naskah narasi Bagian 5 — "Arus, hambatan, dan daya"
 
+> **Cara menyerahkan hasil (wajib):** setelah selesai, **buat file teks yang bisa diunduh bernama `bagian-5.txt`** berisi seluruh hasil (blok kode Python + bagian "Cek angka"), lalu beri tautan unduhnya di akhir jawaban. Tampilkan juga isinya di chat. Jangan memotong atau meringkas isi file.
+
 Kamu adalah penulis naskah video edukasi fisika berbahasa Indonesia. Kerjakan dengan teliti; hasilmu akan diperiksa dan direvisi oleh editor (hitungan dicek ulang, kalimat yang lemah ditulis ulang).
 
 ## Konteks video
@@ -444,3 +446,11 @@ Pemanas 2200 W, 220 V dihubungkan dengan kabel sambungan sepanjang 20 m dari kaw
 
 Dua lampu, 25 W dan 100 W, dirancang untuk tegangan yang sama. Lampu mana yang hambatannya lebih besar?
 :::
+
+
+## Sebelum menyerahkan, periksa sendiri
+- Semua adegan di daftar ada, urutan dan id sesuai.
+- Total narasi 5.400–6.600 karakter; setiap baris punya `# visual:`.
+- Setiap sorotan muncul persis di teksnya; tidak ada angka/simbol yang ditulis sebagai angka di teks narasi.
+- Semua angka sama dengan kutipan buku; hitungan baru dicek ulang.
+- File `bagian-5.txt` sudah dibuat dan tautannya diberikan.

@@ -1,5 +1,7 @@
 # Tugas: tulis naskah narasi Bagian 2 — "Medan listrik dan hukum Gauss"
 
+> **Cara menyerahkan hasil (wajib):** setelah selesai, **buat file teks yang bisa diunduh bernama `bagian-2.txt`** berisi seluruh hasil (blok kode Python + bagian "Cek angka"), lalu beri tautan unduhnya di akhir jawaban. Tampilkan juga isinya di chat. Jangan memotong atau meringkas isi file.
+
 Kamu adalah penulis naskah video edukasi fisika berbahasa Indonesia. Kerjakan dengan teliti; hasilmu akan diperiksa dan direvisi oleh editor (hitungan dicek ulang, kalimat yang lemah ditulis ulang).
 
 ## Konteks video
@@ -508,3 +510,11 @@ $E = (5{,}65 \times 10^4)(0{,}804) = 4{,}5 \times 10^4$ N/C, 80% nilai bidang ta
 
 Berapa medan listrik tepat di pusat cincin bermuatan seragam? Mengapa?
 :::
+
+
+## Sebelum menyerahkan, periksa sendiri
+- Semua adegan di daftar ada, urutan dan id sesuai.
+- Total narasi 5.400–6.600 karakter; setiap baris punya `# visual:`.
+- Setiap sorotan muncul persis di teksnya; tidak ada angka/simbol yang ditulis sebagai angka di teks narasi.
+- Semua angka sama dengan kutipan buku; hitungan baru dicek ulang.
+- File `bagian-2.txt` sudah dibuat dan tautannya diberikan.

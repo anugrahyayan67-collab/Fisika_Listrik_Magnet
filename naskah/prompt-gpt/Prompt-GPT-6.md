@@ -1,5 +1,7 @@
 # Tugas: tulis naskah narasi Bagian 6 — "Rangkaian listrik"
 
+> **Cara menyerahkan hasil (wajib):** setelah selesai, **buat file teks yang bisa diunduh bernama `bagian-6.txt`** berisi seluruh hasil (blok kode Python + bagian "Cek angka"), lalu beri tautan unduhnya di akhir jawaban. Tampilkan juga isinya di chat. Jangan memotong atau meringkas isi file.
+
 Kamu adalah penulis naskah video edukasi fisika berbahasa Indonesia. Kerjakan dengan teliti; hasilmu akan diperiksa dan direvisi oleh editor (hitungan dicek ulang, kalimat yang lemah ditulis ulang).
 
 ## Konteks video
@@ -495,3 +497,11 @@ $$
 
 Hambatan dalam rangkaian RC dijadikan dua kali. Apa yang terjadi pada (a) muatan akhir kapasitor; (b) waktu untuk mencapainya?
 :::
+
+
+## Sebelum menyerahkan, periksa sendiri
+- Semua adegan di daftar ada, urutan dan id sesuai.
+- Total narasi 5.400–6.600 karakter; setiap baris punya `# visual:`.
+- Setiap sorotan muncul persis di teksnya; tidak ada angka/simbol yang ditulis sebagai angka di teks narasi.
+- Semua angka sama dengan kutipan buku; hitungan baru dicek ulang.
+- File `bagian-6.txt` sudah dibuat dan tautannya diberikan.
