@@ -43,6 +43,7 @@ import {Conductivity} from './Conductivity';
 import {Electrolysis} from './Electrolysis';
 import {Galvanic} from './Galvanic';
 import {Semicond} from './Semicond';
+import {Cell} from './Cell';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -94,7 +95,7 @@ export const SCENES: Record<string, React.FC> = {
   electrolysis: Electrolysis,
   galvanic: Galvanic,
   semicond: Semicond,
-  cell: Stub,
+  cell: Cell,
   recap: Stub,
   outro: Outro,
 };
