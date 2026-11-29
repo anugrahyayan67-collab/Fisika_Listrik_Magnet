@@ -22,6 +22,8 @@ import {Capacitor} from './Capacitor';
 import {Capenergy} from './Capenergy';
 import {Dielectric} from './Dielectric';
 import {Solvent} from './Solvent';
+import {Polar} from './Polar';
+import {Lattice} from './Lattice';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -52,8 +54,8 @@ export const SCENES: Record<string, React.FC> = {
   capenergy: Capenergy,
   dielectric: Dielectric,
   solvent: Solvent,
-  polar: Stub,
-  lattice: Stub,
+  polar: Polar,
+  lattice: Lattice,
   intermol: Stub,
   debye: Stub,
   activity: Stub,
