@@ -12,7 +12,7 @@ const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 const inputProps = {showCaptions: true, musicVolume: 0, voiceover: false};
 const browserExecutable = process.env.CHROME_PATH ?? null;
 const puppeteerInstance = await openBrowser('chrome', {browserExecutable});
-const comp = await selectComposition({serveUrl, id: 'Magnet', inputProps, browserExecutable, puppeteerInstance});
+const comp = await selectComposition({serveUrl, id: 'Listrik', inputProps, browserExecutable, puppeteerInstance});
 const {TIMELINE, FPS} = await import('../src/timeline.ts');
 for (const s of TIMELINE.scenes) {
   if (only.length && !only.includes(s.id)) continue;

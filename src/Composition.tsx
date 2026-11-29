@@ -78,7 +78,7 @@ const MusicFade: React.FC<{volume: number}> = ({volume}) => {
   return <Audio src={staticFile('music.mp3')} volume={(f) => volume * Math.min(1, f / 30) * Math.min(1, (durationInFrames - f) / 60)} />;
 };
 
-export const Magnet: React.FC<VideoProps> = ({showCaptions, musicVolume, voiceover}) => (
+export const Listrik: React.FC<VideoProps> = ({showCaptions, musicVolume, voiceover}) => (
   <AbsoluteFill style={{backgroundColor: C.bg}}>
     <Background />
     {TIMELINE.scenes.map((s) => (
@@ -102,10 +102,10 @@ export const Magnet: React.FC<VideoProps> = ({showCaptions, musicVolume, voiceov
 );
 
 /** Versi 2K (2560×1440): desain 1920×1080 diperbesar sebagai vektor, jadi tetap tajam. */
-export const Magnet2K: React.FC<VideoProps> = (props) => (
+export const Listrik2K: React.FC<VideoProps> = (props) => (
   <AbsoluteFill style={{backgroundColor: C.bg}}>
     <div style={{position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, transform: `scale(${2560 / 1920})`, transformOrigin: '0 0'}}>
-      <Magnet {...props} />
+      <Listrik {...props} />
     </div>
   </AbsoluteFill>
 );

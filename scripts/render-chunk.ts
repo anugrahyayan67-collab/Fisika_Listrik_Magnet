@@ -7,7 +7,7 @@ import {TOTAL_FRAMES} from '../src/timeline.ts';
 
 const chunk = Number(process.env.CHUNK ?? 0);
 const chunks = Number(process.env.CHUNKS ?? 1);
-const composition = process.env.COMPOSITION ?? 'Magnet2K';
+const composition = process.env.COMPOSITION ?? 'Listrik2K';
 const props = process.env.PROPS || '{}';
 const concurrency = process.env.RENDER_CONCURRENCY ?? '4';
 

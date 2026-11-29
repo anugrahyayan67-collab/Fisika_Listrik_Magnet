@@ -1,4 +1,4 @@
-name: Render Magnet 2K 30FPS
+name: Render Listrik 2K 30FPS
 on:
   workflow_call:
     inputs:
@@ -57,7 +57,7 @@ jobs:
         run: node --experimental-strip-types scripts/render-chunk.ts
         env:
           CHUNK: ${{ matrix.chunk }}
-          COMPOSITION: ${{ inputs.resolusi == '1080p' && 'Magnet' || 'Magnet2K' }}
+          COMPOSITION: ${{ inputs.resolusi == '1080p' && 'Listrik' || 'Listrik2K' }}
           PROPS: ${{ inputs.props || '{}' }}
           RENDER_CONCURRENCY: 4
       - uses: actions/upload-artifact@v4
@@ -92,10 +92,10 @@ jobs:
         run: ./scripts/assemble.sh
         env:
           PROPS: ${{ inputs.props || '{}' }}
-          OUT: out/magnet-${{ inputs.nama || 'video' }}-${{ inputs.resolusi || '2k' }}-30fps.mp4
+          OUT: out/listrik-${{ inputs.nama || 'video' }}-${{ inputs.resolusi || '2k' }}-30fps.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: magnet-${{ inputs.nama || 'video' }}-${{ inputs.resolusi || '2k' }}-30fps
-          path: out/magnet-*.mp4
+          name: listrik-${{ inputs.nama || 'video' }}-${{ inputs.resolusi || '2k' }}-30fps
+          path: out/listrik-*.mp4
           retention-days: 14
           compression-level: 0

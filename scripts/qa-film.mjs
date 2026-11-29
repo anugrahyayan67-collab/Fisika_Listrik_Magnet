@@ -7,7 +7,7 @@ const [out, a, b, sc = '0.25'] = process.argv.slice(2);
 const browserExecutable = process.env.CHROME_PATH ?? null;
 const inputProps = {showCaptions: true, musicVolume: 0, voiceover: false};
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
-const composition = await selectComposition({serveUrl, id: 'Magnet', inputProps, browserExecutable});
+const composition = await selectComposition({serveUrl, id: 'Listrik', inputProps, browserExecutable});
 const A = Number(a ?? 0);
 const B = Math.min(composition.durationInFrames - 1, Number(b ?? composition.durationInFrames - 1));
 const t0 = Date.now();

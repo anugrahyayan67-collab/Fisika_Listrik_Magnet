@@ -11,7 +11,7 @@ mkdirSync(outDir, {recursive: true});
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
 const inputProps = {showCaptions: true, musicVolume: 0, voiceover: false};
 const browserExecutable = process.env.CHROME_PATH ?? null;
-const comp = await selectComposition({serveUrl, id: 'Magnet', inputProps, browserExecutable});
+const comp = await selectComposition({serveUrl, id: 'Listrik', inputProps, browserExecutable});
 const {TIMELINE, FPS} = await import('../src/timeline.ts');
 const shot = async (sec, name) => {
   const frame = Math.max(0, Math.min(comp.durationInFrames - 1, Math.round(sec * FPS)));
