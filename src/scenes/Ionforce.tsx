@@ -90,7 +90,7 @@ export const Ionforce: React.FC = () => {
             </Label>
           </g>
           {/* jarak r */}
-          <g opacity={ramp(t, wordOf(3, 'Jarak') - 0.2, wordOf(3, 'Jarak') + 0.6)}>
+          <g opacity={ramp(t, wordOf(3, 'geometri') - 0.2, wordOf(3, 'geometri') + 0.6)}>
             <line x1={bxL} y1={by + 160} x2={bxR} y2={by + 160} stroke={C.ink} strokeWidth={2.5} />
             <Label x={PX} y={by + 192} size={26} color={C.ink} font="mono">
               r = 2L sin θ ≈ 0,174 m
