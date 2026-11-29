@@ -23,14 +23,14 @@ const LOOP: P[] = [
   [560, 470],
   [120, 470],
 ];
-const TV = 4.5; // detik layar per τ (pengisian penuh ≈ akhir baris 2)
+const TV = 3.5; // detik layar per τ
 
 export const Rc: React.FC = () => {
   const {t, cue, wordOf, dur} = useScene();
   const out = 1 - ramp(t, dur - 0.9, dur - 0.1, EASE_IN_OUT);
 
   const sIn = ramp(t, -0.2, 0.9);
-  const tc = cue(0) + 2.2; // saklar menutup
+  const tc = wordOf(0, 'besar') - 0.2; // saklar menutup saat 'arus paling besar'; pengisian sepanjang baris 1
   const close = ramp(t, tc - 0.5, tc);
   const u = Math.max(0, (t - tc) / TV); // waktu dalam satuan τ
   const Vc = 12 * (1 - Math.exp(-u));
@@ -176,7 +176,7 @@ export const Rc: React.FC = () => {
 
       <Steps
         x={1490}
-        y={265}
+        y={290}
         t={t}
         op={slot(t, 0.3, cue(3) + 0.1)}
         accent={C.gold}
