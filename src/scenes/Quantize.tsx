@@ -160,7 +160,7 @@ export const Quantize: React.FC = () => {
           op={sB}
           title="PETA BERPIKIR"
           nodes={[
-            {id: 'n', label: 'jumlah elektron n', value: '6,2 × 10¹²', x: 1500, y: 240, ask: wordOf(2, 'Ditanya'), solve: wordOf(3, 'enam'), w: 250},
+            {id: 'n', label: 'jumlah elektron n', value: '6,2 × 10¹²', x: 1500, y: 240, ask: wordOf(2, 'Ditanya'), solve: wordOf(3, 'enam', 3), w: 250},
             {id: 'q', label: 'q dalam C', value: '1,0 × 10⁻⁶', x: 1360, y: 390, ask: wordOf(2, 'jadi'), solve: wordOf(3, 'mikro') + 0.6},
             {id: 'e', label: 'e', value: '1,602 × 10⁻¹⁹', x: 1650, y: 390, ask: wordOf(2, 'jadi') + 0.3, given: true, w: 200},
           ]}
@@ -224,7 +224,7 @@ export const Quantize: React.FC = () => {
         rows={[
           {at: wordOf(3, 'mikro'), node: <>q = 1,0 μC = 1,0 × {ten('−6')} C</>},
           {at: wordOf(3, 'dibagi'), node: <>n = <Frac n={<>1,0 × {ten('−6')} C</>} d={<>1,602 × {ten('−19')} C</>} /></>},
-          {at: wordOf(3, 'enam'), node: <>n ≈ 6,2 × {ten(12)} elektron</>, hl: true},
+          {at: wordOf(3, 'enam', 3), node: <>n ≈ 6,2 × {ten(12)} elektron</>, hl: true},
         ]}
       />
       <Steps
