@@ -203,7 +203,7 @@ export const Superpose: React.FC = () => {
         size={34}
         rows={[
           {at: cue(5) + 0.3, node: <><Frac n="4" d="x²" /> = <Frac n="1" d="(0,30 − x)²" /></>},
-          {at: wordOf(5, 'dua'), node: <><Frac n="x" d="0,30 − x" /> = 2</>},
+          {at: wordOf(5, 'dua', 1), node: <><Frac n="x" d="0,30 − x" /> = 2</>},
           {at: wordOf(5, 'puluh'), node: <>x = 0,20 m dari +4 μC</>, hl: true},
         ]}
       />
