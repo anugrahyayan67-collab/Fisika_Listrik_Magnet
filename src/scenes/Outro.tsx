@@ -7,12 +7,12 @@ import {useScene} from '../SceneContext';
 import {C, FONT, type Hue} from '../theme';
 
 const REFS = [
-  'R. A. Serway & J. W. Jewett, Physics for Scientists and Engineers (medan magnet, hukum Faraday)',
-  'D. Halliday, R. Resnick & J. Walker, Fundamentals of Physics (gaya Lorentz, induksi, spin)',
-  'A. G. Sarojo, Seri Fisika Dasar: Listrik dan Magnet',
-  'P. Atkins & J. de Paula, Physical Chemistry (spin elektron, spektroskopi NMR)',
-  'CODATA (μ₀, magneton Bohr, rasio giromagnetik proton) · NIST (kelimpahan isotop Cl)',
-  'RPS Fisika Umum S1 Kimia UNESA (medan magnet)',
+  'Buku Fisika Umum untuk Kimia, Bab 12 Listrik Statis & Bab 13 Listrik Dinamis (repo Buku)',
+  'R. A. Serway & J. W. Jewett, Physics for Scientists and Engineers (listrik statis & rangkaian)',
+  'D. Halliday, R. Resnick & J. Walker, Fundamentals of Physics (Gauss, kapasitor, arus)',
+  'P. Atkins & J. de Paula, Physical Chemistry (larutan elektrolit, Debye–Hückel, elektrokimia)',
+  'CODATA (e, ε₀, F) · CRC Handbook (konduktivitas molar, hambat jenis, momen dipol)',
+  'RPS Fisika Umum S1 Kimia UNESA (listrik statis & dinamis)',
 ];
 
 // butir yang mengorbit logo (kode warna magnet: kutub U merah, medan B ungu, kutub S biru, arus toska, fluks jingga, spin emas)
@@ -138,7 +138,7 @@ const Circler: React.FC<{x: number; y: number; t: number; opacity: number}> = ({
   );
 };
 
-/** Penutup: logo SCIENTIAN, tagline, nama penyusun, rujukan, dan pil penutup seri (motif magnet). */
+/** Penutup: logo SCIENTIAN, tagline, nama penyusun, rujukan, pil 'Berikutnya: Magnet & Induksi' (motif magnet = cuplikan video berikutnya). */
 export const Outro: React.FC = () => {
   const {t, dur} = useScene();
   const logo = ramp(t, 0.2, 1.6);
@@ -171,16 +171,17 @@ export const Outro: React.FC = () => {
         <Glow x={960} y={240} r={440} color="pot" opacity={0.3 * logo} />
         <Glow x={960} y={188} r={200} color="spr" opacity={0.25 * logo} />
         <Motes x={960} y={300} rx={620} ry={260} n={40} color="spr" opacity={0.45 * logo} seed={13} />
-        {/* jarum kompas kecil melayang pelan & berayun */}
+        {/* muatan kecil + / − melayang pelan (motif listrik) */}
         {Array.from({length: 24}, (_, k) => {
           const p = ((((t + rand(k * 3.1) * 14) / (10 + 5 * rand(k))) % 1) + 1) % 1;
           const x = 60 + rand(k * 5.3) * 1800 + 10 * Math.sin(t * 0.7 + k);
           const y = 1000 - p * 900;
-          const a = rand(k * 2.9) * 360 + 30 * Math.sin(t * 0.5 + k);
+          const pos = k % 2 === 0;
           return (
-            <g key={k} opacity={cyc(p) * 0.4 * logo} transform={`rotate(${a} ${x} ${y})`}>
-              <polygon points={`${x + 11},${y} ${x},${y - 3.5} ${x},${y + 3.5}`} fill={C.heat} />
-              <polygon points={`${x - 11},${y} ${x},${y - 3.5} ${x},${y + 3.5}`} fill={C.pot} />
+            <g key={k} opacity={cyc(p) * 0.45 * logo}>
+              <circle cx={x} cy={y} r={8} fill={pos ? C.heat : C.pot} />
+              <line x1={x - 4} y1={y} x2={x + 4} y2={y} stroke="#fff" strokeWidth={2} />
+              {pos ? <line x1={x} y1={y - 4} x2={x} y2={y + 4} stroke="#fff" strokeWidth={2} /> : null}
             </g>
           );
         })}
@@ -201,7 +202,7 @@ export const Outro: React.FC = () => {
             rotate: `${(1 - logo) * -20}deg`,
           }}
         />
-        <div style={{fontFamily: FONT.head, fontSize: 64, fontWeight: 700, letterSpacing: 16 + 6 * (1 - name), color: C.ink, marginTop: 4, opacity: name, textShadow: `0 0 ${18 + 8 * Math.sin(t * 1.6)}px ${C.cyan}55`}}>{BRAND.channel}</div>
+        <div style={{fontFamily: FONT.head, fontSize: 64, fontWeight: 700, letterSpacing: 16 + 6 * (1 - name), color: C.ink, marginTop: 4, opacity: name}}>{BRAND.channel}</div>
         <div style={{fontFamily: FONT.head, fontSize: 28, color: C.muted, letterSpacing: 3, marginTop: 4, opacity: name}}>
           Explore <span style={{color: C.gold}}>Science</span> with Yayan
         </div>
@@ -218,7 +219,7 @@ export const Outro: React.FC = () => {
             );
           })}
           <div style={{marginTop: 12, fontFamily: FONT.sans, fontSize: 19, color: C.muted, opacity: 0.85 * ramp(t, 5.2, 6.0)}}>
-            Ilustrasi skematis · μ₀ = 4π×10⁻⁷ T·m/A · arus konvensional · kaidah tangan kanan
+            Ilustrasi skematis · k = 8,99×10⁹ N·m²/C² · e = 1,602×10⁻¹⁹ C · arus konvensional + → −
           </div>
         </div>
         <div

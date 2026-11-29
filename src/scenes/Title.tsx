@@ -6,12 +6,11 @@ import {BRAND} from '../brand';
 import {useScene} from '../SceneContext';
 import {C, FONT} from '../theme';
 
-// Judul bernuansa magnet:
-//  · atas: pita medan B masuk layar (⊗); muatan + berputar berlawanan jarum jam dan − searah jarum jam
-//    (F = qv×B selalu ke pusat, kelajuan tetap) dengan panah v (hijau) & F (kuning);
-//  · bawah: magnet batang yang bergoyang pelan; garis medan dihitung langsung (RK2) dari dua kutub
-//    sehingga melengkung ulang setiap frame (keluar U, masuk S), butir medan mengalir;
-//  · kata "Bergerak": gelombang arus merambat di huruf-hurufnya, warna toska (arus) → ungu (medan).
+// Judul bernuansa listrik:
+//  · atas: kawat tembaga dengan elektron biru yang hanyut ke kiri dan panah arus konvensional (toska) ke kanan;
+//  · bawah: dipol listrik (+ merah, − biru) yang berayun pelan; garis medan dihitung langsung (RK2) dari dua muatan
+//    sehingga melengkung ulang setiap frame (keluar dari +, masuk ke −), butir medan kuning mengalir;
+//  · kata "Listrik": denyut arus merambat di huruf-hurufnya, warna toska (arus) → kuning (medan).
 const fr = (v: number) => ((v % 1) + 1) % 1;
 type P = [number, number];
 type Pole = {x: number; y: number; q: number};
@@ -64,28 +63,6 @@ const withMirror = (lines: P[][], s: Pole, cx: number, cy: number, ang: number, 
     );
   return [...lines, ...extra];
 };
-const Magnet: React.FC<{x: number; y: number; len: number; h: number; rot: number}> = ({x, y, len, h, rot}) => {
-  const r = h * 0.18;
-  const L = len / 2;
-  const left = `M0,${-h / 2} H${-L + r} Q${-L},${-h / 2} ${-L},${-h / 2 + r} V${h / 2 - r} Q${-L},${h / 2} ${-L + r},${h / 2} H0 Z`;
-  const right = `M0,${-h / 2} H${L - r} Q${L},${-h / 2} ${L},${-h / 2 + r} V${h / 2 - r} Q${L},${h / 2} ${L - r},${h / 2} H0 Z`;
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot})`}>
-      <path d={left} fill={C.pot} />
-      <path d={right} fill={C.heat} />
-      <rect x={-L + r} y={-h / 2 + h * 0.1} width={len - 2 * r} height={h * 0.18} rx={h * 0.09} fill="#fff" opacity={0.25} />
-      <rect x={-L} y={h * 0.22} width={len} height={h * 0.28} fill="#000" opacity={0.18} />
-      <rect x={-L} y={-h / 2} width={len} height={h} rx={r} fill="none" stroke="#fff" strokeOpacity={0.35} strokeWidth={2} />
-      <text x={-L / 2} y={2} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.head} fontWeight={700} fontSize={h * 0.55} fill="#fff" transform={`rotate(${-rot} ${-L / 2} 0)`}>
-        S
-      </text>
-      <text x={L / 2} y={2} textAnchor="middle" dominantBaseline="central" fontFamily={FONT.head} fontWeight={700} fontSize={h * 0.55} fill="#fff" transform={`rotate(${-rot} ${L / 2} 0)`}>
-        U
-      </text>
-    </g>
-  );
-};
-
 const Charge: React.FC<{x: number; y: number; r: number; s: number}> = ({x, y, r, s}) => (
   <g>
     <circle cx={x} cy={y} r={r * 2.8} fill={`url(#soft-${s > 0 ? 'heat' : 'pot'})`} />
@@ -96,38 +73,10 @@ const Charge: React.FC<{x: number; y: number; r: number; s: number}> = ({x, y, r
   </g>
 );
 
-/** Muatan yang berputar dalam medan ⊗: + berlawanan jarum jam, − searah (F = qv×B ke pusat). */
-const Orbit: React.FC<{cx: number; cy: number; R: number; s: number; t: number}> = ({cx, cy, R, s, t}) => {
-  const w = 1.5;
-  const at = (tt: number): P => {
-    const ph = -Math.PI / 2 + s * w * tt;
-    return [cx + R * Math.cos(ph), cy - R * Math.sin(ph)];
-  };
-  const [x, y] = at(t);
-  const [x2, y2] = at(t + 0.01);
-  const vx = x2 - x;
-  const vy = y2 - y;
-  const vn = Math.hypot(vx, vy) || 1;
-  const fx = (cx - x) / R;
-  const fy = (cy - y) / R;
-  const trail = [1, 2, 3, 4, 5, 6].map((k) => at(t - k * 0.07));
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={R} fill="none" stroke={s > 0 ? C.heat : C.pot} strokeOpacity={0.3} strokeWidth={2} strokeDasharray="4 8" />
-      {trail.map(([tx, ty], k) => (
-        <circle key={k} cx={tx} cy={ty} r={9 * (1 - k / 7)} fill={s > 0 ? C.heat : C.pot} opacity={0.35 * (1 - k / 6)} />
-      ))}
-      <Arrow x1={x} y1={y} x2={x + (vx / vn) * 62} y2={y + (vy / vn) * 62} color="work" width={4.5} pulse={false} />
-      <Arrow x1={x} y1={y} x2={x + fx * 40} y2={y + fy * 40} color="force" width={4.5} pulse={false} />
-      <Charge x={x} y={y} r={14} s={s} />
-    </g>
-  );
-};
-
 const CX = 960;
 const CY = 470;
 const BY = 128; // pita medan atas
-const DY = 880; // magnet bawah
+const DY = 880; // dipol bawah
 
 export const Title: React.FC = () => {
   const {t, dur} = useScene();
@@ -139,13 +88,13 @@ export const Title: React.FC = () => {
   const rig = ramp(t, 0.0, 1.2);
   const wave = ramp(t, 3.2, 4.6, EASE_IN_OUT);
   const title = BRAND.title;
-  const HL = 'Bergerak';
+  const HL = title;
   const split = title.indexOf(HL);
 
   // magnet: bergoyang pelan → garis medan dihitung ulang tiap frame
   const rot = 7 * Math.sin(t * 0.8 + 0.4);
   const ra = (rot * Math.PI) / 180;
-  const half = 118;
+  const half = 170;
   const ps: Pole[] = [
     {x: CX + half * Math.cos(ra), y: DY + half * Math.sin(ra), q: 1},
     {x: CX - half * Math.cos(ra), y: DY - half * Math.sin(ra), q: -1},
@@ -175,7 +124,7 @@ export const Title: React.FC = () => {
               <rect x={0} y={40} width={1920} height={180} fill="url(#ti-band)" />
             </mask>
           </defs>
-          <Glow x={CX} y={CY} r={720} color="spr" opacity={0.2 * a} />
+          <Glow x={CX} y={CY} r={720} color="force" opacity={0.14 * a} />
           <Glow x={CX} y={CY} r={520} color="cyan" opacity={0.07 * a} />
           {/* butir medan melayang di latar */}
           {Array.from({length: 18}, (_, i) => {
@@ -186,50 +135,42 @@ export const Title: React.FC = () => {
             return <circle key={i} cx={x} cy={y} r={2 + rand(i * 2.1) * 2.5} fill={i % 3 === 0 ? C.cyan : C.spr} opacity={0.5 * cyc(ph) * side * a} />;
           })}
 
-          {/* pita medan ⊗ + muatan yang berputar */}
+          {/* kawat: elektron hanyut ke kiri, arus konvensional ke kanan */}
           <g opacity={rig}>
             <g mask="url(#ti-bmask)">
-              {Array.from({length: 2 * 22}, (_, k) => {
-                const col = k % 22;
-                const row = Math.floor(k / 22);
-                const x = 120 + col * 80 + (row ? 40 : 0);
-                const y = BY - 40 + row * 80;
-                const tw = 0.35 + 0.25 * Math.sin(t * 1.6 - col * 0.35 + row);
-                return (
-                  <g key={k} opacity={tw}>
-                    <circle cx={x} cy={y} r={11} fill="none" stroke={C.spr} strokeWidth={2} />
-                    <path d={`M${x - 6},${y - 6} L${x + 6},${y + 6} M${x + 6},${y - 6} L${x - 6},${y + 6}`} stroke={C.spr} strokeWidth={2} />
-                  </g>
-                );
+              <rect x={60} y={BY - 26} width={1800} height={52} rx={26} fill="#8a5a35" opacity={0.45} stroke="#e0a878" strokeOpacity={0.6} strokeWidth={2} />
+              {Array.from({length: 40}, (_, k) => {
+                const x = 60 + fr(k / 40 - t * 0.025) * 1800;
+                const y = BY + 12 * Math.sin(k * 2.3 + t * 1.5);
+                return <circle key={k} cx={x} cy={y} r={6.5} fill={C.pot} stroke="#cfe6ff" strokeWidth={1.5} />;
               })}
+              {Array.from({length: 22}, (_, k) => (
+                <circle key={`i${k}`} cx={100 + k * 82 + 2 * Math.sin(t * 6 + k)} cy={BY + (k % 2 ? 10 : -10)} r={5} fill={C.heat} opacity={0.4} />
+              ))}
             </g>
-            <Orbit cx={560} cy={BY} R={54} s={1} t={t} />
-            <Orbit cx={1360} cy={BY} R={54} s={-1} t={t + 0.6} />
-            <text x={1700} y={BY + 10} textAnchor="middle" fontFamily={FONT.serif} fontStyle="italic" fontSize={38} fill={C.spr} fontWeight={600}>
-              B
-            </text>
+            <Arrow x1={760} y1={BY + 56} x2={1160} y2={BY + 56} color="cyan" width={5} pulse={false} />
+            <text x={1190} y={BY + 66} fontFamily={FONT.serif} fontStyle="italic" fontSize={34} fill={C.cyan} fontWeight={600}>I</text>
           </g>
 
-          {/* magnet batang, garis medan hidup */}
+          {/* dipol listrik, garis medan hidup */}
           <g opacity={rig}>
             <g mask="url(#ti-mask)">
               {lines.map((pts, k) => (
                 <g key={k}>
-                  <path d={pathOf(pts)} fill="none" stroke={C.spr} strokeWidth={2.5} opacity={0.55} />
+                  <path d={pathOf(pts)} fill="none" stroke={C.force} strokeWidth={2.5} opacity={0.5} />
                   {[0, 0.5].map((o) => {
                     const ph = fr(t * 0.3 + o + k * 0.17);
                     const [x, y] = pointAlong(pts, ph);
-                    return <circle key={o} cx={x} cy={y} r={4} fill={C.spr} opacity={cyc(ph)} />;
+                    return <circle key={o} cx={x} cy={y} r={4} fill={C.force} opacity={cyc(ph)} />;
                   })}
                 </g>
               ))}
             </g>
-            <Glow x={ps[0].x} y={ps[0].y} r={90} color="heat" opacity={0.5} />
-            <Glow x={ps[1].x} y={ps[1].y} r={90} color="pot" opacity={0.5} />
-            <Magnet x={CX} y={DY} len={300} h={64} rot={rot} />
+            <Charge x={ps[0].x} y={ps[0].y} r={30} s={1} />
+            <Charge x={ps[1].x} y={ps[1].y} r={30} s={-1} />
           </g>
 
-          <Ripple x={CX} y={CY} p={(t - 0.8) / 2.2} r={760} color="spr" rings={2} width={2} />
+          <Ripple x={CX} y={CY} p={(t - 0.8) / 2.2} r={760} color="force" rings={2} width={2} />
           <Ripple x={CX} y={CY - 30} p={ramp(t, 3.3, 5.1, (x) => x)} r={520} color="cyan" rings={2} width={2} />
           <Twinkles x={CX} y={CY - 10} rx={620} ry={90} n={7} color="cyan" opacity={ramp(t, 2.2, 3.0)} seed={6} />
         </Stage>
@@ -242,7 +183,7 @@ export const Title: React.FC = () => {
               const k = i - split;
               // "Bergerak": gelombang arus merambat ke kanan
               const bob = hot ? 9 * Math.sin(t * 3.2 - k * 0.75) * wave + 3 * Math.sin(t * 1.3 - i * 0.4) * (1 - wave) * ramp(t, 1.8, 2.8) : 4 * Math.sin(t * 1.3 - i * 0.4) * ramp(t, 1.8, 2.8);
-              const col = hot ? interpolateColors(0.5 + 0.5 * Math.sin(t * 1.4 - k * 0.5), [0, 1], [C.cyan, '#cfa8ff']) : C.ink;
+              const col = hot ? interpolateColors(0.5 + 0.5 * Math.sin(t * 1.4 - k * 0.5), [0, 1], [C.cyan, C.force]) : C.ink;
               return (
                 <span
                   key={i}
@@ -256,7 +197,7 @@ export const Title: React.FC = () => {
                     color: col,
                     opacity: Math.min(1, p),
                     translate: `0px ${(1 - p) * 60 + bob}px`,
-                    textShadow: hot ? `0 0 ${36 + 14 * Math.sin(t * 2 + i * 0.4)}px ${col}99` : '0 0 40px rgba(170,200,255,0.22)',
+                    textShadow: '0 4px 24px rgba(0,0,0,0.5)',
                   }}
                 >
                   {ch}
@@ -287,7 +228,7 @@ export const Title: React.FC = () => {
             </div>
           </div>
           <div style={{fontFamily: FONT.mono, fontSize: 22, color: C.muted, marginTop: 40, opacity: ramp(t, 4.2, 5.2), letterSpacing: 3 + 2 * (1 - ramp(t, 4.2, 5.6))}}>
-            muatan yang <span style={{color: C.cyan}}>bergerak</span> → <span style={{color: C.spr}}>medan magnet</span>
+            <span style={{color: C.heat}}>muatan</span> → <span style={{color: C.force}}>medan</span> → <span style={{color: C.spr}}>potensial</span> → <span style={{color: C.cyan}}>arus</span> → <span style={{color: C.work}}>kimia</span>
           </div>
         </AbsoluteFill>
       </AbsoluteFill>
