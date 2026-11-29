@@ -7,8 +7,10 @@
 - Gaya seri **"Lab"** (malam biru tinta + kisi cetak biru, Space Grotesk/Inter/JetBrains Mono/Source Serif 4) dengan latar **ramai**: bintang/debu berkelip, gelembung naik, rumus besar transparan yang hanyut, cincin berputar.
 - **Kode warna**: muatan + = merah `C.heat`, − / elektron = biru `C.pot`, medan E = kuning `C.force`, potensial V = ungu `C.spr`, arus I = toska `C.cyan` (konvensional + → −), energi = jingga `C.kin`, hambatan/panas = merah muda `C.press`, ion = hijau `C.work`, kapasitansi/dielektrik = emas `C.gold`.
 - **Semua adegan harus terus bergerak**; setiap baris narasi punya perubahan visual yang menyertainya. Cek dengan `scripts/qa-still.py`.
+- **Layar penuh & menumpuk (permintaan pengguna, Nov 2026)**: video harus kaya ilustrasi, layar selalu terisi. Pengguna kecewa pada video kuantum yang kosong lalu gambar muncul sebentar hanya saat dibicarakan. Aturan: (1) satu ilustrasi utama yang besar dan hidup bertahan sepanjang adegan dan *berkembang* (bukan hilang–muncul); (2) panel kanan berisi papan catatan/kartu hitung yang *menumpuk* (baris lama tetap, diredupkan), tidak dikosongkan; (3) bila topik berganti di tengah adegan, ilustrasi lama bergeser/mengecil ke pojok sebagai sisipan, bukan lenyap ke layar kosong; (4) tambah detail sekunder (sisipan zoom, skala, label, partikel) supaya tidak ada area besar yang kosong; (5) jangan memakai `slot()` untuk menghilangkan ilustrasi utama sebelum adegan selesai.
 - **Claude tidak menjalankan workflow GitHub Actions.** Setelah merge ke `main`, minta pengguna menekan *Run workflow*.
 - **Batas naskah: ≤ 50.000 karakter narasi** (sisa kredit 10.953; turbo ≈ 0,2 kredit/karakter; cadangan ±8 % untuk baris ulang). `naskah/gen/gen.py` memberi peringatan bila lewat.
+- **Kerja bertahap**: kerjakan satu bagian (naskah atau adegan) sampai tuntas + QA, lalu berhenti dan tunggu pengguna bilang "lanjut" (kualitas bagian akhir menurun bila semua dikerjakan sekaligus).
 - Narasi: ElevenLabs (`eleven_v4_turbo`, suara klon dari secret). Selalu sediakan versi tanpa narasi.
 
 ## Aturan konten & tata letak

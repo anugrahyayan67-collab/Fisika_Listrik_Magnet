@@ -1,6 +1,8 @@
 import type React from 'react';
 import {Title} from './Title';
 import {Charge} from './Charge';
+import {Quantize} from './Quantize';
+import {Conductor} from './Conductor';
 import {Outro} from './Outro';
 import {Stub} from './Stub';
 
@@ -10,8 +12,8 @@ export const SCENES: Record<string, React.FC> = {
   title: Title,
   roadmap: Stub,
   charge: Charge,
-  quantize: Stub,
-  conductor: Stub,
+  quantize: Quantize,
+  conductor: Conductor,
   coulomb: Stub,
   superpose: Stub,
   ionforce: Stub,
