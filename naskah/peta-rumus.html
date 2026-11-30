@@ -1,0 +1,341 @@
+<title>Peta Rumus Listrik</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: kertas cetak biru malam. Peta (7 kolom = 7 bagian video) di atas, metode + rantai contoh + kartu catatan di bawah. */
+:root{
+  --bg:#070b18; --panel:#0d1530; --line:#1d2a52; --ink:#eef3ff; --muted:#93a3cc; --grid:rgba(120,150,255,.07);
+  --p1:#ff4f64; --p2:#ffd24a; --p3:#b77dff; --p4:#4fe3a0; --p5:#4fd6ff; --p6:#ffc94a; --p7:#ff6fae;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --math:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f4f6fc; --panel:#ffffff; --line:#d4dbef; --ink:#0f1730; --muted:#55628a; --grid:rgba(40,70,160,.07);
+  --p1:#d42a44; --p2:#b08400; --p3:#7a3fd6; --p4:#13945e; --p5:#0a86b4; --p6:#b27a00; --p7:#c8357a; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f4f6fc; --panel:#ffffff; --line:#d4dbef; --ink:#0f1730; --muted:#55628a; --grid:rgba(40,70,160,.07);
+  --p1:#d42a44; --p2:#b08400; --p3:#7a3fd6; --p4:#13945e; --p5:#0a86b4; --p6:#b27a00; --p7:#c8357a; color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-width:1500px;margin:0 auto;padding-block:28px 140px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--head);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.01em}
+h2{font-size:24px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{max-width:68ch;color:var(--muted);margin:8px 0 0}
+.m{font-family:var(--math);font-size:1.08em;white-space:nowrap}
+.m i{font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.1;margin:0 2px}
+.fr>span:first-child{border-bottom:1.3px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+sub,sup{font-size:.7em}
+/* legenda */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
+.legend b{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* peta */
+.mapbox{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.map{position:relative;display:grid;grid-template-columns:repeat(7,196px);column-gap:34px;padding:22px 26px 26px;width:max-content}
+.map svg{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.col{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.colhead{font-family:var(--head);font-weight:600;font-size:13px;line-height:1.25;padding-bottom:8px;border-bottom:2px solid var(--c);color:var(--c);min-height:40px;display:flex;align-items:flex-end}
+.node{appearance:none;text-align:left;font:inherit;color:var(--ink);background:var(--panel);border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--line));border-top:4px solid var(--c);border-radius:10px;padding:8px 10px 9px;cursor:pointer;transition:opacity .2s,border-color .2s,transform .2s}
+.node .nm{font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em;display:block;margin-bottom:3px}
+.node .m{font-size:15.5px}
+.node:hover{transform:translateY(-1px)}
+.node:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.map.sel .node{opacity:.28}
+.map.sel .node.on,.map.sel .node.nb{opacity:1}
+.map.sel .node.on{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.edge{fill:none;stroke:var(--muted);stroke-opacity:.35;stroke-width:1.4;transition:stroke-opacity .2s}
+.map.sel .edge{stroke-opacity:.06}
+.map.sel .edge.hot{stroke-opacity:1;stroke-width:2.4}
+.hint{font-size:13px;color:var(--muted);margin-top:10px}
+/* panel detail */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:2px solid var(--c,var(--line));box-shadow:0 -12px 40px rgba(0,0,0,.35);
+  padding:16px max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));max-height:52vh;overflow-y:auto}
+.sheet .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:18px 28px}
+.sheet h3{font-size:19px;display:flex;align-items:center;gap:10px}
+.sheet .big{font-family:var(--math);font-size:22px;margin:6px 0 4px;white-space:normal}
+.sheet ul{margin:6px 0 0;padding-left:18px}
+.sheet li{margin:3px 0}
+.sheet li a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);cursor:pointer}
+.sheet .x{margin-left:auto;appearance:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:760px){.sheet .in{grid-template-columns:minmax(0,1fr)}}
+/* metode */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step .n{font-family:var(--mono);color:var(--p6);font-size:13px}
+.step h3{font-size:16px;margin:4px 0 6px}
+.step p{margin:0;color:var(--muted);font-size:14px}
+/* rantai */
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.chain{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:16px 18px;min-width:0}
+.chain h3{font-size:16.5px}
+.chain .q{color:var(--muted);font-size:14px;margin:4px 0 12px}
+.lnk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 8px;align-items:start}
+.lnk .d{font-family:var(--mono);font-size:12px;color:var(--c);padding-top:3px}
+.lnk .t{font-size:14.5px;overflow-x:auto}
+.lnk .t .m{font-size:15.5px}
+.back{font-family:var(--mono);font-size:12px;color:var(--muted);margin:10px 0 6px;letter-spacing:.06em}
+.ans{margin-top:10px;font-weight:600}
+/* kartu catatan */
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px;margin-top:16px}
+.part{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px 16px;min-width:0}
+.part h3{font-size:16px;color:var(--c);margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.row .m{font-size:16px;overflow-x:auto;display:block}
+.row small{color:var(--muted);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fisika Umum · Bab 12–13 · ringkasan video Listrik</div>
+    <h1>Peta Rumus Listrik</h1>
+    <p class="lead">Semua rumus di video berasal dari satu akar: hukum Coulomb. Setiap panah artinya "rumus ini diturunkan dari, atau butuh, rumus itu". Ketuk satu kotak untuk melihat dari mana rumus itu datang dan ke mana ia membuka jalan.</p>
+    <div class="legend" id="legend"></div>
+  </header>
+
+  <section>
+    <div class="mapbox"><div class="map" id="map"><svg id="edges"></svg></div></div>
+    <p class="hint">Geser peta ke samping bila layar sempit. Ketuk kotak yang sama atau "Tutup" untuk kembali ke tampilan penuh.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Metode</div>
+    <h2>Peta mundur: cara mengerjakan soal mana pun</h2>
+    <p class="lead">Jangan mulai dari angka yang diketahui. Mulai dari yang ditanya, lalu berjalan mundur di peta sampai semua kotak terisi. Setelah itu baru hitung maju.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Ditanya apa?</h3><p>Cari kotak di peta yang memuat besaran itu. Itu rumus akhir.</p></div>
+      <div class="step"><div class="n">2</div><h3>Rumus itu butuh apa?</h3><p>Tandai besaran yang sudah diketahui dan yang masih "?".</p></div>
+      <div class="step"><div class="n">3</div><h3>Rantai mundur</h3><p>Untuk setiap "?", ikuti panah masuk ke rumus lain yang memuatnya. Ulangi sampai semua "?" bisa diisi dari soal.</p></div>
+      <div class="step"><div class="n">4</div><h3>Rapikan satuan</h3><p>cm² ke m², mA ke A, menit ke detik, kJ ke J. Lakukan sebelum menghitung.</p></div>
+      <div class="step"><div class="n">5</div><h3>Hitung maju</h3><p>Isi kotak dari ujung rantai sampai ke rumus akhir.</p></div>
+      <div class="step"><div class="n">6</div><h3>Masuk akal?</h3><p>Cek orde besarnya dan satuannya. Arus rumah sekitar ampere, kapasitor kecil sekitar pF sampai µF.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Contoh rantai dari video</div>
+    <h2>Empat soal, dibaca sebagai jalur di peta</h2>
+    <div class="chains" id="chains"></div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Untuk dicatat</div>
+    <h2>Kartu rumus per bagian</h2>
+    <div class="parts" id="parts"></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet" hidden></div>
+
+<script>
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const PARTS=[null,
+ ['Muatan & Coulomb','--p1'],['Medan & Gauss','--p2'],['Potensial & kapasitor','--p3'],
+ ['Molekul & larutan','--p4'],['Arus & hambatan','--p5'],['Rangkaian','--p6'],['Listrik & kimia','--p7']];
+
+// id, bagian, nama, rumus, arti, dipakai saat
+const N=[
+ ['coul',1,'Hukum Coulomb',`<i>F</i> = ${F('<i>k q</i>₁<i>q</i>₂','<i>r</i>²')}`,'Akar seluruh peta. Sejenis tolak, berlawanan tarik, gaya turun 1/r².','Ditanya gaya antara dua muatan titik atau dua ion.'],
+ ['q',1,'Kuantisasi muatan',`<i>q</i> = <i>n e</i>`,'Muatan selalu kelipatan bulat muatan elementer e = 1,602×10⁻¹⁹ C.','Ditanya jumlah elektron, atau muatan dari jumlah partikel.'],
+ ['k',1,'Konstanta Coulomb',`<i>k</i> = ${F('1','4π<i>ε</i>₀')}`,'k = 8,99×10⁹ N·m²/C², ε₀ = 8,85×10⁻¹² C²/(N·m²).','Saat rumus memakai ε₀ dan kamu perlu k, atau sebaliknya.'],
+ ['Edef',2,'Definisi medan',`<i>E</i> = ${F('<i>F</i>','<i>q</i>₀')}`,'Medan = gaya per satuan muatan uji. Satuan N/C = V/m.','Diketahui medan, ditanya gaya pada muatan (F = qE), atau sebaliknya.'],
+ ['Ept',2,'Medan muatan titik',`<i>E</i> = ${F('<i>k q</i>','<i>r</i>²')}`,'Arah keluar dari +, masuk ke −. Beberapa muatan: jumlahkan sebagai vektor.','Ditanya medan di suatu titik akibat muatan titik.'],
+ ['flux',2,'Fluks listrik',`Φ<sub><i>E</i></sub> = <i>E A</i> cos <i>θ</i>`,'Banyaknya garis medan yang menembus luas A; θ diukur dari normal bidang.','Ditanya fluks melalui bidang datar.'],
+ ['gauss',2,'Hukum Gauss',`Φ<sub><i>E</i></sub> = ${F('<i>Q</i><sub>dalam</sub>','<i>ε</i>₀')}`,'Fluks total lewat permukaan tertutup hanya bergantung pada muatan di dalamnya.','Distribusi muatan simetris: bola, kawat panjang, pelat.'],
+ ['Epl',2,'Medan antar pelat',`<i>E</i> = ${F('<i>σ</i>','<i>ε</i>₀')}`,'σ = Q/A. Medan seragam di antara dua pelat bermuatan berlawanan.','Kapasitor pelat sejajar, medan di antara pelat.'],
+ ['econd',2,'Konduktor setimbang',`<i>E</i><sub>dalam</sub> = 0`,'Muatan berkumpul di permukaan; seluruh konduktor sepotensial.','Pertanyaan konsep: sangkar Faraday, muatan di bola logam.'],
+ ['U',3,'Energi potensial dua muatan',`<i>U</i> = ${F('<i>k q</i>₁<i>q</i>₂','<i>r</i>')}`,'Usaha membawa muatan dari jauh tak hingga ke jarak r. Tanda ikut muatan.','Ditanya energi ikat pasangan ion, atau energi untuk mendekatkan muatan.'],
+ ['V',3,'Potensial',`<i>V</i> = ${F('<i>U</i>','<i>q</i>₀')} = ${F('<i>k q</i>','<i>r</i>')}`,'Energi per satuan muatan. Besaran skalar, jadi cukup dijumlahkan biasa.','Ditanya potensial di suatu titik.'],
+ ['W',3,'Usaha listrik & eV',`<i>W</i> = <i>q</i> Δ<i>V</i>`,'1 eV = energi satu elektron melewati 1 V = 1,602×10⁻¹⁹ J.','Ditanya energi yang didapat muatan setelah dipercepat beda potensial.'],
+ ['EV',3,'Medan dari potensial',`<i>E</i> = ${F('Δ<i>V</i>','<i>d</i>')}`,'Untuk medan seragam. Bentuk umumnya E = −dV/dx: medan menunjuk ke potensial turun.','Diketahui tegangan dan jarak pelat, ditanya medan.'],
+ ['Cdef',3,'Definisi kapasitansi',`<i>C</i> = ${F('<i>Q</i>','<i>V</i>')}`,'Muatan yang disimpan per volt. Satuan farad.','Ditanya muatan yang tersimpan pada tegangan tertentu.'],
+ ['Cpl',3,'Kapasitor pelat sejajar',`<i>C</i> = ${F('<i>κ ε</i>₀<i>A</i>','<i>d</i>')}`,'Makin luas pelat, makin dekat, makin besar κ dielektrik, makin besar C.','Diketahui ukuran pelat, ditanya C.'],
+ ['UC',3,'Energi kapasitor',`<i>U</i> = ½<i>CV</i>² = ${F('<i>Q</i>²','2<i>C</i>')}`,'Energi tersimpan dalam medan di antara pelat.','Ditanya energi yang dilepas (misalnya defibrilator).'],
+ ['Cnet',3,'Susunan kapasitor',`paralel: <i>C</i> = Σ<i>C<sub>i</sub></i> · seri: ${F('1','<i>C</i>')} = Σ${F('1','<i>C<sub>i</sub></i>')}`,'Paralel: V sama. Seri: Q sama. Kebalikan dari resistor.','Rangkaian beberapa kapasitor.'],
+ ['diel',4,'Gaya dalam pelarut',`<i>F</i><sub>larutan</sub> = ${F('<i>F</i>','<i>ε</i><sub>r</sub>')}`,'Air ε_r = 78,5 melemahkan tarikan ion ±80 kali, sehingga garam larut.','Mengapa garam larut dalam air dan tidak dalam minyak.'],
+ ['dip',4,'Momen dipol',`<i>p</i> = <i>δ e d</i>`,'δ = muatan parsial, d = panjang ikatan. Satuan debye, 1 D = 3,336×10⁻³⁰ C·m.','Diketahui p dan panjang ikatan, ditanya muatan parsial (HCl δ ≈ 0,18).'],
+ ['latt',4,'Energi kisi',`<i>U</i> = −${F('<i>M k z</i>₊<i>z</i>₋<i>e</i>²','<i>r</i>₀')}(1 − ${F('1','<i>n</i>')})`,'Coulomb dijumlah ke semua ion (konstanta Madelung M, NaCl 1,748), dikoreksi tolakan Born.','Ditanya energi kisi kristal ion.'],
+ ['iondip',4,'Interaksi ion–dipol',`<i>U</i> = −${F('<i>k z e p</i>','<i>r</i>²')}`,'Turun 1/r², lebih cepat dari ion–ion. Dasar hidrasi ion.','Membandingkan kekuatan gaya antarmolekul.'],
+ ['debye',4,'Panjang Debye',`<i>λ</i><sub>D</sub> = ${F('0,304','√<i>I</i>')} nm`,'Untuk air 25 °C. Kekuatan ion I = ½Σ c<sub>i</sub>z<sub>i</sub>². Makin pekat, awan ion makin tipis.','Ditanya seberapa jauh muatan ion "terasa" di larutan.'],
+ ['gam',4,'Debye–Hückel',`log <i>γ</i> = −0,509 <i>z</i>²√<i>I</i>`,'Koefisien aktivitas γ < 1: ion terselubung awan lawan muatannya. Aktivitas a = γc.','Ditanya aktivitas, atau kelarutan yang naik karena garam lain.'],
+ ['Idef',5,'Definisi arus',`<i>I</i> = ${F('Δ<i>Q</i>','Δ<i>t</i>')}`,'1 A = 1 C/s ≈ 6,24×10¹⁸ elektron per detik. Arah konvensional + ke −.','Ditanya muatan total dari arus dan waktu (Q = It).'],
+ ['drift',5,'Kecepatan hanyut',`<i>I</i> = <i>n e A v</i><sub>d</sub>`,'n = elektron bebas per m³. v_d sangat kecil (≈10⁻⁴ m/s) walau lampu menyala seketika.','Ditanya kecepatan elektron di kawat.'],
+ ['ohm',5,'Hukum Ohm',`<i>V</i> = <i>I R</i>`,'Berlaku untuk penghantar ohmik pada suhu tetap.','Dua dari V, I, R diketahui.'],
+ ['res',5,'Hambatan kawat',`<i>R</i> = ${F('<i>ρ L</i>','<i>A</i>')}`,'ρ = hambat jenis bahan. Kawat panjang dan tipis berhambatan besar.','Diketahui bahan dan ukuran kawat, ditanya R.'],
+ ['rhoT',5,'Hambatan dan suhu',`<i>ρ</i> = <i>ρ</i>₀[1 + <i>α</i>(<i>T</i> − <i>T</i>₀)]`,'Logam: ρ naik dengan suhu. Dasar termometer platina.','Ditanya suhu dari hambatan, atau hambatan pada suhu lain.'],
+ ['micro',5,'Model Drude',`<i>ρ</i> = ${F('<i>m</i>','<i>n e</i>²<i>τ</i>')}`,'τ = waktu rata-rata antartumbukan elektron (Cu ≈ 2,5×10⁻¹⁴ s).','Menjelaskan asal hambatan dari tumbukan elektron.'],
+ ['pow',5,'Daya listrik',`<i>P</i> = <i>IV</i> = <i>I</i>²<i>R</i> = ${F('<i>V</i>²','<i>R</i>')}`,'Energi per detik. Transmisi tegangan tinggi membuat I kecil, sehingga rugi I²R kecil.','Ditanya daya alat, arus lampu, rugi kabel.'],
+ ['emf',6,'GGL & hambatan dalam',`<i>V</i> = <i>ε</i> − <i>I r</i>`,'Tegangan jepit turun saat arus besar. I = ε/(R + r).','Baterai dengan hambatan dalam, arus hubung singkat ε/r.'],
+ ['Rnet',6,'Susunan resistor',`seri: <i>R</i> = Σ<i>R<sub>i</sub></i> · paralel: ${F('1','<i>R</i>')} = Σ${F('1','<i>R<sub>i</sub></i>')}`,'Seri: I sama. Paralel: V sama.','Mencari hambatan pengganti.'],
+ ['kirch',6,'Hukum Kirchhoff',`Σ<i>I</i> = 0 · ΣΔ<i>V</i> = 0`,'Titik cabang: muatan kekal. Satu putaran tertutup: energi kekal.','Rangkaian dengan beberapa sumber yang tidak bisa disederhanakan seri–paralel.'],
+ ['wheat',6,'Jembatan Wheatstone',`${F('<i>R</i>₁','<i>R</i>₂')} = ${F('<i>R</i>₃','<i>R</i>₄')}`,'Saat galvanometer nol, tidak ada arus di tengah.','Mengukur hambatan yang tak diketahui.'],
+ ['rc',6,'Rangkaian RC',`<i>τ</i> = <i>RC</i> · <i>V</i> = <i>V</i>₀(1 − <i>e</i><sup>−<i>t</i>/<i>τ</i></sup>)`,'Pada t = τ kapasitor terisi 63 %. Pengosongan: V = V₀e<sup>−t/τ</sup>.','Ditanya tegangan kapasitor setelah waktu tertentu.'],
+ ['kond',7,'Konduktivitas larutan',`<i>κ</i> = ${F('1','<i>ρ</i>')} · <i>Λ</i><sub>m</sub> = ${F('<i>κ</i>','<i>c</i>')}`,'κ = G × konstanta sel (L/A). Λ_m = konduktivitas molar.','Diketahui hambatan sel, ditanya konduktivitas.'],
+ ['ostw',7,'Derajat ionisasi',`<i>α</i> = ${F('<i>Λ</i><sub>m</sub>','<i>Λ</i>°<sub>m</sub>')} · <i>K</i><sub>a</sub> = ${F('<i>cα</i>²','1 − <i>α</i>')}`,'Elektrolit lemah: makin encer makin terionisasi (Ostwald).','Ditanya Ka asam lemah dari data konduktivitas.'],
+ ['far',7,'Hukum Faraday',`<i>n</i> = ${F('<i>Q</i>','<i>z F</i>')} · <i>m</i> = <i>n M</i>`,'F = N_A·e = 96 485 C/mol. z = elektron per ion.','Ditanya massa logam yang mengendap saat elektrolisis.'],
+ ['dG',7,'Energi bebas sel',`Δ<i>G</i> = −<i>z F E</i>`,'E > 0 berarti ΔG < 0: sel galvani berjalan spontan.','Ditanya ΔG dari potensial sel (Daniell ≈ −212 kJ/mol).'],
+ ['nernst',7,'Persamaan Nernst',`<i>E</i> = <i>E</i>° − ${F('<i>RT</i>','<i>zF</i>')} ln <i>Q</i>`,'Q memakai aktivitas. Juga potensial membran saraf (K⁺ ≈ −89 mV).','Konsentrasi bukan 1 M, ditanya potensial sel.'],
+ ['diode',7,'Persamaan dioda',`<i>I</i> = <i>I</i>₀(<i>e</i><sup><i>V</i>/<i>V</i><sub>T</sub></sup> − 1)`,'V_T = kT/e ≈ 25,7 mV. Arus naik 10× setiap 59 mV.','Ditanya arus dioda pada tegangan maju tertentu.'],
+ ['gap',7,'Celah pita & cahaya',`<i>E</i><sub>g</sub> = ${F('<i>hc</i>','<i>λ</i>')}`,'hc = 1240 eV·nm. Celah lebar, cahaya LED lebih biru.','Ditanya warna LED dari celah pita, atau sebaliknya.'],
+ ['tafel',7,'Persamaan Tafel',`<i>η</i> = <i>b</i> log ${F('<i>i</i>','<i>i</i>₀')}`,'Overpotensial: tegangan tambahan di atas potensial setimbang agar arus mengalir.','Ditanya tegangan sel elektrolisis nyata dan efisiensinya.'],
+];
+
+// dari, ke, hubungan
+const E=[
+ ['k','coul','k adalah konstanta di hukum Coulomb'],
+ ['coul','Edef','bagi gaya dengan muatan uji q₀'],
+ ['Edef','Ept','masukkan F Coulomb ke E = F/q₀'],
+ ['Ept','gauss','fluks bola: E·4πr² = q/ε₀'],
+ ['flux','gauss','fluks dihitung lewat permukaan tertutup'],
+ ['gauss','Epl','permukaan kotak menembus pelat'],
+ ['gauss','econd','di dalam logam tidak ada muatan bersih'],
+ ['coul','U','usaha melawan gaya Coulomb dari ∞ ke r'],
+ ['U','V','bagi energi dengan q₀'],
+ ['Ept','V','V adalah integral E terhadap jarak'],
+ ['V','W','kalikan beda potensial dengan muatan'],
+ ['V','EV','medan seragam: beda potensial per jarak'],
+ ['Epl','Cpl','V = E d dan Q = σA'],
+ ['Cdef','Cpl','definisi C diterapkan ke pelat sejajar'],
+ ['Cdef','UC','muatan diisi sedikit demi sedikit'],
+ ['W','UC','usaha mengisi = energi tersimpan'],
+ ['Cdef','Cnet','paralel: V sama; seri: Q sama'],
+ ['Cpl','diel','κ dielektrik = ε_r pelarut'],
+ ['coul','diel','gaya Coulomb dibagi ε_r'],
+ ['coul','latt','Coulomb dijumlah ke semua ion'],
+ ['U','latt','energi pasangan ion, dikali Madelung'],
+ ['q','dip','muatan parsial δe'],
+ ['dip','iondip','ion bertemu dua ujung dipol'],
+ ['coul','iondip','Coulomb ke ujung + dan − dipol'],
+ ['diel','debye','ε_r air masuk ke angka 0,304'],
+ ['debye','gam','awan ion menurunkan aktivitas'],
+ ['q','Idef','muatan yang lewat per detik'],
+ ['Idef','drift','hitung muatan yang lewat penampang'],
+ ['Edef','micro','elektron dipercepat eE di antara tumbukan'],
+ ['drift','micro','v_d = eEτ/m'],
+ ['micro','res','ρ berasal dari tumbukan elektron'],
+ ['rhoT','res','ρ pada suhu kerja'],
+ ['res','ohm','R masuk V = IR'],
+ ['EV','ohm','V = E·L di sepanjang kawat'],
+ ['ohm','pow','ganti V atau I dengan IR'],
+ ['W','pow','P = W/t = qV/t = IV'],
+ ['ohm','emf','hambatan dalam r ikut dilewati arus'],
+ ['ohm','Rnet','seri: I sama; paralel: V sama'],
+ ['Idef','kirch','muatan kekal: masuk = keluar'],
+ ['V','kirch','satu putaran kembali ke potensial awal'],
+ ['kirch','wheat','ΣΔV = 0 saat galvanometer nol'],
+ ['kirch','rc','ε = IR + q/C'],
+ ['Cdef','rc','tegangan kapasitor q/C'],
+ ['res','kond','κ kebalikan ρ'],
+ ['kond','ostw','Λ_m dibanding Λ°_m'],
+ ['Idef','far','Q = I t'],
+ ['q','far','F = N_A · e'],
+ ['W','dG','usaha listrik per mol: zF·E'],
+ ['far','dG','zF = muatan per mol reaksi'],
+ ['dG','nernst','ΔG = ΔG° + RT ln Q'],
+ ['gam','nernst','Q memakai aktivitas a = γc'],
+ ['W','diode','energi eV dibanding kT'],
+ ['W','gap','energi foton dalam eV'],
+ ['nernst','tafel','selisih dari potensial setimbang = η'],
+];
+
+const byId=Object.fromEntries(N.map(n=>[n[0],n]));
+const col=p=>`var(${PARTS[p][1]})`;
+
+// legenda + peta
+document.getElementById('legend').innerHTML=PARTS.slice(1).map((p,i)=>`<span><b style="background:var(${p[1]})"></b>${i+1} · ${p[0]}</span>`).join('');
+const map=document.getElementById('map');
+for(let p=1;p<=7;p++){
+  const c=document.createElement('div');c.className='col';c.style.setProperty('--c',col(p));
+  c.innerHTML=`<div class="colhead">${p} · ${PARTS[p][0]}</div>`+
+    N.filter(n=>n[1]===p).map(n=>`<button class="node" id="n-${n[0]}" data-id="${n[0]}" type="button"><span class="nm">${n[2]}</span><span class="m">${n[3]}</span></button>`).join('');
+  map.appendChild(c);
+}
+const svg=document.getElementById('edges');
+function draw(){
+  const mb=map.getBoundingClientRect();
+  svg.setAttribute('width',map.scrollWidth);svg.setAttribute('height',map.scrollHeight);
+  svg.innerHTML=E.map(([a,b],i)=>{
+    const A=document.getElementById('n-'+a).getBoundingClientRect(),B=document.getElementById('n-'+b).getBoundingClientRect();
+    const pa=byId[a][1],pb=byId[b][1];
+    let x1,y1=A.top+A.height/2-mb.top,x2,y2=B.top+B.height/2-mb.top,d;
+    if(pa===pb){ // kolom sama: busur di sisi kanan
+      x1=A.right-mb.left;x2=B.right-mb.left;const bend=26+Math.min(30,Math.abs(y2-y1)/8);
+      d=`M${x1},${y1} C${x1+bend},${y1} ${x2+bend},${y2} ${x2},${y2}`;
+    }else if(pb>pa){
+      x1=A.right-mb.left;x2=B.left-mb.left;const dx=Math.max(30,(x2-x1)*.45);
+      d=`M${x1},${y1} C${x1+dx},${y1} ${x2-dx},${y2} ${x2},${y2}`;
+    }else{
+      x1=A.left-mb.left;x2=B.right-mb.left;const dx=Math.max(30,(x1-x2)*.45);
+      d=`M${x1},${y1} C${x1-dx},${y1} ${x2+dx},${y2} ${x2},${y2}`;
+    }
+    return `<path class="edge" id="e-${i}" d="${d}" marker-end="url(#ar)"/>`;
+  }).join('')+`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker></defs>`;
+  if(sel)select(sel,true);
+}
+let sel=null;
+const sheet=document.getElementById('sheet');
+function select(id,keep){
+  if(!keep&&sel===id){clear();return}
+  sel=id;map.classList.add('sel');
+  document.querySelectorAll('.node').forEach(el=>el.classList.remove('on','nb'));
+  document.querySelectorAll('.edge').forEach(el=>el.classList.remove('hot'));
+  document.getElementById('n-'+id).classList.add('on');
+  const ins=[],outs=[];
+  E.forEach(([a,b,h],i)=>{
+    if(a===id||b===id){document.getElementById('e-'+i).classList.add('hot');document.getElementById('n-'+(a===id?b:a)).classList.add('nb')}
+    if(b===id)ins.push([a,h]);if(a===id)outs.push([b,h]);
+  });
+  const n=byId[id];
+  sheet.style.setProperty('--c',col(n[1]));
+  const li=arr=>arr.length?arr.map(([o,h])=>`<li><a data-go="${o}">${byId[o][2]}</a>: ${h}</li>`).join(''):'<li>Titik awal: tidak diturunkan dari rumus lain di video.</li>';
+  sheet.innerHTML=`<div class="in">
+    <div><div class="tag">Bagian ${n[1]} · ${PARTS[n[1]][0]}</div><h3>${n[2]}<button class="x" type="button" id="close">Tutup</button></h3>
+      <div class="big m">${n[3]}</div><div>${n[4]}</div><div style="margin-top:6px;color:var(--muted)"><b style="color:var(--ink)">Dipakai saat:</b> ${n[5]}</div></div>
+    <div><div class="tag">Datang dari</div><ul>${li(ins)}</ul></div>
+    <div><div class="tag">Membuka jalan ke</div><ul>${outs.length?li(outs):'<li>Ujung cabang: dipakai langsung untuk menjawab soal.</li>'}</ul></div>
+  </div>`;
+  sheet.hidden=false;
+  document.getElementById('close').onclick=clear;
+  sheet.querySelectorAll('[data-go]').forEach(a=>a.onclick=()=>{select(a.dataset.go);document.getElementById('n-'+a.dataset.go).scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
+}
+function clear(){sel=null;map.classList.remove('sel');sheet.hidden=true;document.querySelectorAll('.node').forEach(el=>el.classList.remove('on','nb'));document.querySelectorAll('.edge').forEach(el=>el.classList.remove('hot'))}
+map.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)select(b.dataset.id)});
+window.addEventListener('resize',draw);
+document.fonts.ready.then(draw);draw();
+
+// rantai contoh
+const CH=[
+ ['--p7','Berapa gram tembaga mengendap?','Elektrolisis CuSO₄, arus 2 A selama 30 menit.',
+  [['?',`<span class="m"><i>m</i> = <i>n M</i></span> butuh n`],['?',`<span class="m"><i>n</i> = <i>Q</i>/(<i>zF</i>)</span> butuh Q (z = 2 untuk Cu²⁺)`],['?',`<span class="m"><i>Q</i> = <i>I t</i></span> dari definisi arus, semua diketahui`]],
+  [['1',`satuan: 30 menit = 1800 s`],['2',`<span class="m"><i>Q</i> = 2 × 1800 = 3600 C</span>`],['3',`<span class="m"><i>n</i> = 3600 / (2 × 96 485) = 0,0187 mol</span>`],['4',`<span class="m"><i>m</i> = 0,0187 × 63,55 = 1,19 g</span>`]],
+  'Faraday ← definisi arus ← kuantisasi muatan'],
+ ['--p5','Berapa lama elektron menempuh kawat 1 m?','Kawat tembaga 1 mm², arus 1 A, n = 8,47×10²⁸ m⁻³.',
+  [['?',`<span class="m"><i>t</i> = <i>L</i>/<i>v</i><sub>d</sub></span> butuh v_d`],['?',`<span class="m"><i>v</i><sub>d</sub> = <i>I</i>/(<i>n e A</i>)</span> semua diketahui`]],
+  [['1',`satuan: 1 mm² = 1×10⁻⁶ m²`],['2',`<span class="m"><i>v</i><sub>d</sub> = 1 / (8,47×10²⁸ × 1,602×10⁻¹⁹ × 10⁻⁶) = 7,4×10⁻⁵ m/s</span>`],['3',`<span class="m"><i>t</i> = 1 / 7,4×10⁻⁵ ≈ 13 600 s ≈ 3,8 jam</span>`]],
+  'kecepatan hanyut ← definisi arus'],
+ ['--p3','Berapa muatan pada kapasitor?','Pelat 100 cm², jarak 1 mm, udara, dipasang 12 V.',
+  [['?',`<span class="m"><i>Q</i> = <i>C V</i></span> butuh C`],['?',`<span class="m"><i>C</i> = <i>ε</i>₀<i>A</i>/<i>d</i></span> semua diketahui`]],
+  [['1',`satuan: 100 cm² = 0,01 m²; 1 mm = 0,001 m`],['2',`<span class="m"><i>C</i> = 8,85×10⁻¹² × 0,01 / 0,001 = 88,5 pF</span>`],['3',`<span class="m"><i>Q</i> = 88,5 pF × 12 V = 1,06 nC</span>`]],
+  'definisi C ← pelat sejajar ← Gauss ← Coulomb'],
+ ['--p6','Tegangan kapasitor setelah 2 detik?','R dan C dengan τ = 1 s, diisi dari sumber 12 V.',
+  [['?',`<span class="m"><i>V</i> = <i>V</i>₀(1 − <i>e</i><sup>−<i>t</i>/<i>τ</i></sup>)</span> butuh τ`],['?',`<span class="m"><i>τ</i> = <i>RC</i></span> sudah diberikan: 1 s`]],
+  [['1',`<span class="m"><i>t</i>/<i>τ</i> = 2</span>`],['2',`<span class="m"><i>V</i> = 12 × (1 − <i>e</i>⁻²) = 12 × 0,865 = 10,4 V</span>`],['3',`cek: lebih dari 63 % (sudah lewat satu τ), kurang dari 12 V`]],
+  'RC ← Kirchhoff + definisi C'],
+];
+document.getElementById('chains').innerHTML=CH.map(([c,t,q,back,fwd,path])=>`<div class="chain" style="--c:var(${c})"><h3>${t}</h3><div class="q">${q}</div>
+  <div class="back">MUNDUR</div><div class="lnk">${back.map(([d,x])=>`<div class="d">${d}</div><div class="t">${x}</div>`).join('')}</div>
+  <div class="back">MAJU</div><div class="lnk">${fwd.map(([d,x])=>`<div class="d">${d}</div><div class="t">${x}</div>`).join('')}</div>
+  <div class="back">JALUR DI PETA: ${path}</div></div>`).join('');
+
+// kartu catatan
+document.getElementById('parts').innerHTML=PARTS.slice(1).map((p,i)=>`<div class="part" style="--c:var(${p[1]})"><h3>${i+1} · ${p[0]}</h3>`+
+  N.filter(n=>n[1]===i+1).map(n=>`<div class="row"><small>${n[2]}</small><span class="m">${n[3]}</span><small>${n[4]}</small></div>`).join('')+`</div>`).join('');
+</script>
