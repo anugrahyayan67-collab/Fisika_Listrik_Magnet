@@ -1,0 +1,299 @@
+<title>Peta Rumus per Target</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kartu = satu besaran yang ditanya. Atas: pilih "yang diketahui"; kartu menandai rumus jadi yang bisa langsung dipakai. */
+:root{
+  --bg:#070b18; --panel:#0d1530; --panel2:#111c3d; --line:#22305c; --ink:#eef3ff; --muted:#93a3cc; --ok:#4fe3a0; --okbg:rgba(79,227,160,.13);
+  --p1:#ff4f64; --p2:#ffd24a; --p3:#b77dff; --p4:#4fe3a0; --p5:#4fd6ff; --p6:#ffc94a; --p7:#ff6fae;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --math:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#f4f6fc; --panel:#ffffff; --panel2:#f3f6fd; --line:#d4dbef; --ink:#0f1730; --muted:#55628a; --ok:#0d8a55; --okbg:rgba(13,138,85,.10);
+  --p1:#d42a44; --p2:#a07800; --p3:#7a3fd6; --p4:#13945e; --p5:#0a86b4; --p6:#a87000; --p7:#c8357a; color-scheme:light}}
+:root[data-theme="light"]{
+  --bg:#f4f6fc; --panel:#ffffff; --panel2:#f3f6fd; --line:#d4dbef; --ink:#0f1730; --muted:#55628a; --ok:#0d8a55; --okbg:rgba(13,138,85,.10);
+  --p1:#d42a44; --p2:#a07800; --p3:#7a3fd6; --p4:#13945e; --p5:#0a86b4; --p6:#a87000; --p7:#c8357a; color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1400px;margin:0 auto;padding-block:26px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,38px)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lead{color:var(--muted);max-width:72ch;margin:6px 0 0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:14px;color:var(--muted)}
+.how b{color:var(--ink);font-family:var(--mono);margin-right:6px}
+.m{font-family:var(--math);white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;margin:0 2px}
+.fr>span:first-child{border-bottom:1.2px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+sub,sup{font-size:.7em}
+/* filter */
+.known{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.known .lbl{font-size:13px;color:var(--muted);margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;font:inherit;font-family:var(--math);font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.chip:focus-visible,.jump a:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.reset{appearance:none;font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:7px;padding:2px 9px;cursor:pointer}
+.jump{display:flex;flex-wrap:wrap;gap:6px}
+.jump a{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:7px;padding:3px 9px;background:var(--panel)}
+/* kartu peta */
+.grid{columns:440px 3;column-gap:16px}
+.card{break-inside:avoid;display:inline-block;width:100%;box-sizing:border-box;margin:0 0 16px;background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:14px 16px 12px;scroll-margin-top:150px}
+.card h2{font-size:19px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card h2 .sym{font-family:var(--math);font-style:italic;color:var(--c);font-size:24px}
+.card .badge{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:1px 8px}
+.card .badge[hidden]{display:none}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+/* pohon */
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{margin-left:12px;padding-left:16px;border-left:1.5px solid var(--line)}
+.tree li{position:relative;padding:3px 0}
+.tree ul>li::before{content:"";position:absolute;left:-16px;top:16px;width:12px;border-top:1.5px solid var(--line)}
+.opt{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:var(--panel2);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:8px;padding:4px 10px}
+.opt .m{font-size:16.5px}
+.opt small{color:var(--muted);font-size:12.5px}
+.need{font-size:12.5px;color:var(--muted);margin-top:2px}
+.need .v{font-family:var(--math);font-style:italic;color:var(--c);font-size:14.5px}
+.alt{display:inline-flex;align-items:center;gap:8px;padding:2px 0}
+.alt .m{font-size:15.5px}
+.alt small{color:var(--muted);font-size:12px}
+/* rumus jadi */
+.jadi{display:flex;flex-direction:column;gap:5px}
+.j{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border:1px dashed var(--line);border-radius:8px;padding:5px 10px;overflow-x:auto}
+.j .m{font-size:17px}
+.j .k{font-size:12px;color:var(--muted);white-space:nowrap;font-family:var(--math)}
+.j.ok{border:1.5px solid var(--ok);background:var(--okbg)}
+.j.ok .k{color:var(--ok)}
+.j.ok .k::before{content:"✓ ";font-family:var(--body)}
+.filtering .j:not(.ok){opacity:.45}
+@media (max-width:520px){.grid{columns:1}}
+@media print{
+  @page{size:A4 landscape;margin:8mm}
+  .known,.jump,.how{display:none}
+  header .lead{display:none} h1{font-size:22px}
+  .grid{display:block;columns:3;column-gap:8px}
+  .card{display:block;margin:0 0 8px;break-inside:avoid;page-break-inside:avoid;padding:10px 12px;font-size:12px}
+  .opt .m,.alt .m{font-size:13.5px}.j .m{font-size:14px}.card h2{font-size:16px}
+  body{background:#fff}
+  .card{border-color:#ccd}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Fisika Umum · Bab 12–13 · Listrik</div>
+    <h1>Peta Rumus per Target</h1>
+    <p class="lead">Satu kartu untuk setiap besaran yang biasa ditanya. Rumus yang sama sengaja muncul di beberapa kartu, supaya setiap kartu bisa dibaca sendiri tanpa melompat ke tempat lain.</p>
+  </header>
+  <div class="how">
+    <div><b>1</b>Cari kartu besaran yang <b style="margin:0">ditanya</b>.</div>
+    <div><b>2</b>Lihat cabang: tiap rumus menulis apa yang ia butuhkan, dan besaran yang belum ada punya cabang lagi.</div>
+    <div><b>3</b>Ketuk besaran yang <b style="margin:0">diketahui</b> di bar atas. Rumus jadi yang semua bahannya ada akan menyala hijau.</div>
+    <div><b>4</b>Tulis rumus jadi itu, masukkan angka. Satuan SI dulu.</div>
+  </div>
+
+  <div class="known">
+    <div class="lbl">Yang diketahui di soal: <button class="reset" type="button" id="reset">Kosongkan</button></div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <nav class="jump" id="jump" aria-label="Lompat ke kartu"></nav>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script>
+const F=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const i=s=>`<i>${s}</i>`;
+
+// besaran yang bisa diketahui: kunci → label
+const KN=[
+ ['q',`q (muatan uji)`],['Q','Q'],['n','n (jumlah e)'],['r','r'],['er','ε<sub>r</sub>'],['F','F'],['E','E'],['V','V'],['d','d'],['A','A'],['L','L'],
+ ['C','C'],['k','κ'],['U','U / W'],['I','I'],['t','t'],['R','R'],['rho','ρ'],['rho0','ρ₀, α, T'],['P','P'],['emf','ε (ggl)'],['rin','r (dalam)'],
+ ['ne','n (per m³)'],['vd','v<sub>d</sub>'],['tc','τ tumbukan'],['tau','τ = RC'],['V0','V₀'],['Phi','Φ'],
+ ['m','m'],['M','M (molar)'],['z','z'],['nmol','n (mol)'],['E0','E°'],['T','T'],['Qr','Q reaksi'],['K','K'],
+ ['c','c'],['Lam','Λ°<sub>m</sub>'],['Ksp','K<sub>sp</sub>'],['gam','γ'],['Eg','E<sub>g</sub>'],['lam','λ (cahaya)'],
+];
+
+/* Kartu: id, warna, simbol, nama, cabang (opt: f rumus, s keterangan, need: [[besaran, [alternatif...]]]), jadi: [[rumus, [kunci diketahui]]] */
+const MAPS=[
+{id:'F',c:'--p1',sym:'F',name:'Gaya listrik',
+ opt:[
+  {f:`F = ${F('k q₁q₂','r²')}`,s:'dua muatan titik',need:[['q',[`q = n e`,`q = C V`]],['r',[`dari gambar / Pythagoras`]]]},
+  {f:`F = q E`,s:'muatan di dalam medan',need:[['E',[`E = ${F('V','d')} (pelat)`,`E = ${F('kQ','r²')} (muatan titik)`,`E = ${F('σ','ε₀')} = ${F('Q','ε₀A')}`]]]},
+  {f:`F = ${F('k q₁q₂','ε<sub>r</sub> r²')}`,s:'di dalam pelarut',need:[]},
+ ],
+ jadi:[[`F = ${F('k q₁q₂','r²')}`,['q','r']],[`F = ${F('k (n₁e)(n₂e)','r²')}`,['n','r']],[`F = qE`,['q','E']],[`F = ${F('qV','d')}`,['q','V','d']],[`F = ${F('qQ','ε₀A')}`,['q','Q','A']],[`F = ${F('k q₁q₂','ε<sub>r</sub> r²')}`,['q','r','er']]]},
+
+{id:'E',c:'--p2',sym:'E',name:'Medan listrik',
+ opt:[
+  {f:`E = ${F('F','q')}`,s:'definisi',need:[]},
+  {f:`E = ${F('k q','r²')}`,s:'muatan titik',need:[['r',[`dari gambar`]]]},
+  {f:`E = ${F('V','d')}`,s:'pelat / kawat sepanjang L',need:[['V',[`V = I R`,`V = ${F('Q','C')}`]]]},
+  {f:`E = ${F('σ','ε₀')}`,s:'antara pelat (Gauss)',need:[['σ',[`σ = ${F('Q','A')}`]],['Q',[`Q = C V`]]]},
+ ],
+ jadi:[[`E = ${F('F','q')}`,['F','q']],[`E = ${F('kq','r²')}`,['q','r']],[`E = ${F('V','d')}`,['V','d']],[`E = ${F('Q','ε₀A')}`,['Q','A']],[`E = ${F('Q','C d')}`,['Q','C','d']],[`E = ${F('IR','L')}`,['I','R','L']],[`E = ${F('Iρ','A')}`,['I','rho','A']]]},
+
+{id:'V',c:'--p3',sym:'V',name:'Potensial / tegangan',
+ opt:[
+  {f:`V = ${F('k q','r')}`,s:'potensial di sekitar muatan titik',need:[]},
+  {f:`ΔV = ${F('W','q')}`,s:'usaha per muatan',need:[['W',[`dalam eV: 1 eV = 1,602×10⁻¹⁹ J`]]]},
+  {f:`V = E d`,s:'medan seragam',need:[]},
+  {f:`V = ${F('Q','C')}`,s:'kapasitor',need:[['C',[`C = ${F('κε₀A','d')}`]]]},
+  {f:`V = I R`,s:'resistor',need:[['R',[`R = ${F('ρL','A')}`]],['I',[`I = ${F('Q','t')}`]]]},
+  {f:`V = ε − I r`,s:'tegangan jepit baterai',need:[['I',[`I = ${F('ε','R + r')}`]]]},
+  {f:`V = ${F('P','I')}`,s:'dari daya',need:[]},
+ ],
+ jadi:[[`V = ${F('kq','r')}`,['q','r']],[`V = ${F('W','q')}`,['U','q']],[`V = Ed`,['E','d']],[`V = ${F('Q','C')}`,['Q','C']],[`V = ${F('Qd','κε₀A')}`,['Q','d','A']],[`V = IR`,['I','R']],[`V = ${F('IρL','A')}`,['I','rho','L','A']],[`V = ${F('εR','R + r')}`,['emf','R','rin']],[`V = ${F('P','I')}`,['P','I']],[`V = √(PR)`,['P','R']]]},
+
+{id:'U',c:'--p6',sym:'U, W',name:'Energi & usaha',
+ opt:[
+  {f:`U = ${F('k q₁q₂','r')}`,s:'dua muatan',need:[]},
+  {f:`W = q ΔV`,s:'muatan melewati beda potensial',need:[['q',[`q = n e`,`q = I t`]]]},
+  {f:`U = ½ C V² = ${F('Q²','2C')} = ½ QV`,s:'kapasitor',need:[['C',[`C = ${F('κε₀A','d')}`]]]},
+  {f:`W = P t`,s:'dari daya',need:[['P',[`P = IV = I²R = ${F('V²','R')}`]]]},
+ ],
+ jadi:[[`U = ${F('kq₁q₂','r')}`,['q','r']],[`W = qV`,['q','V']],[`W = neV`,['n','V']],[`W = VIt`,['V','I','t']],[`W = I²Rt`,['I','R','t']],[`U = ½CV²`,['C','V']],[`U = ${F('Q²','2C')}`,['Q','C']],[`U = ${F('κε₀AV²','2d')}`,['A','V','d']],[`W = Pt`,['P','t']]]},
+
+{id:'C',c:'--p6',sym:'C',name:'Kapasitansi',
+ opt:[
+  {f:`C = ${F('Q','V')}`,s:'definisi',need:[]},
+  {f:`C = ${F('κ ε₀ A','d')}`,s:'pelat sejajar (udara κ = 1)',need:[]},
+  {f:`C = ${F('τ','R')}`,s:'dari rangkaian RC',need:[]},
+  {f:`C = ${F('2U','V²')}`,s:'dari energi',need:[]},
+  {f:`paralel ΣC<sub>i</sub> · seri ${F('1','C')} = Σ${F('1','C<sub>i</sub>')}`,s:'susunan',need:[]},
+ ],
+ jadi:[[`C = ${F('Q','V')}`,['Q','V']],[`C = ${F('κε₀A','d')}`,['A','d']],[`C = ${F('τ','R')}`,['tau','R']],[`C = ${F('2U','V²')}`,['U','V']],[`C = ${F('Q²','2U')}`,['Q','U']]]},
+
+{id:'Q',c:'--p3',sym:'Q',name:'Muatan',
+ opt:[
+  {f:`Q = n e`,s:'jumlah elektron',need:[]},
+  {f:`Q = C V`,s:'kapasitor',need:[['C',[`C = ${F('κε₀A','d')}`]]]},
+  {f:`Q = I t`,s:'arus selama waktu t',need:[['I',[`I = ${F('V','R')}`,`I = ${F('P','V')}`]]]},
+  {f:`Q = n z F`,s:'per mol reaksi (Faraday)',need:[['n',[`n = ${F('m','M')}`]]]},
+  {f:`Q<sub>dalam</sub> = ε₀ Φ`,s:'Gauss',need:[]},
+ ],
+ jadi:[[`Q = ne`,['n']],[`Q = CV`,['C','V']],[`Q = ${F('κε₀AV','d')}`,['A','V','d']],[`Q = It`,['I','t']],[`Q = ${F('Vt','R')}`,['V','t','R']],[`Q = nzF`,['nmol','z']],[`Q = ${F('mzF','M')}`,['m','z','M']],[`Q = ε₀Φ`,['Phi']]]},
+
+{id:'I',c:'--p5',sym:'I',name:'Arus',
+ opt:[
+  {f:`I = ${F('Q','t')}`,s:'definisi',need:[['Q',[`Q = n e`,`Q = n z F`]]]},
+  {f:`I = ${F('V','R')}`,s:'Ohm',need:[['R',[`R = ${F('ρL','A')}`,`seri / paralel`]]]},
+  {f:`I = n e A v<sub>d</sub>`,s:'mikroskopis',need:[]},
+  {f:`I = ${F('P','V')} = √(P/R)`,s:'dari daya',need:[]},
+  {f:`I = ${F('ε','R + r')}`,s:'baterai berhambatan dalam',need:[]},
+  {f:`I = ${F('m z F','M t')}`,s:'elektrolisis',need:[]},
+ ],
+ jadi:[[`I = ${F('Q','t')}`,['Q','t']],[`I = ${F('V','R')}`,['V','R']],[`I = ${F('VA','ρL')}`,['V','A','rho','L']],[`I = neAv<sub>d</sub>`,['ne','A','vd']],[`I = ${F('P','V')}`,['P','V']],[`I = √(P/R)`,['P','R']],[`I = ${F('ε','R + r')}`,['emf','R','rin']],[`I = ${F('mzF','Mt')}`,['m','z','M','t']]]},
+
+{id:'R',c:'--p7',sym:'R',name:'Hambatan',
+ opt:[
+  {f:`R = ${F('V','I')}`,s:'Ohm',need:[]},
+  {f:`R = ${F('ρ L','A')}`,s:'kawat',need:[['ρ',[`ρ = ρ₀[1 + α(T − T₀)]`,`ρ = ${F('m<sub>e</sub>','n e² τ')} (Drude)`]]]},
+  {f:`R = ${F('V²','P')} = ${F('P','I²')}`,s:'dari daya',need:[]},
+  {f:`seri ΣR<sub>i</sub> · paralel ${F('1','R')} = Σ${F('1','R<sub>i</sub>')}`,s:'susunan',need:[]},
+  {f:`R = ${F('τ','C')}`,s:'dari RC',need:[]},
+  {f:`R<sub>4</sub> = ${F('R₂R₃','R₁')}`,s:'Wheatstone seimbang',need:[]},
+ ],
+ jadi:[[`R = ${F('V','I')}`,['V','I']],[`R = ${F('ρL','A')}`,['rho','L','A']],[`R = ${F('ρ₀[1+α(T−T₀)] L','A')}`,['rho0','L','A']],[`R = ${F('V²','P')}`,['V','P']],[`R = ${F('P','I²')}`,['P','I']],[`R = ${F('τ','C')}`,['tau','C']],[`R = ${F('ε','I')} − r`,['emf','I','rin']]]},
+
+{id:'P',c:'--p5',sym:'P',name:'Daya',
+ opt:[
+  {f:`P = I V`,s:'umum',need:[['I',[`I = ${F('V','R')}`]],['V',[`V = IR`]]]},
+  {f:`P = I² R = ${F('V²','R')}`,s:'resistor',need:[]},
+  {f:`P = ${F('W','t')}`,s:'energi per waktu',need:[['W',[`W = qV`,`U = ½CV²`]]]},
+  {f:`P<sub>rugi</sub> = I² R<sub>kabel</sub>`,s:'transmisi',need:[['I',[`I = ${F('P<sub>kirim</sub>','V<sub>kirim</sub>')}`]]]},
+ ],
+ jadi:[[`P = IV`,['I','V']],[`P = I²R`,['I','R']],[`P = ${F('V²','R')}`,['V','R']],[`P = ${F('W','t')}`,['U','t']],[`P = ${F('CV²','2t')}`,['C','V','t']],[`P<sub>rugi</sub> = (${F('P','V')})²R`,['P','V','R']]]},
+
+{id:'vd',c:'--p5',sym:'v<sub>d</sub>',name:'Kecepatan hanyut',
+ opt:[
+  {f:`v<sub>d</sub> = ${F('I','n e A')}`,s:'dari arus',need:[['n',[`n = ${F('ρ<sub>massa</sub> N<sub>A</sub>','M')} (1 elektron bebas per atom)`]],['I',[`I = ${F('V','R')}`,`I = ${F('Q','t')}`]]]},
+  {f:`v<sub>d</sub> = ${F('e E τ','m<sub>e</sub>')}`,s:'Drude',need:[]},
+  {f:`v<sub>d</sub> = ${F('L','t')}`,s:'jarak per waktu',need:[]},
+ ],
+ jadi:[[`v<sub>d</sub> = ${F('I','neA')}`,['I','ne','A']],[`v<sub>d</sub> = ${F('V','neAR')}`,['V','ne','A','R']],[`v<sub>d</sub> = ${F('eEτ','m<sub>e</sub>')}`,['E','tc']],[`v<sub>d</sub> = ${F('L','t')}`,['L','t']]]},
+
+{id:'t',c:'--p6',sym:'t, τ',name:'Waktu',
+ opt:[
+  {f:`t = ${F('Q','I')}`,s:'dari muatan',need:[['Q',[`Q = n z F`,`Q = C V`]]]},
+  {f:`τ = R C`,s:'konstanta waktu',need:[]},
+  {f:`t = −τ ln(1 − V/V₀)`,s:'saat mengisi kapasitor',need:[]},
+  {f:`t = τ ln(V₀/V)`,s:'saat mengosongkan',need:[]},
+  {f:`t = ${F('L','v<sub>d</sub>')}`,s:'elektron menempuh kawat',need:[]},
+  {f:`t = ${F('W','P')}`,s:'dari energi',need:[]},
+ ],
+ jadi:[[`t = ${F('Q','I')}`,['Q','I']],[`t = ${F('mzF','MI')}`,['m','z','M','I']],[`τ = RC`,['R','C']],[`t = −RC ln(1 − V/V₀)`,['R','C','V','V0']],[`t = ${F('L','v<sub>d</sub>')}`,['L','vd']],[`t = ${F('W','P')}`,['U','P']]]},
+
+{id:'m',c:'--p7',sym:'m',name:'Massa hasil elektrolisis',
+ opt:[
+  {f:`m = n M`,s:'mol × massa molar',need:[['n',[`n = ${F('Q','z F')}`]],['Q',[`Q = I t`]],['I',[`I = ${F('P','V')}`]]]},
+ ],
+ jadi:[[`m = ${F('ItM','zF')}`,['I','t','M','z']],[`m = ${F('QM','zF')}`,['Q','M','z']],[`m = ${F('PtM','VzF')}`,['P','V','t','M','z']]]},
+
+{id:'Esel',c:'--p7',sym:'E, ΔG',name:'Potensial sel & energi bebas',
+ opt:[
+  {f:`ΔG = −z F E`,s:'E > 0 → spontan',need:[['E°',[`E°<sub>sel</sub> = E°<sub>katoda</sub> − E°<sub>anoda</sub>`]]]},
+  {f:`E = E° − ${F('RT','zF')} ln Q`,s:'Nernst',need:[['Q',[`memakai aktivitas a = γc`]]]},
+  {f:`E° = ${F('RT','zF')} ln K`,s:'setimbang: E = 0',need:[]},
+ ],
+ jadi:[[`ΔG = −zFE`,['z','E0']],[`E = E° − ${F('RT','zF')} ln Q`,['E0','T','z','Qr']],[`E = E° − ${F('0,0592','z')} log Q (25 °C)`,['E0','z','Qr']],[`E° = ${F('RT','zF')} ln K`,['T','z','K']]]},
+
+{id:'Ka',c:'--p7',sym:'K<sub>a</sub>, α',name:'Asam lemah dari konduktivitas',
+ opt:[
+  {f:`K<sub>a</sub> = ${F('c α²','1 − α')}`,s:'Ostwald',need:[['α',[`α = ${F('Λ<sub>m</sub>','Λ°<sub>m</sub>')}`]],['Λ<sub>m</sub>',[`Λ<sub>m</sub> = ${F('κ','c')}`]],['κ',[`κ = ${F('L/A','R')} (konstanta sel ÷ R)`]],['Λ°<sub>m</sub>',[`Λ° = λ°₊ + λ°₋ (Kohlrausch)`]]]},
+ ],
+ jadi:[[`α = ${F('κ','c Λ°<sub>m</sub>')}`,['k','c','Lam']],[`α = ${F('L','A R c Λ°<sub>m</sub>')}`,['L','A','R','c','Lam']],[`K<sub>a</sub> = ${F('cα²','1 − α')}`,['c','Lam','k']]]},
+
+{id:'gam',c:'--p4',sym:'γ, λ<sub>D</sub>',name:'Larutan ion',
+ opt:[
+  {f:`log γ = −0,509 z² √I`,s:'Debye–Hückel',need:[['I',[`I = ½ Σ c<sub>i</sub> z<sub>i</sub>²`]]]},
+  {f:`λ<sub>D</sub> = ${F('0,304','√I')} nm`,s:'air 25 °C',need:[]},
+  {f:`a = γ c`,s:'aktivitas',need:[]},
+  {f:`s = ${F('√K<sub>sp</sub>','γ')}`,s:'garam 1:1 di larutan ion',need:[]},
+ ],
+ jadi:[[`log γ = −0,509 z²√(½Σcz²)`,['z','c']],[`λ<sub>D</sub> = ${F('0,304','√(½Σcz²)')}`,['c','z']],[`a = γc`,['gam','c']],[`s = ${F('√K<sub>sp</sub>','γ')}`,['Ksp','gam']]]},
+
+{id:'semi',c:'--p7',sym:'λ, I',name:'Semikonduktor & LED',
+ opt:[
+  {f:`λ = ${F('h c','E<sub>g</sub>')} = ${F('1240','E<sub>g</sub> (eV)')} nm`,s:'warna LED',need:[]},
+  {f:`I = I₀(e<sup>V/V<sub>T</sub></sup> − 1)`,s:'dioda, V<sub>T</sub> = kT/e ≈ 25,7 mV',need:[]},
+  {f:`arus ×10 setiap 59 mV`,s:'aturan cepat dioda',need:[]},
+ ],
+ jadi:[[`λ = ${F('1240','E<sub>g</sub>')} nm`,['Eg']],[`E<sub>g</sub> = ${F('1240','λ')} eV`,['lam']]]},
+];
+
+const KEYLBL=Object.fromEntries(KN);
+// kartu
+const grid=document.getElementById('grid');
+grid.innerHTML=MAPS.map(M=>`<article class="card" id="${M.id}" style="--c:var(${M.c})">
+  <h2><span class="sym">${M.sym}</span>${M.name}<span class="badge" hidden></span></h2>
+  <div class="tag">Ditanya ${M.sym}? Pilih jalan:</div>
+  <ul class="tree">${M.opt.map(o=>`<li><span class="opt"><span class="m">${o.f}</span><small>${o.s}</small></span>${o.need.length?`<ul>${o.need.map(([v,alts])=>`<li><div class="need">butuh <span class="v">${v}</span>? dari:</div><ul>${alts.map(a=>`<li><span class="alt"><span class="m">${a}</span></span></li>`).join('')}</ul></li>`).join('')}</ul>`:''}</li>`).join('')}</ul>
+  <div class="tag">Rumus jadi (sudah disubstitusi)</div>
+  <div class="jadi">${M.jadi.map(([f,k])=>`<div class="j" data-k="${k.join(' ')}"><span class="m">${f}</span><span class="k">${k.map(x=>KEYLBL[x]||x).join(', ')}</span></div>`).join('')}</div>
+</article>`).join('');
+document.getElementById('jump').innerHTML=MAPS.map(M=>`<a href="#${M.id}" style="--c:var(${M.c})"><span class="m">${M.sym}</span> ${M.name}</a>`).join('');
+
+// filter yang diketahui
+const known=new Set();
+const chips=document.getElementById('chips');
+chips.innerHTML=KN.map(([k,l])=>`<button class="chip" type="button" data-k="${k}" aria-pressed="false">${l}</button>`).join('');
+function apply(){
+  document.body.classList.toggle('filtering',known.size>0);
+  document.querySelectorAll('.card').forEach(card=>{
+    let n=0;
+    card.querySelectorAll('.j').forEach(j=>{const ok=known.size>0&&j.dataset.k.split(' ').every(x=>known.has(x));j.classList.toggle('ok',ok);if(ok)n++});
+    const b=card.querySelector('.badge');b.hidden=!n;b.textContent=n+' jalan siap';
+  });
+}
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.k;
+  if(known.has(k)){known.delete(k);b.setAttribute('aria-pressed','false')}else{known.add(k);b.setAttribute('aria-pressed','true')}apply()});
+document.getElementById('reset').onclick=()=>{known.clear();chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));apply()};
+document.querySelectorAll('.jump a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({behavior:'smooth',block:'start'})}));
+</script>
