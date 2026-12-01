@@ -77,6 +77,22 @@ td small{display:block;color:var(--muted);font-size:13px}
 .warn ul{margin:6px 0 0;padding-left:20px}
 .warn li{margin:4px 0}
 .feel td:first-child{font-family:var(--math);font-size:18px;color:var(--ink);width:120px}
+/* awalan */
+.pre{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pre>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;min-width:0}
+.pre .s{font-family:var(--math);font-size:26px;line-height:1.1}
+.pre .w{font-size:13px;font-weight:600}
+.pre .p{font-family:var(--math);font-size:14px;color:var(--muted)}
+.pre .r{font-size:12px;color:var(--muted)}
+.pre .one{border-color:var(--elec);background:var(--soft)}
+.pre .big1 .s{color:var(--grav)} .pre .small1 .s{color:var(--plus)}
+@media (max-width:640px){.pre{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.conv{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.conv input,.conv select{font:inherit;font-family:var(--math);font-size:18px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.conv input{width:130px}
+.convout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;margin-top:10px}
+.convout div{background:var(--soft);border-radius:8px;padding:6px 10px;font-family:var(--math);font-size:16px}
+.convout div.me{outline:2px solid var(--elec)}
 /* soal */
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
 summary{cursor:pointer;font-weight:600}
@@ -200,6 +216,59 @@ details .ans{margin-top:10px;display:flex;flex-direction:column;gap:6px}
   </section>
 
   <section class="sec">
+    <div class="eyebrow">1c · Awalan satuan</div>
+    <h2>Mikro, nano, piko: kamu sudah memakainya untuk uang</h2>
+    <p>Kamu biasa bilang "5 rb" untuk 5 000 rupiah dan "2 jt" untuk 2 000 000. Itu awalan. Fisika memakai cara yang sama, hanya namanya beda, dan juga punya versi untuk angka yang sangat <b>kecil</b>.</p>
+    <div class="pre">
+      <div class="big1"><div class="s">G</div><div class="w">giga</div><div class="p">10⁹</div><div class="r">miliar</div></div>
+      <div class="big1"><div class="s">M</div><div class="w">mega</div><div class="p">10⁶</div><div class="r">juta</div></div>
+      <div class="big1"><div class="s">k</div><div class="w">kilo</div><div class="p">10³</div><div class="r">ribu ("rb")</div></div>
+      <div class="one"><div class="s">–</div><div class="w">satuan</div><div class="p">10⁰ = 1</div><div class="r">C, A, F, m</div></div>
+      <div class="small1"><div class="s">m</div><div class="w">mili</div><div class="p">10⁻³</div><div class="r">per seribu</div></div>
+      <div class="small1"><div class="s">µ</div><div class="w">mikro</div><div class="p">10⁻⁶</div><div class="r">per sejuta</div></div>
+      <div class="small1"><div class="s">n</div><div class="w">nano</div><div class="p">10⁻⁹</div><div class="r">per semiliar</div></div>
+    </div>
+    <div class="two">
+      <div class="box key gv"><h3>Satu aturan saja</h3><p class="mean" style="color:var(--ink)">Setiap langkah = <b>×1000</b>, yaitu tiga nol. Ke kiri makin besar, ke kanan makin kecil. Kalau kamu hafal satu langkah, kamu hafal semuanya: pangkatnya cuma 3, 6, 9.</p></div>
+      <div class="box key"><h3>Jembatan keledai sisi kecil</h3><p class="mean" style="color:var(--ink)"><b>"Mie, Mie, Nasi, Pecel"</b> = <b>m</b>ili, <b>µ</b> mikro, <b>n</b>ano, <b>p</b>iko, yaitu 10⁻³, 10⁻⁶, 10⁻⁹, 10⁻¹². Satu lagi di bawah nano: piko (p) = 10⁻¹² = per triliun.</p></div>
+    </div>
+    <div class="box">
+      <h3>Cara memakai di soal: ganti hurufnya dengan pangkatnya</h3>
+      <div class="step" style="margin-top:8px">
+        <div class="no">1</div><p><span class="m">4 µC</span> → huruf µ diganti 10⁻⁶ → <span class="m">4 × 10⁻⁶ C</span></p>
+        <div class="no">2</div><p><span class="m">250 nC</span> → <span class="m">250 × 10⁻⁹ C = 2,5 × 10⁻⁷ C</span></p>
+        <div class="no">3</div><p><span class="m">3 mA</span> → <span class="m">3 × 10⁻³ A = 0,003 A</span></p>
+        <div class="no">4</div><p><span class="m">20 kV</span> → <span class="m">20 × 10³ V = 20 000 V</span></p>
+      </div>
+      <p class="mean" style="margin-top:10px">Persis seperti "5 rb" = 5 × 1000. Hurufnya hanya singkatan untuk "kali sekian".</p>
+    </div>
+    <div class="box warn">
+      <h3>Tiga jebakan</h3>
+      <ul>
+        <li><b>M besar ≠ m kecil.</b> M = mega (juta), m = mili (per seribu). Beda 10⁹ kali. Hati-hati juga: di percakapan rupiah "5 M" = 5 miliar, padahal di fisika M = juta.</li>
+        <li><b>Luas ikut dikuadratkan.</b> 1 cm = 10⁻² m, tetapi <span class="m">1 cm² = 10⁻⁴ m²</span> dan <span class="m">1 mm² = 10⁻⁶ m²</span>. Jadi 100 cm² = 0,01 m², bukan 1 m².</li>
+        <li><b>µ sering ditulis "u"</b> di soal ketikan: 4 uC artinya 4 µC.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Pengubah cepat</h3>
+      <div class="conv">
+        <input id="cv" type="number" value="4.7" step="any" aria-label="angka">
+        <select id="cp" aria-label="awalan"><option value="9">G</option><option value="6">M</option><option value="3">k</option><option value="0">(satuan)</option><option value="-3">m</option><option value="-6" selected>µ</option><option value="-9">n</option><option value="-12">p</option></select>
+        <select id="cu" aria-label="satuan"><option>F</option><option>C</option><option>A</option><option>V</option><option>Ω</option><option>W</option><option>m</option></select>
+      </div>
+      <div class="convout" id="co"></div>
+    </div>
+    <details><summary>Latihan kilat (jawab di kepala dulu)</summary><div class="ans">
+      <p>1. <span class="m">500 mA</span> = … A → <b>0,5 A</b></p>
+      <p>2. <span class="m">89 pF</span> = … F → <b>8,9 × 10⁻¹¹ F</b></p>
+      <p>3. <span class="m">0,002 C</span> = … mC → <b>2 mC</b></p>
+      <p>4. <span class="m">1 mm²</span> = … m² → <b>10⁻⁶ m²</b></p>
+      <p>5. <span class="m">7,4 × 10⁻⁵ m/s</span> = … µm/s → <b>74 µm/s</b></p>
+    </div></details>
+  </section>
+
+  <section class="sec">
     <div class="eyebrow">2 · Peta padanan</div>
     <h2>Setiap konsep listrik punya kembaran di gravitasi</h2>
     <div class="cmp"><table>
@@ -312,4 +381,11 @@ function elec(){const qu=+$('q').value,E=+$('E').value,q=qu*1e-6,F=q*E;$('qo').t
 ['m','gg'].forEach(i=>$(i).addEventListener('input',grav));['q','E'].forEach(i=>$(i).addEventListener('input',elec));
 grav();elec();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{grav();elec()});
+// pengubah awalan
+const PRE=[[9,'G'],[6,'M'],[3,'k'],[0,''],[-3,'m'],[-6,'µ'],[-9,'n'],[-12,'p']];
+function conv(){const v=parseFloat($('cv').value);const pw=+$('cp').value;const u=$('cu').value;
+  if(!isFinite(v)){$('co').innerHTML='<div>Isi angka dulu</div>';return}
+  const base=v*Math.pow(10,pw);
+  $('co').innerHTML=PRE.map(([p,sy])=>{const x=base/Math.pow(10,p);const t=(Math.abs(x)>=1e-3&&Math.abs(x)<1e7)?fmt(x,6):sci(x);return `<div class="${p===pw?'me':''}">${t} ${sy}${u}</div>`}).join('');}
+['cv','cp','cu'].forEach(i=>$(i).addEventListener('input',conv));conv();
 </script>
