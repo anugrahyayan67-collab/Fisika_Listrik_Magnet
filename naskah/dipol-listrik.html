@@ -11,13 +11,13 @@
   --math:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
   color-scheme:dark;
 }
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;
   background-image:radial-gradient(circle at 15% 0%,rgba(183,125,255,.12),transparent 40%),radial-gradient(circle at 90% 30%,rgba(77,168,255,.10),transparent 45%),linear-gradient(rgba(120,150,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,150,255,.05) 1px,transparent 1px);
   background-size:auto,auto,36px 36px,36px 36px}
 .wrap{max-width:960px;margin:0 auto;padding-block:32px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
 h1,h2,h3{font-family:var(--head);margin:0;line-height:1.2;text-wrap:balance}
-h1{font-size:clamp(34px,6vw,54px);letter-spacing:-.02em}
-h2{font-size:clamp(22px,3.2vw,28px)}
+h1{font-size:clamp(28px,4.5vw,40px);letter-spacing:-.02em}
+h2{font-size:clamp(19px,2.4vw,23px)}
 h3{font-size:17px}
 p{margin:0;max-width:68ch}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--field)}
@@ -26,7 +26,7 @@ p{margin:0;max-width:68ch}
 .m{font-family:var(--math);white-space:nowrap}
 .pl{color:var(--plus)} .mi{color:var(--minus)} .fd{color:var(--field)} .en{color:var(--energy)} .tq{color:var(--torque)}
 .muted{color:var(--muted)}
-.eq{font-family:var(--math);font-size:clamp(26px,4.5vw,38px);padding:12px 20px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:inline-block}
+.eq{font-family:var(--math);font-size:clamp(20px,3vw,26px);padding:8px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line);display:inline-block}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .ana{border-left:4px solid var(--field)}
 .ana .tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--field);text-transform:uppercase}
@@ -40,14 +40,17 @@ td .m{font-size:17px}
 /* simulasi */
 .sim{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px}
 @media (max-width:720px){.sim{grid-template-columns:minmax(0,1fr)}}
-.sim svg{width:100%;height:auto;display:block}
+.sim svg{width:100%;height:auto;display:block;max-width:440px;margin:0 auto}
+.box>svg{display:block;width:100%;height:auto;max-width:480px;margin:0 auto}
+.wrap{max-width:860px!important;gap:36px!important}
+.lead{font-size:16px!important}
 .ctl{display:flex;align-items:center;gap:12px;margin-top:10px}
 .ctl input{flex:1;accent-color:var(--field)}
 .ctl output{font-family:var(--math);font-size:20px;min-width:64px;text-align:right}
 .read{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .read div{background:var(--soft);border-radius:10px;padding:8px 12px}
 .read small{display:block;font-size:12px;color:var(--muted)}
-.read b{font-family:var(--math);font-size:20px;font-weight:600}
+.read b{font-family:var(--math);font-size:17px;font-weight:600}
 .state{margin-top:10px;font-size:15px}
 input:focus-visible,summary:focus-visible{outline:2px solid var(--field);outline-offset:2px}
 details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
@@ -55,6 +58,13 @@ summary{cursor:pointer;font-weight:600}
 details p{margin-top:8px}
 .molecule{display:flex;gap:14px;flex-wrap:wrap}
 .chip{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px}
+
+.slopes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.slopes{grid-template-columns:minmax(0,1fr)}}
+.slope{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.slope svg{width:100%;height:auto;display:block}
+.slope .t{font-family:var(--math);font-size:17px;margin-top:6px}
+.slope p{font-size:13.5px;color:var(--muted);margin-top:4px}
 </style>
 
 <div class="wrap">
@@ -130,7 +140,7 @@ details p{margin-top:8px}
     <h2>Pintu dilihat dari atas: berapa dorongan yang terpakai?</h2>
     <p>Kamu mendorong ujung pintu dengan gaya 10 N. Geser sudut dorongannya. Panah <b class="fd">kuning</b> = doronganmu. Panah itu selalu bisa dipecah jadi dua: <b class="tq">hijau</b> yang tegak lurus pintu (memutar) dan <b class="muted">abu-abu</b> yang sejajar pintu (hanya menekan engsel, terbuang).</p>
     <div class="box">
-      <svg viewBox="0 0 440 300" role="img" aria-label="Pintu dilihat dari atas dengan gaya dorong yang dipecah menjadi komponen tegak lurus dan sejajar">
+      <svg viewBox="0 50 440 215" role="img" aria-label="Pintu dilihat dari atas dengan gaya dorong yang dipecah menjadi komponen tegak lurus dan sejajar">
         <rect x="20" y="214" width="400" height="10" fill="var(--soft)"/>
         <text x="330" y="246" fill="var(--muted)" font-size="13" font-family="Inter">dinding</text>
         <rect x="34" y="200" width="250" height="12" rx="4" fill="#8a6a4a"/>
@@ -186,6 +196,15 @@ details p{margin-top:8px}
       <div class="box"><h3>Jarum kompas</h3><p class="muted" style="margin-top:6px">Selalu berputar sampai sejajar medan magnet bumi, karena itulah posisi energi terendahnya.</p></div>
       <div class="box"><h3>Microwave</h3><p class="muted" style="margin-top:6px">Arah medan dibolak-balik miliaran kali per detik. Molekul air terus dipaksa berputar mengejarnya, dan gesekan putaran itu menjadi panas.</p></div>
     </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">5b · Bola &amp; balon di lereng</div>
+    <h2>Kenapa sejajar medan paling stabil?</h2>
+    <p>Ingat: medan listrik = <b>lereng</b> potensial, arah medan = arah <b>turun</b>. Muatan <b class="pl">+</b> seperti <b>bola</b> (suka turun), muatan <b class="mi">−</b> seperti <b>balon gas</b> (suka naik). Dipol = bola dan balon diikat satu tongkat.</p>
+    <div class="box ana"><div class="tag">Penting</div><p style="margin-top:6px">Gambar di bawah adalah <b>peta lereng dilihat dari atas</b>: kiri tinggi, kanan rendah. "Atas" dan "bawah" artinya naik–turun <b>di sepanjang lereng (arah medan)</b>, bukan tegak lurus tanah. Jadi θ diukur dari <b>arah medan</b>.</p></div>
+    <div class="slopes"><div class="slope"><svg viewBox="0 0 300 140" role="img" aria-label="Tongkat searah medan, positif di sisi rendah"><defs><linearGradient id="g0" x1="0" x2="1"><stop offset="0" stop-color="#2a3b78"/><stop offset="1" stop-color="#0b1128"/></linearGradient></defs><rect x="0" y="0" width="300" height="140" rx="10" fill="url(#g0)"/><line x1="50" y1="8" x2="50" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="100" y1="8" x2="100" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="150" y1="8" x2="150" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="200" y1="8" x2="200" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="250" y1="8" x2="250" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><text x="8" y="134" fill="#97a6d0" font-size="11" font-family="Inter">tinggi</text><text x="292" y="134" fill="#97a6d0" font-size="11" font-family="Inter" text-anchor="end">rendah</text><text x="292" y="18" fill="#ffd24a" font-size="12" font-family="Inter" text-anchor="end">E · turun →</text><line x1="104.0" y1="70.0" x2="196.0" y2="70.0" stroke="#c9d3f5" stroke-width="4" stroke-linecap="round"/><circle cx="196.0" cy="70.0" r="13" fill="#ff4f64"/><text x="196.0" y="75.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">+</text><circle cx="104.0" cy="70.0" r="13" fill="#4da8ff"/><text x="104.0" y="75.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">−</text></svg><div class="t">θ = 0° · <span class="tq">U = −pE</span></div><p>Bola (+) di sisi rendah, balon (−) di sisi tinggi. Dua-duanya senang: <b class='tq'>stabil</b>.</p></div><div class="slope"><svg viewBox="0 0 300 140" role="img" aria-label="Tongkat melintang lereng, keduanya setinggi"><defs><linearGradient id="g90" x1="0" x2="1"><stop offset="0" stop-color="#2a3b78"/><stop offset="1" stop-color="#0b1128"/></linearGradient></defs><rect x="0" y="0" width="300" height="140" rx="10" fill="url(#g90)"/><line x1="50" y1="8" x2="50" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="100" y1="8" x2="100" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="150" y1="8" x2="150" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="200" y1="8" x2="200" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="250" y1="8" x2="250" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><text x="8" y="134" fill="#97a6d0" font-size="11" font-family="Inter">tinggi</text><text x="292" y="134" fill="#97a6d0" font-size="11" font-family="Inter" text-anchor="end">rendah</text><text x="292" y="18" fill="#ffd24a" font-size="12" font-family="Inter" text-anchor="end">E · turun →</text><line x1="150.0" y1="116.0" x2="150.0" y2="24.0" stroke="#c9d3f5" stroke-width="4" stroke-linecap="round"/><circle cx="150.0" cy="24.0" r="13" fill="#ff4f64"/><text x="150.0" y="29.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">+</text><circle cx="150.0" cy="116.0" r="13" fill="#4da8ff"/><text x="150.0" y="121.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">−</text></svg><div class="t">θ = 90° · <span class="muted">U = 0</span></div><p>Tongkat melintang lereng, seperti garis kontur. Bola dan balon <b>sama tinggi</b>: biasa saja.</p></div><div class="slope"><svg viewBox="0 0 300 140" role="img" aria-label="Tongkat searah medan tetapi terbalik"><defs><linearGradient id="g180" x1="0" x2="1"><stop offset="0" stop-color="#2a3b78"/><stop offset="1" stop-color="#0b1128"/></linearGradient></defs><rect x="0" y="0" width="300" height="140" rx="10" fill="url(#g180)"/><line x1="50" y1="8" x2="50" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="100" y1="8" x2="100" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="150" y1="8" x2="150" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="200" y1="8" x2="200" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><line x1="250" y1="8" x2="250" y2="122" stroke="#97a6d0" stroke-opacity=".25" stroke-dasharray="3 5"/><text x="8" y="134" fill="#97a6d0" font-size="11" font-family="Inter">tinggi</text><text x="292" y="134" fill="#97a6d0" font-size="11" font-family="Inter" text-anchor="end">rendah</text><text x="292" y="18" fill="#ffd24a" font-size="12" font-family="Inter" text-anchor="end">E · turun →</text><line x1="196.0" y1="70.0" x2="104.0" y2="70.0" stroke="#c9d3f5" stroke-width="4" stroke-linecap="round"/><circle cx="104.0" cy="70.0" r="13" fill="#ff4f64"/><text x="104.0" y="75.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">+</text><circle cx="196.0" cy="70.0" r="13" fill="#4da8ff"/><text x="196.0" y="75.0" fill="#fff" font-size="17" text-anchor="middle" font-family="Inter">−</text></svg><div class="t">θ = 180° · <span class="pl">U = +pE</span></div><p>Bola di sisi tinggi, balon di sisi rendah. Dua-duanya tidak senang: <b class='pl'>tersenggol sedikit langsung berbalik</b>.</p></div></div>
+    <p class="muted">Rumus U = −pE cos θ hanya memberi angka untuk "senang atau tidak" ini. Untuk ujian: masukkan θ; 0° paling stabil, 180° paling tidak stabil.</p>
   </section>
 
   <section class="sec">
