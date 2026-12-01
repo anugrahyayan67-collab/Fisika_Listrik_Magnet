@@ -126,6 +126,40 @@ details p{margin-top:8px}
   </section>
 
   <section class="sec">
+    <div class="eyebrow">3b · Gambaran sin θ</div>
+    <h2>Pintu dilihat dari atas: berapa dorongan yang terpakai?</h2>
+    <p>Kamu mendorong ujung pintu dengan gaya 10 N. Geser sudut dorongannya. Panah <b class="fd">kuning</b> = doronganmu. Panah itu selalu bisa dipecah jadi dua: <b class="tq">hijau</b> yang tegak lurus pintu (memutar) dan <b class="muted">abu-abu</b> yang sejajar pintu (hanya menekan engsel, terbuang).</p>
+    <div class="box">
+      <svg viewBox="0 0 440 300" role="img" aria-label="Pintu dilihat dari atas dengan gaya dorong yang dipecah menjadi komponen tegak lurus dan sejajar">
+        <rect x="20" y="214" width="400" height="10" fill="var(--soft)"/>
+        <text x="330" y="246" fill="var(--muted)" font-size="13" font-family="Inter">dinding</text>
+        <rect x="34" y="200" width="250" height="12" rx="4" fill="#8a6a4a"/>
+        <circle cx="40" cy="206" r="10" fill="var(--muted)"/>
+        <text x="20" y="190" fill="var(--muted)" font-size="13" font-family="Inter">engsel</text>
+        <text x="150" y="246" fill="var(--muted)" font-size="13" font-family="Inter">daun pintu</text>
+        <path id="rot" fill="none" stroke="var(--tq,#4fe3a0)" stroke-width="4" stroke-linecap="round"/><polygon id="roth" fill="#4fe3a0"/>
+        <line id="dpar1" stroke="var(--muted)" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <line id="dper1" stroke="var(--muted)" stroke-dasharray="5 5" stroke-width="1.5"/>
+        <line id="par" stroke="#97a6d0" stroke-width="5"/><polygon id="parh" fill="#97a6d0"/>
+        <line id="per" stroke="#4fe3a0" stroke-width="5"/><polygon id="perh" fill="#4fe3a0"/>
+        <line id="ff" stroke="#ffd24a" stroke-width="5"/><polygon id="ffh" fill="#ffd24a"/>
+        <circle cx="285" cy="206" r="7" fill="#ffd24a"/>
+        <path id="ang" fill="none" stroke="#ffd24a" stroke-width="1.5"/>
+        <text id="angt" fill="#ffd24a" font-size="16" font-family="Source Serif 4,serif" font-style="italic">θ</text>
+      </svg>
+      <div class="ctl"><label for="dth" class="muted">sudut dorong θ</label><input id="dth" type="range" min="0" max="180" step="1" value="60"><output id="dtho"></output></div>
+      <div class="read" style="grid-template-columns:repeat(3,1fr)">
+        <div><small>dorongan F</small><b class="fd">10 N</b></div>
+        <div><small>memutar = F sin θ</small><b class="tq" id="dper"></b></div>
+        <div><small>terbuang = F cos θ</small><b class="muted" id="dpar"></b></div>
+      </div>
+      <div style="margin-top:12px"><small class="muted">efek memutar</small><div style="height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin-top:4px"><div id="bar" style="height:100%;background:var(--torque);width:50%"></div></div></div>
+      <div class="state" id="dst"></div>
+    </div>
+    <div class="box ana"><div class="tag">Hubungannya dengan dipol</div><p style="margin-top:6px">Pada dipol, "pintu" = batang dipol, "engsel" = titik tengahnya, dan "dorongan" = gaya medan qE yang arahnya selalu mendatar. Jadi θ = kemiringan dipol terhadap medan. Dipol tegak lurus medan seperti mendorong pintu tegak lurus: terpakai penuh. Dipol sejajar medan seperti mendorong ke arah engsel: tidak berputar.</p></div>
+  </section>
+
+  <section class="sec">
     <div class="eyebrow">4 · Torsi</div>
     <h2>τ = p E sin θ: seberapa kuat memutarnya</h2>
     <div class="eq tq">τ = p E sin θ</div>
@@ -218,4 +252,28 @@ function up(){const d=+$('th').value,r=d*Math.PI/180;
   $('st').innerHTML=d<=5?'<b class="tq">Sejajar medan:</b> dasar lembah, tidak diputar lagi. Stabil.':d>=175?'<b class="pl">Berlawanan medan:</b> di puncak. Sedikit tersenggol langsung berbalik.':Math.abs(d-90)<=5?'<b class="tq">Tegak lurus:</b> torsi paling besar, dipol diputar sekuat-kuatnya.':'Dipol sedang diputar menuju θ = 0°, seperti kelereng menggelinding ke dasar lembah.';
 }
 $('th').addEventListener('input',up);up();
+
+// pintu
+function arr2(line,head,x1,y1,x2,y2,show){line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);
+  const len=Math.hypot(x2-x1,y2-y1);if(len<4||!show){line.setAttribute('opacity',0);head.setAttribute('opacity',0);return}
+  line.setAttribute('opacity',1);head.setAttribute('opacity',1);
+  const a=Math.atan2(y2-y1,x2-x1),s=12;head.setAttribute('points',`${x2+Math.cos(a)*s},${y2+Math.sin(a)*s} ${x2+Math.cos(a+2.5)*s},${y2+Math.sin(a+2.5)*s} ${x2+Math.cos(a-2.5)*s},${y2+Math.sin(a-2.5)*s}`)}
+function door(){const d=+$('dth').value,r=d*Math.PI/180,Tx=285,Ty=206,Lf=140;
+  const fx=Lf*Math.cos(r),fy=-Lf*Math.sin(r);
+  arr2($('ff'),$('ffh'),Tx,Ty,Tx+fx,Ty+fy,true);
+  arr2($('par'),$('parh'),Tx,Ty,Tx+fx,Ty,Math.abs(fx)>4);
+  arr2($('per'),$('perh'),Tx,Ty,Tx,Ty+fy,Math.abs(fy)>4);
+  [['dpar1',Tx+fx,Ty,Tx+fx,Ty+fy],['dper1',Tx,Ty+fy,Tx+fx,Ty+fy]].forEach(([id,a,b,c,e])=>{const l=$(id);l.setAttribute('x1',a);l.setAttribute('y1',b);l.setAttribute('x2',c);l.setAttribute('y2',e)});
+  const ar=40;$('ang').setAttribute('d',`M${Tx+ar},${Ty} A${ar},${ar} 0 0 0 ${Tx+ar*Math.cos(r)},${Ty-ar*Math.sin(r)}`);
+  $('angt').setAttribute('x',Tx+54*Math.cos(r/2)-4);$('angt').setAttribute('y',Ty-54*Math.sin(r/2)+5);
+  const sn=Math.sin(r),cs=Math.cos(r);
+  // panah putar di engsel
+  const ext=Math.max(0.0001,sn)*1.6,R=46,hx=40,hy=206;
+  if(sn>0.03){const x2=hx+R*Math.cos(-ext),y2=hy+R*Math.sin(-ext);$('rot').setAttribute('d',`M${hx+R},${hy} A${R},${R} 0 0 0 ${x2},${y2}`);
+    const a=-ext-Math.PI/2,s=10;$('roth').setAttribute('points',`${x2+Math.cos(a)*s},${y2+Math.sin(a)*s} ${x2+Math.cos(a+2.5)*s},${y2+Math.sin(a+2.5)*s} ${x2+Math.cos(a-2.5)*s},${y2+Math.sin(a-2.5)*s}`);$('rot').setAttribute('opacity',1);$('roth').setAttribute('opacity',1)}
+  else{$('rot').setAttribute('opacity',0);$('roth').setAttribute('opacity',0)}
+  const f=v=>(Math.abs(v)<0.05?'0':Math.abs(v).toFixed(1).replace('.',','))+' N';
+  $('dtho').textContent=d+'°';$('dper').textContent=f(10*sn);$('dpar').textContent=f(10*cs);$('bar').style.width=(sn*100)+'%';
+  $('dst').innerHTML=d<=3||d>=177?'<b>Sejajar pintu:</b> semua dorongan hanya menekan atau menarik engsel. Pintu tidak berputar.':Math.abs(d-90)<=3?'<b class="tq">Tegak lurus:</b> seluruh 10 N dipakai memutar. Paling efektif.':`Hanya ${f(10*sn)} dari 10 N yang memutar; sisanya terbuang menekan engsel.`;}
+$('dth').addEventListener('input',door);door();
 </script>
