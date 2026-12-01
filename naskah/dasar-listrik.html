@@ -1,0 +1,215 @@
+<title>Listrik Versi Gravitasi</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,wght@0,500;0,600;1,500&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: satu kolom bacaan (≈70ch) dengan panel lebar untuk perbandingan & simulasi. Gravitasi = biru, listrik = kuning (medan) / merah (muatan). */
+:root{
+  --bg:#f5f7fc; --panel:#ffffff; --soft:#eef2fb; --line:#d6ddef; --ink:#121a33; --muted:#59668c;
+  --grav:#2f6fd6; --elec:#c98a00; --plus:#d42a44; --minus:#2f6fd6; --volt:#7a3fd6; --ok:#0d8a55;
+  --head:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+  --math:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#070b18; --panel:#0d1530; --soft:#121c3c; --line:#22305c; --ink:#eef3ff; --muted:#93a3cc;
+  --grav:#4da8ff; --elec:#ffd24a; --plus:#ff4f64; --minus:#4da8ff; --volt:#b77dff; --ok:#4fe3a0; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#070b18; --panel:#0d1530; --soft:#121c3c; --line:#22305c; --ink:#eef3ff; --muted:#93a3cc;
+  --grav:#4da8ff; --elec:#ffd24a; --plus:#ff4f64; --minus:#4da8ff; --volt:#b77dff; --ok:#4fe3a0; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding-block:30px 70px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:46px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;line-height:1.2}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.015em}
+h2{font-size:clamp(22px,3vw,28px)}
+h3{font-size:17px}
+p{margin:0;max-width:68ch}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sec{display:flex;flex-direction:column;gap:14px}
+.m{font-family:var(--math);white-space:nowrap}
+.big{font-family:var(--math);font-size:clamp(24px,4vw,34px)}
+.g{color:var(--grav)} .e{color:var(--elec)} .pl{color:var(--plus)} .v{color:var(--volt)}
+.muted{color:var(--muted)}
+.hero p{font-size:18px;color:var(--muted);margin-top:10px}
+/* kotak */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.two>*{min-width:0}
+.key{border-left:4px solid var(--elec)}
+.key.gv{border-left-color:var(--grav)}
+.mean{font-size:15px;color:var(--muted);margin-top:6px}
+/* tabel perbandingan */
+.cmp{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{padding:11px 14px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-family:var(--head);font-size:14px}
+thead th:nth-child(2){color:var(--grav)} thead th:nth-child(3){color:var(--elec)}
+td:first-child{color:var(--muted);font-size:14px;width:22%}
+td .m{font-size:17px}
+td small{display:block;color:var(--muted);font-size:13px}
+/* prefiks */
+.ladder{display:flex;flex-wrap:wrap;gap:8px}
+.ladder div{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px}
+.ladder b{font-family:var(--math);font-size:17px}
+/* simulasi */
+.sim{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.pane{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pane label{display:grid;grid-template-columns:110px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:14px}
+.pane input[type=range]{width:100%;accent-color:var(--c)}
+.pane output{font-family:var(--math);font-size:15px;text-align:right}
+.res{font-family:var(--math);font-size:20px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.res small{display:block;font-family:var(--body);font-size:13px;color:var(--muted)}
+.pane svg{width:100%;height:auto;display:block}
+/* satuan */
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.unit{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.unit .n{font-family:var(--head);font-weight:600;font-size:17px}
+.unit .d{font-family:var(--math);font-size:18px;color:var(--elec);margin:2px 0}
+.unit p{font-size:14px;color:var(--muted)}
+.unit .an{font-size:13px;margin-top:6px;color:var(--ink)}
+/* soal */
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible,input:focus-visible{outline:2px solid var(--elec);outline-offset:2px}
+details .ans{margin-top:10px;display:flex;flex-direction:column;gap:6px}
+.hill svg{width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Fisika Umum · dasar Bab 12</div>
+    <h1>Listrik itu gravitasi versi muatan</h1>
+    <p>Kalau kamu paham <span class="m">F = mg</span> dan <span class="m">g = 9,8 m/s²</span>, kamu sudah punya 80 % kerangka listrik. Tinggal ganti <b class="g">massa</b> dengan <b class="pl">muatan</b>.</p>
+  </header>
+
+  <section class="sec">
+    <div class="eyebrow">1 · Bahan dasar</div>
+    <h2>Muatan dan coulomb</h2>
+    <p><b>Muatan</b> adalah sifat partikel yang membuatnya bisa ditarik atau ditolak secara listrik, sama seperti massa membuat benda ditarik gravitasi. Bedanya, muatan punya dua jenis: <b class="pl">positif</b> (proton) dan <b style="color:var(--minus)">negatif</b> (elektron). Benda netral punya jumlah keduanya sama.</p>
+    <div class="two">
+      <div class="box key gv"><div class="muted" style="font-size:14px">Massa diukur dalam</div><div class="big g">kilogram (kg)</div><div class="mean">"Berapa banyak bahan yang ditarik bumi."</div></div>
+      <div class="box key"><div class="muted" style="font-size:14px">Muatan diukur dalam</div><div class="big e">coulomb (C)</div><div class="mean">"Berapa banyak bahan yang ditarik atau ditolak listrik."</div></div>
+    </div>
+    <div class="box">
+      <div class="big">1 C ≈ 6,24 × 10<sup>18</sup> elektron</div>
+      <p class="mean">Satu elektron hanya 1,602 × 10⁻¹⁹ C. Jadi 1 coulomb itu muatan yang sangat besar, dan soal hampir selalu memakai satuan kecil:</p>
+      <div class="ladder" style="margin-top:10px">
+        <div><b>mC</b> = 10⁻³ C</div><div><b>µC</b> = 10⁻⁶ C</div><div><b>nC</b> = 10⁻⁹ C</div><div><b>pC</b> = 10⁻¹² C</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">2 · Peta padanan</div>
+    <h2>Setiap konsep listrik punya kembaran di gravitasi</h2>
+    <div class="cmp"><table>
+      <thead><tr><th></th><th>Gravitasi</th><th>Listrik</th></tr></thead>
+      <tbody>
+        <tr><td>Bahan yang merasakan gaya</td><td><span class="m">massa m</span><small>kg</small></td><td><span class="m">muatan q</span><small>C</small></td></tr>
+        <tr><td>Gaya antara dua benda</td><td><span class="m">F = G m₁m₂ / r²</span><small>G = 6,67 × 10⁻¹¹, selalu tarik</small></td><td><span class="m">F = k q₁q₂ / r²</span><small>k = 8,99 × 10⁹, sejenis tolak, berlawanan tarik</small></td></tr>
+        <tr><td>Medan: gaya per 1 satuan bahan</td><td><span class="m">g = F / m</span><small>N/kg (= m/s²). Di bumi 9,8</small></td><td><span class="m">E = F / q</span><small>N/C (= V/m)</small></td></tr>
+        <tr><td>Gaya pada benda di medan</td><td><span class="m">F = m g</span></td><td><span class="m">F = q E</span></td></tr>
+        <tr><td>Energi per 1 satuan bahan</td><td><span class="m">g h</span><small>J/kg: energi mengangkat 1 kg setinggi h</small></td><td><span class="m">V</span><small>J/C = volt: energi per 1 coulomb</small></td></tr>
+        <tr><td>Energi total</td><td><span class="m">U = m g h</span></td><td><span class="m">U = q V</span></td></tr>
+        <tr><td>Medan dari "kemiringan"</td><td><span class="m">g = Δ(gh) / Δh</span></td><td><span class="m">E = ΔV / d</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted" style="font-size:14px">k jauh lebih besar daripada G. Gaya listrik antara proton dan elektron sekitar 10³⁹ kali gaya gravitasinya. Gravitasi terasa besar hanya karena bumi sangat masif dan netral secara listrik.</p>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">3 · Coba sendiri</div>
+    <h2>Medan = gaya untuk setiap 1 satuan bahan</h2>
+    <p>Geser nilainya. Medannya tetap; yang berubah hanya berapa banyak "bahan" yang kamu taruh, dan gaya ikut naik sebanding.</p>
+    <div class="sim">
+      <div class="pane" style="--c:var(--grav)">
+        <h3 class="g">Gravitasi: F = m g</h3>
+        <label>massa m <input type="range" id="m" min="0.5" max="10" step="0.5" value="2"><output id="mo"></output></label>
+        <label>medan g <input type="range" id="gg" min="1.6" max="24.8" step="0.1" value="9.8"><output id="go"></output></label>
+        <svg viewBox="0 0 300 150" aria-hidden="true"><rect x="0" y="136" width="300" height="3" fill="var(--line)"/><rect id="mb" x="120" y="40" width="60" height="40" rx="6" fill="var(--grav)" opacity=".85"/><line id="ga" x1="150" y1="60" x2="150" y2="100" stroke="var(--grav)" stroke-width="4"/><polygon id="gh" fill="var(--grav)"/></svg>
+        <div class="res" id="gr"></div>
+      </div>
+      <div class="pane" style="--c:var(--elec)">
+        <h3 class="e">Listrik: F = q E</h3>
+        <label>muatan q <input type="range" id="q" min="-10" max="10" step="1" value="2"><output id="qo"></output></label>
+        <label>medan E <input type="range" id="E" min="1000" max="50000" step="1000" value="10000"><output id="Eo"></output></label>
+        <svg viewBox="0 0 300 110" aria-hidden="true">
+          <g id="fl"></g>
+          <circle id="qc" cx="150" cy="55" r="18"/><text id="qs" x="150" y="62" text-anchor="middle" font-size="22" font-family="Source Serif 4, serif" fill="#fff"></text>
+          <line id="ea" y1="55" y2="55" stroke-width="4"/><polygon id="eh"/>
+        </svg>
+        <div class="res" id="er"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec hill">
+    <div class="eyebrow">4 · Volt</div>
+    <h2>Potensial itu "ketinggian" untuk muatan</h2>
+    <p><b class="v">1 volt = 1 joule per coulomb.</b> Baterai 1,5 V memberi setiap coulomb energi 1,5 J, seperti mengangkat setiap kilogram ke ketinggian tertentu. Medan listrik adalah <b>kemiringan</b> bukit itu: makin curam (beda volt besar dalam jarak pendek), makin kuat dorongannya. Karena itu satuan medan bisa ditulis N/C atau V/m.</p>
+    <div class="box"><svg viewBox="0 0 640 210" role="img" aria-label="Bukit potensial: ketinggian adalah volt, kemiringan adalah medan">
+      <path d="M20 180 L20 40 Q 200 40 320 110 T 620 180 Z" fill="var(--volt)" opacity=".14"/>
+      <path d="M20 40 Q 200 40 320 110 T 620 180" fill="none" stroke="var(--volt)" stroke-width="3"/>
+      <line x1="20" y1="180" x2="625" y2="180" stroke="var(--line)" stroke-width="2"/>
+      <circle cx="80" cy="34" r="11" fill="var(--plus)"/><text x="80" y="39" text-anchor="middle" fill="#fff" font-size="14" font-family="Source Serif 4,serif">+</text>
+      <text x="40" y="24" fill="var(--ink)" font-size="15" font-family="Inter,sans-serif">12 V (tinggi)</text>
+      <text x="520" y="166" fill="var(--ink)" font-size="15" font-family="Inter,sans-serif">0 V (rendah)</text>
+      <line x1="300" y1="84" x2="372" y2="128" stroke="var(--elec)" stroke-width="4"/><polygon points="372,128 356,126 364,114" fill="var(--elec)"/>
+      <text x="380" y="118" fill="var(--elec)" font-size="15" font-family="Inter,sans-serif" font-weight="600">E = kemiringan</text>
+      <text x="130" y="140" fill="var(--muted)" font-size="14" font-family="Inter,sans-serif">muatan + "menggelinding" dari V tinggi ke V rendah,</text>
+      <text x="130" y="158" fill="var(--muted)" font-size="14" font-family="Inter,sans-serif">melepas energi q·ΔV (1 C dari 12 V ke 0 V: 12 J)</text>
+    </svg></div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">5 · Keluarga satuan</div>
+    <h2>Semua satuan listrik dibangun dari coulomb</h2>
+    <p>Bayangkan muatan sebagai air yang mengalir di pipa. Setiap satuan menjawab satu pertanyaan.</p>
+    <div class="units">
+      <div class="unit"><div class="n">Coulomb</div><div class="d">C</div><p>Berapa banyak muatan.</p><div class="an">Air: berapa liter.</div></div>
+      <div class="unit"><div class="n">Ampere</div><div class="d">A = C/s</div><p>Muatan yang lewat per detik.</p><div class="an">Air: debit, liter per detik.</div></div>
+      <div class="unit"><div class="n">Volt</div><div class="d">V = J/C</div><p>Energi yang dibawa setiap coulomb.</p><div class="an">Air: tinggi tangki, tekanan.</div></div>
+      <div class="unit"><div class="n">Ohm</div><div class="d">Ω = V/A</div><p>Butuh berapa volt untuk mengalirkan 1 A.</p><div class="an">Air: sempitnya pipa.</div></div>
+      <div class="unit"><div class="n">Watt</div><div class="d">W = J/s = V·A</div><p>Energi yang diserahkan per detik.</p><div class="an">Air: daya kincir.</div></div>
+      <div class="unit"><div class="n">Farad</div><div class="d">F = C/V</div><p>Muatan yang tersimpan per volt.</p><div class="an">Air: lebar ember.</div></div>
+      <div class="unit"><div class="n">Newton per coulomb</div><div class="d">N/C = V/m</div><p>Gaya pada setiap coulomb (medan).</p><div class="an">Gravitasi: N/kg = m/s².</div></div>
+      <div class="unit"><div class="n">Elektronvolt</div><div class="d">eV = 1,602 × 10⁻¹⁹ J</div><p>Energi 1 elektron yang melewati 1 V.</p><div class="an">Satuan energi skala atom.</div></div>
+    </div>
+    <div class="box"><b>Contoh membaca satuan:</b> lampu 60 W di 220 V mengalirkan <span class="m">I = P/V ≈ 0,27 A</span>. Artinya 0,27 C lewat setiap detik, dan setiap coulomb menyerahkan 220 J ke lampu: 0,27 × 220 ≈ 60 J per detik.</div>
+  </section>
+
+  <section class="sec">
+    <div class="eyebrow">Cek pemahaman</div>
+    <h2>Satu soal</h2>
+    <p>Di suatu titik medan listrik <span class="m">E = 5000 N/C</span> ke kanan. Sebuah <b>elektron</b> (<span class="m">q = 1,602 × 10⁻¹⁹ C</span>) ditaruh di situ. Berapa gayanya, dan ke mana arahnya?</p>
+    <details><summary>Petunjuk</summary><div class="ans"><p>Pakai <span class="m">F = qE</span> persis seperti <span class="m">F = mg</span>. Arah medan adalah arah gaya untuk muatan <b>positif</b>.</p></div></details>
+    <details><summary>Lihat jawaban</summary><div class="ans">
+      <p><span class="m">F = qE = 1,602 × 10⁻¹⁹ × 5000 = 8,0 × 10⁻¹⁶ N</span></p>
+      <p>Arahnya <b>ke kiri</b>: elektron bermuatan negatif, jadi didorong berlawanan dengan arah medan.</p>
+      <p class="muted">Kecil sekali? Massa elektron juga kecil (9,1 × 10⁻³¹ kg), jadi percepatannya a = F/m ≈ 8,8 × 10¹⁴ m/s², hampir 10¹⁴ kali percepatan gravitasi.</p>
+    </div></details>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(x,d=2)=>x.toLocaleString('id-ID',{maximumFractionDigits:d,minimumFractionDigits:0});
+function sci(x){if(x===0)return '0';const e=Math.floor(Math.log10(Math.abs(x)));const mnt=x/Math.pow(10,e);return (e>=-2&&e<=3)?fmt(x,3):`${fmt(mnt,2)} × 10<sup>${e}</sup>`}
+function arrow(line,head,x1,y1,x2,y2,col){line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('stroke',col);
+  const a=Math.atan2(y2-y1,x2-x1),s=12;head.setAttribute('points',`${x2+Math.cos(a)*s},${y2+Math.sin(a)*s} ${x2+Math.cos(a+2.5)*s},${y2+Math.sin(a+2.5)*s} ${x2+Math.cos(a-2.5)*s},${y2+Math.sin(a-2.5)*s}`);head.setAttribute('fill',col)}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+// garis medan latar
+$('fl').innerHTML=[20,45,70,95].map(y=>`<line x1="10" y1="${y}" x2="290" y2="${y}" stroke="var(--elec)" stroke-opacity=".3" stroke-width="1.5"/><polygon points="290,${y} 282,${y-4} 282,${y+4}" fill="var(--elec)" fill-opacity=".35"/>`).join('');
+function grav(){const m=+$('m').value,g=+$('gg').value,F=m*g;$('mo').textContent=fmt(m,1)+' kg';$('go').textContent=fmt(g,1)+' N/kg';
+  const s=Math.sqrt(m/10);$('mb').setAttribute('width',30+40*s);$('mb').setAttribute('height',20+30*s);$('mb').setAttribute('x',150-(30+40*s)/2);$('mb').setAttribute('y',136-(20+30*s));
+  const L=14+86*F/248;arrow($('ga'),$('gh'),225,20,225,20+L,css('--grav'));
+  $('gr').innerHTML=`F = ${fmt(m,1)} × ${fmt(g,1)} = ${fmt(F,1)} N<small>setiap 1 kg ditarik ${fmt(g,1)} N ke bawah</small>`}
+function elec(){const qu=+$('q').value,E=+$('E').value,q=qu*1e-6,F=q*E;$('qo').textContent=(qu>0?'+':'')+qu+' µC';$('Eo').textContent=fmt(E,0)+' N/C';
+  const col=qu>=0?css('--plus'):css('--minus');$('qc').setAttribute('fill',col);$('qs').textContent=qu>0?'+':qu<0?'−':'0';
+  const L=16+94*Math.abs(F)/0.5;const dir=Math.sign(F);
+  if(qu===0){$('ea').setAttribute('stroke','transparent');$('eh').setAttribute('fill','transparent')}else arrow($('ea'),$('eh'),150+dir*20,55,150+dir*(20+L),55,css('--elec'));
+  $('er').innerHTML=`F = ${sci(q)} C × ${fmt(E,0)} N/C = ${sci(Math.abs(F))} N ${qu===0?'':(F>0?'ke kanan':'ke kiri')}<small>${qu<0?'muatan negatif: didorong berlawanan arah medan':'setiap 1 C didorong '+fmt(E,0)+' N searah medan'}</small>`}
+['m','gg'].forEach(i=>$(i).addEventListener('input',grav));['q','E'].forEach(i=>$(i).addEventListener('input',elec));
+grav();elec();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{grav();elec()});
+</script>
